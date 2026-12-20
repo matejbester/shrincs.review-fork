@@ -1,0 +1,5 @@
+{
+ "branch": "r/REV-022695",
+ "title": "REV-022695 review of FND-136608: valid",
+ "body": "## Review summary\n\n- Review ID: `REV-022695`\n- Subject: `FND-136608` (round 1)\n- Lease: `LSE-156854` (task `TASK-936559`)\n- Verdict: `valid`\n- Severity assessment: `informational` (`severity.yaml` row `informational`)\n- Reviewer confidence: `0.90`\n\n## Checklist\n\n- [x] Read the finding only from the work packet and formed an independent verdict before consulting other reviews of `FND-136608`.\n- [x] Verified `graveyard/GRV-071078.md` lines 97\u2013102 and pinned `PIN-R4-libshrincs` `proof/games.v` (blob `2b9eb9eaeddd73d51594115f2a333663c618e7ac`, 559 lines) without executing upstream code.\n- [x] Checked earlier records and confirmed no prior finding covers this `GRV-071078` discrepancy.\n- [x] Validated `findings/FND-136608/reviews/REV-022695.md` with `validate_draft` (`ok: true`, `errors: 0`).\n- [x] No writes outside the shrincsnet project and the operator's fork; no `@name` mentions, `owner/repo#number` references, or clickable upstream links.\n"
+}
