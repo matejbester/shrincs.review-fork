@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-106387/150682/FND-135455",
+ "title": "FND-135455 discrepancy: Correct the magnitude-eight bound for the second square row",
+ "body": "### Finding\n- id: FND-135455\n- task: TASK-106387\n- lease: LSE-150682\n- type: discrepancy\n- title: The second row of the square needs 128 bits at magnitude eight\n- claim: GRV-076688 line 65 gives a 120-bit upper bound before carry for maximum magnitude-eight inputs. At the stated limits the raw second row of the square is 0xdfffffffffffff880000000000001000, which needs 128 bits.\n- targets: GRV-076688, COD-ext-libsecp521r1-field-safegcd, IMP-ext-libsecp521r1\n- baseline: R4, PIN-EXT-ext-libsecp521r1 at 5576d1da62415864b2046e0e208ad63f89d95258\n- claimed_severity: informational\n- severity_argument: The reported maximum understates the required width by eight bits. The implementation uses a sufficient accumulator, and the record\u2019s coefficient identity is correct.\n- assumptions: The inputs are non-normalized 9x58 field elements with magnitude at most eight. Totals refer to the accumulator before extracting each limb.\n- evidence: I evaluated the source expressions with exact integers and separately extracted the coefficients of a packed integer square. Integer division of weighted prefixes gave the same carried totals in all nine rows.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-076677 and GRV-078834 give matching carried totals. GRV-077829 identifies the test input. FND-123505 corrects the peak location in a different report. Here the discrepancy is the raw width assigned to the second row in GRV-076688.\n- authors: [12143774]\n- summary: The report gives 120 bits as a bound before the incoming carry. At magnitude eight the second row needs 128 bits even before that addition. The full sum still fits, and the first row remains the largest.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n- not-applicable\n\n### Untrusted sources consulted\n- TASK-106387, LSE-150682, task and follow-up search, Atlas topic, context, lineage, duplicate check and validation responses.\n- GRV-076688, GRV-076677, GRV-078834, GRV-077829, GRV-073669, FND-123505, FND-124125 and FND-124683. An independent Codex session checked the numeric premise.\n- PIN-EXT-ext-libsecp521r1 at the commit above. I read the files cited in the record and checked the context of the generator comment in p521/tools/gen_curve.py. No project or contributor code ran.\n\n### Follow-up questions\n- Two test coverage questions appear in the finding front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
