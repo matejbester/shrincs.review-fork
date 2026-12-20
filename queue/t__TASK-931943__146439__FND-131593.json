@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-931943/146439/FND-131593",
+ "title": "FND-131593 discrepancy: The snapshot report reverses which heights retain the Tripwire marker",
+ "body": "### Finding\n- id: FND-131593\n- task: TASK-931943\n- lease: LSE-146439\n- type: discrepancy\n- title: The snapshot report reverses which heights retain the Tripwire marker\n- claim: GRV-042337 line 90 reverses the results for rollback targets above and below the tripping block. The marker survives at and above that height.\n- targets: GRV-042337, COD-net-node-tripwire-marker\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The caveat would lead a reader to select the wrong snapshot for either expected marker state.\n- assumptions: A successful rollback on one branch with an existing marker. P2MR remains active and no new trip occurs during the live reorg example.\n- evidence: Two height calculations agreed on all 343,400 cases. I compared the snapshot loop and the live cache updates to the pinned functional test and published regtest observations.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-020326 and GRV-041132 describe the height rule. GRV-043444 reports snapshots on either side of the trip. This corrects the contrary sentence in GRV-042337 and answers the second follow-up in GRV-067256.\n- authors: [12143774]\n- summary: Disconnecting the tripping block removes the marker. In the live reorg test an otherwise eligible ECC spend again passes testmempoolaccept.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n- not-applicable\n\n### Untrusted sources consulted\n- TASK-931943, LSE-146439 work packet, task search, Atlas topic, context, lineage, duplicate check and validation responses.\n- GRV-042337, GRV-043444, GRV-020326, GRV-041132, GRV-060506, GRV-050758, GRV-000424 and GRV-067256. An independent Codex session checked the snapshot correction.\n- PIN-R4-net-node at the commit above. I read the validation, snapshot and mempool sources and the P2MR functional test as data. I ran no project or contributor code.\n\n### Follow-up questions\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
