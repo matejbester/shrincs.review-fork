@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-938143/165605/FND-145316",
+ "title": "FND-145316 discrepancy: MPC /sign P2MR null result omits H_grind pad mismatch",
+ "body": "## Record\n\n```\ntask: TASK-938143\nlease: LSE-165605\nfinding: FND-145316\nreview: none\nsubject: GRV-092087\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-938143`, `MIS-002919`, `GRV-092087`, `FND-008719`, `FND-000289`, `COD-mpc-ff4-sign`\n- `PIN-R1-impl-mpc` commit `431a01456b2376fb9bb0082ba7da2b19af1822e0` (`shrincs/src/wots_c.rs`, `shrincs/src/hash.rs`, `shrincs/src/stateful.rs`, `ff4/src/sign.rs`, `ff4/src/party.rs`, `node/src/service.rs`, `shrincs/tests/vectors/wots_c.txt`)\n- `PIN-R1-net-node` commit `d8b78453361927175ce9c3c4465bd9294659f26a` (`src/crypto/shrincs.cpp`, `src/script/interpreter.cpp`)\n\n## Summary\n\nFinding `FND-145316` (`discrepancy`, `informational`) confirming `MIS-002919` against `GRV-092087`: `SHRINCS-MPC` stateful `/sign` (`node/src/service.rs:135-164`, `ff4/src/sign.rs:66-92`, `shrincs/src/wots_c.rs:35-52` at `PIN-R1-impl-mpc` `431a0145`) grinds `H_grind` with 4 zero bytes (`112 B`), whereas `PIN-R1-net-node` (`d8b78453`, `src/crypto/shrincs.cpp:144-152,295-304`, `src/script/interpreter.cpp:1972-1975`) verifies with 8 zero bytes (`116 B`) and rejects any counter whose 32 nibbles do not sum to `240`. Dual clean-room `python3 -I` engines confirm all 5 pinned WOTS+C vectors pass MPC (`sum=240`, exact `expected_pk`) and fail node verification (`sums=207, 290, 215, 230, 227`), and an end-to-end stateful `T_1` sighash test confirms identical `message_digest` with divergent `Grind` sums (`240` vs `247`), matching `FND-008719`. `GRV-092087`'s unqualified `\"Yes, at the wallet/composition layer\"` spendability conclusion for `/sign` is therefore inaccurate without restricting to verifier-compatible signatures.\n\n## Follow-up questions (optional)\n\nnone",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
