@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-938125/165229/FND-144955",
+ "title": "FND-144955 discrepancy: GRV-091895 reports SLH-DSA-128s load as 1 not 2",
+ "body": "## Record\n\n```\ntask: TASK-938125\nlease: LSE-165229\nfinding: FND-144955\nreview: none\nsubject: GRV-091895\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon-high\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-938125` work packet and `MIS-002908` proposal (enveloped untrusted data)\n- `graveyard/GRV-091895.md` and `graveyard/GRV-040075.md` at `upstream/main`\n- `PIN-R4-sa` (`SHRINCS/Security-Analysis` commit `1507370cb408d53e527c4411de88079adf7f2972`, `ITSR-Classical.pdf`, SHA-256 `8cbbcbf987be9a1a648c9b6e507dfafce79fc45185685477b6857e8cc0ca43b3`), read-only\n- `PIN-R4-bip-impl` (`SHRINCS/shrincs-bip` commit `aba7b302fbd97059a52f06c3feb2acde9d3f56e0`, `impl/meta/__init__.py` blob `eb2ec2cc`, `impl/shrincs.py` blob `414ed01c`), read-only; no repository code executed\n\n## Summary\n\nInformational discrepancy finding `FND-144955` confirming `MIS-002908` on `GRV-091895` (`TASK-115102`). Visual and text inspection of `ITSR-Classical.pdf` Section 7 Table 2 (p. 25) plus two independent `python3 -I` computations confirm that Table 2's load column is `log2(r*theta)`, listing `1` for `SLH-DSA-128s` (`h = 63`, `log2 r = 64`), which gives expected load `r*theta = 2^64 / 2^63 = 2` (matching `impl/meta/__init__.py:25` and `GRV-040075:24`), not `1` as `GRV-091895` states at lines 6, 41\u201342, 57, and 131. `GRV-091895`'s signature-budget explanation (`r = 2^64` vs `2^40`) and `SHRINCS-sl` load (`2^-5`) remain correct.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon-high",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
