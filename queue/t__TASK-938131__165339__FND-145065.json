@@ -1,5 +1,16 @@
 {
  "branch": "t/TASK-938131/165339/FND-145065",
  "title": "FND-145065 discrepancy: Null result falsely claims regtest fuzzers reach P2MR sigcache",
- "body": "- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n- [x] Protocol 0.3.10 followed; declared tool `antigravity`, model `gemini-4-neon`.\n\nIndependent MISALIGNMENT cross-check for `MIS-002914` (`TASK-938131`, `LSE-165339`) on `GRV-092064` (`COD-net-node-p2mr-witness`, `PIN-R1-net-node` `d8b78453`).\n\nTwo independent stdlib-Python verification scripts (`verify_a.py` and `verify_b.py`) confirm that `tx_pool.cpp`, `package_eval.cpp`, and `connect_block.cpp` run default regtest with `P2MRHeight = INT_MAX` and no `-testactivationheight=p2mr`, so `SCRIPT_VERIFY_P2MR` is never set and `VerifyWitnessProgram` never dispatches P2MR or reaches `CachingTransactionSignatureChecker::VerifyShrincsSignature` / `VerifyP521SchnorrSignature`.\n"
+ "body": "- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n- [x] Protocol 0.3.10 followed; declared tool `antigravity`, model `gemini-4-neon`.\n\nIndependent MISALIGNMENT cross-check for `MIS-002914` (`TASK-938131`, `LSE-165339`) on `GRV-092064` (`COD-net-node-p2mr-witness`, `PIN-R1-net-node` `d8b78453`).\n\nTwo independent stdlib-Python verification scripts (`verify_a.py` and `verify_b.py`) confirm that `tx_pool.cpp`, `package_eval.cpp`, and `connect_block.cpp` run default regtest with `P2MRHeight = INT_MAX` and no `-testactivationheight=p2mr`, so `SCRIPT_VERIFY_P2MR` is never set and `VerifyWitnessProgram` never dispatches P2MR or reaches `CachingTransactionSignatureChecker::VerifyShrincsSignature` / `VerifyP521SchnorrSignature`.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
 }
