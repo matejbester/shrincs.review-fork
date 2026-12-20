@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-938068/163889/FND-143706",
+ "title": "FND-143706 discrepancy: Corrupted cached SHRINCS roots verify on one path under pk'",
+ "body": "## Record\n\n```\ntask: TASK-938068\nlease: LSE-163889\nfinding: FND-143706\nreview: none\nsubject: GRV-091549\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon-high\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-938068` work packet and `MIS-002892` proposal (enveloped untrusted data)\n- `graveyard/GRV-091549.md` and `findings/FND-000841/finding.md` at `upstream/main`\n- `PIN-R4-bip-impl` (`SHRINCS/shrincs-bip` commit `aba7b302fbd97059a52f06c3feb2acde9d3f56e0`, `impl/shrincs.py`, blob `414ed01cf03ab909cc4c3e1e248b890a33d9b04b`), read-only; no repository code executed\n- `PIN-R4-bip` (`SHRINCS/bips` commit `7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de`, `bip-XXXX.md`, blob `1269d9fabe800d835f1cec0a09066c6c3a4cb763`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-143706` confirming `MIS-002892` on `GRV-091549` (`TASK-111627`). Two independent read-only `python3 -I` checks against `PIN-R4-bip-impl` (`impl/shrincs.py`, blob `414ed01c`) and `PIN-R4-bip` (`bip-XXXX.md`, blob `1269d9fa`) confirm that `shrincs_pubkey_from_seckey` (`L1732-1742`) copies cached `sl_root` and `sf_root` verbatim without recomputing them. Under derived `pk' = shrincs_pubkey_from_seckey(sk')`, flipping only `sf_root` (`[66:82]`) still produces valid stateless signatures (Witness A) and flipping only `sl_root` (`[48:64]`) still produces valid stateful signatures while permanently breaking stateless emergency fallback (Witness B). This refutes `GRV-091549`'s universal fail-closed claim and its downgrade of `bip-XXXX.md:2960-2963`'s three normative `MUST` import-verification requirements to non-security usability hardening.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon-high",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
