@@ -38,11 +38,10 @@ TASK-112815|core-protocol|reference-vectors|SPC-fxmss:0,SPC-xmss:0,COD-bip-impl-
 TASK-112819|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-pqc:0,COD-net-wallet-p2mr-ecc:0
 TASK-112888|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0,COD-libshrincs-ssprove-schemes:0
 TASK-112899|core-protocol|reference-vectors|SPC-leaf-select:0,COD-bip-impl-sf-leaf-select:0
-TASK-112920|core-node|node-mempool-policy|SPC-net-node-p2mr-standardness:0,COD-net-node-p2mr-policy:0
 TASK-112923|core-protocol|reference-vectors|SPC-stateful-parameters:0,SPC-leaf-select:0
-TASK-112926|core-node|node-mempool-policy|SPC-net-node-p2mr-standardness:0,COD-net-node-p2mr-policy:0
 TASK-112941|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0
 TASK-112944|core-node|node-mempool-policy|COD-net-node-p2mr-policy:0,SPC-net-node-p2mr-standardness:0
+TASK-112950|core-node|node-mempool-policy|SPC-net-node-p2mr-standardness:0,COD-net-node-p2mr-policy:0
 TASK-112999|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-psbt:0,COD-net-wallet-p2mr-inputs:0,COD-net-wallet-p2mr-witness:0
 TASK-113246|core-protocol|formal-proofs|COD-libshrincs-proof-audit:2
 TASK-113313|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0,SPC-computation-faults:0
@@ -89,6 +88,7 @@ TASK-115172|core-protocol|reference-vectors|SPC-performance:0,COD-bip-impl-r1-pa
 TASK-115173|core-consensus|consensus-script|SPC-net-node-p2mr-limits:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-115174|core-node|node-mempool-policy|COD-net-node-rpc-target:1
 TASK-115177|core-node|node-mempool-policy|COD-net-node-rpc-target:1
+TASK-115318|core-node|node-mempool-policy|COD-net-node-rpc-tripwire:0,SPC-net-node-p2mr-tripwire:0
 TASK-115327|core-node|node-mempool-policy|COD-net-node-rpc-tripwire:0,SPC-net-node-p2mr-tripwire:0
 TASK-115333|core-node|node-mempool-policy|COD-net-node-rpc-tripwire:0,SPC-net-node-p2mr-tripwire:0
 TASK-115345|core-node|node-mempool-policy|COD-net-node-rpc-deployment:0
