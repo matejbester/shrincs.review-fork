@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-929403/146886/FND-132042",
+ "title": "FND-132042 discrepancy: The report overstates which functional spends the script file covers",
+ "body": "### Finding\n- id: FND-132042\n- task: TASK-929403\n- lease: LSE-146886\n- type: discrepancy\n- title: The report overstates which functional spends the script file covers\n- claim: GRV-046967 lines 65\u201366 and 79\u201381 generalize the JSON export to all functional spends. Only test_cases contributes rows.\n- targets: GRV-046967, COD-net-node-p2mr-script-tests\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The report would lead a reader to skip three methods when checking coverage.\n- assumptions: The scope is the P2MR functional test, the unit test and the two files of transactions it reads at R4.\n- evidence: I counted source calls by enclosing method and checked witness items in 152 script and eight hybrid transactions by two methods.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: FND-000148 distinguishes exported cases in the guide. FND-029099 compares names. FND-029445 identifies two omitted methods. FND-054120 gives the annex results. This corrects the claim in GRV-046967 and answers the first follow-up in GRV-061425.\n- authors: [12143774]\n- summary: A two-item witness ending in 0x50 appears only outside the export. Neither the 66-byte nor the 98-byte ECC spend has an annex test in these suites. A separate unit test passes an annex to a helper.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n- not-applicable\n\n### Untrusted sources consulted\n- TASK-929403, LSE-146886 work packet, task search, Atlas topic, context, lineage, duplicate check and validation responses.\n- GRV-046967, GRV-061425, FND-000148, FND-029099, FND-029445 and FND-054120. An independent Codex session checked the export correction.\n- PIN-R4-net-node at the commit above. I read the guide, tests and interpreter as data. I ran no project or contributor code.\n\n### Follow-up questions\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
