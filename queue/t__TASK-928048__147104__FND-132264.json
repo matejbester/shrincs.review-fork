@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-928048/147104/FND-132264",
+ "title": "FND-132264 discrepancy: The 49-byte key example gives the type for a 115-byte hybrid key",
+ "body": "### Finding\n- id: FND-132264\n- task: TASK-928048\n- lease: LSE-147104\n- type: discrepancy\n- title: The 49-byte key example gives the type for a 115-byte hybrid key\n- claim: GRV-045187 lines 40\u201341 assign type 0x03 to a 49-byte SHRINCS-only key. The 49-byte key uses 0x01. Type 0x03 requires 115 bytes.\n- targets: GRV-045187, COD-net-node-p2mr-sighash\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The printed example cannot reproduce the stated 32-byte message. A correctly sized key of the printed type gives a 164-byte message.\n- assumptions: The five documented key layouts with preceding component checks successful.\n- evidence: I compared the pinned definitions, classifier, message assembly and guide. I read two transaction scripts forward and backward and compared four sets of component messages with the serialized signature prefixes.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: FND-032216, FND-089048 and FND-090624 give the key sizes. GRV-055599 describes the hybrid messages. This corrects GRV-045187 and answers the second follow-up in GRV-055599.\n- authors: [12143774]\n- summary: Start with the 32-byte digest and add each preceding signature length once. The trailing hash type contributes no extra byte to a component message.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n- not-applicable\n\n### Untrusted sources consulted\n- TASK-928048, LSE-147104 work packet, task search, Atlas topic, context, lineage, duplicate check and validation responses.\n- GRV-045187, GRV-055599, FND-032216, FND-089048 and FND-090624. An independent Codex session checked the key type correction.\n- PIN-R4-net-node at the commit above. I read the guide, headers, interpreter and JSON data. I ran no project or contributor code.\n\n### Follow-up questions\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
