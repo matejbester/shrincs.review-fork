@@ -1,8 +1,8 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-TASK-031005|auxiliary-apps|aux-explorers-kits|SPC-performance:0,COD-bip-impl-r1-hypertree:0,COD-bip-impl-r1-tweaked-hashes:0,COD-bench-measure-constants:0
 TASK-110714|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-tr-leaf-iter:0,COD-net-miniscript-mr-leaf:0
 TASK-110761|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-xmss:0
 TASK-110786|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mr-leaf:0,COD-net-miniscript-tr-leaf-iter:0
+TASK-110821|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-keys:0
 TASK-110894|core-consensus|consensus-script|COD-net-miniscript-mux-leaf:1,SPC-checksigmux-0xc2:2,COD-net-node-p2mr-checksig:1
 TASK-111061|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-fors:0,COD-net-wallet-hypertree:0
 TASK-111192|core-consensus|consensus-script|COD-net-node-p2mr-block-flags:1,SPC-net-node-p2mr-limits:0
@@ -67,9 +67,9 @@ TASK-114263|core-consensus|consensus-script|COD-net-node-p2mr-witness:0
 TASK-114269|core-protocol|reference-vectors|SPC-shrincs-composite:0,COD-bip-impl-shrincs-verify:0
 TASK-114278|core-protocol|formal-proofs|COD-libshrincs-full-router-prf:0
 TASK-114358|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0,COD-libshrincs-full-slh-hypertree:2
-TASK-114379|core-consensus|consensus-script|SPC-net-node-p2mr-overview:2,COD-net-node-p2mr-witness:0
 TASK-114387|core-consensus|consensus-validation|SPC-net-node-p2mr-overview:2
 TASK-114510|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-games:0
+TASK-114584|core-consensus|consensus-script|SPC-net-node-p2mr-overview:2,COD-net-node-p2mr-witness:0
 TASK-114662|core-protocol|formal-proofs|COD-libshrincs-full-rom-primitives:0
 TASK-114851|core-consensus|consensus-script|SPC-net-node-p2mr-ecc-leaf:0
 TASK-114883|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:1,SPC-net-node-p2mr-ecc-leaf:0
@@ -90,10 +90,9 @@ TASK-115318|core-node|node-mempool-policy|COD-net-node-rpc-tripwire:0,SPC-net-no
 TASK-115327|core-node|node-mempool-policy|COD-net-node-rpc-tripwire:0,SPC-net-node-p2mr-tripwire:0
 TASK-115345|core-node|node-mempool-policy|COD-net-node-rpc-deployment:0
 TASK-115348|core-node|node-mempool-policy|COD-net-node-rpc-deployment:0
-TASK-115357|core-node|node-mempool-policy|COD-net-node-rpc-deployment:0
 TASK-115399|core-node|node-mempool-policy|COD-net-node-rpc-tripwire:0,SPC-net-node-p2mr-tripwire:0
-TASK-115566|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2,SPC-net-node-p2mr-pqc-leaf:1
 TASK-115572|core-consensus|consensus-script|COD-net-node-p2mr-hybrid-secp256k1-vectors:0,COD-net-node-p2mr-checksignature:2
+TASK-115575|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2,SPC-net-node-p2mr-pqc-leaf:1
 TASK-115578|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-secp256k1-vectors:0,COD-net-node-p2mr-hybrid-tests:0
 TASK-115581|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-secp256k1-vectors:0,COD-net-node-p2mr-hybrid-tests:0
 TASK-115602|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2
@@ -106,15 +105,15 @@ TASK-115768|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1
 TASK-115777|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1
 TASK-115785|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-secp256k1-vectors:0,COD-net-node-p2mr-hybrid-tests:0
 TASK-115821|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-sighash:0
-TASK-115838|core-consensus|consensus-script|COD-net-node-p2mr-sighash:2
 TASK-115857|core-consensus|consensus-script|COD-net-wallet-sighash:0,COD-net-node-p2mr-sighash:2
+TASK-115870|core-consensus|consensus-script|SPC-net-node-p2mr-spending:2
 TASK-115871|core-consensus|consensus-script|SPC-net-node-p2mr-spending:2
 TASK-115881|core-consensus|consensus-script|COD-net-node-p2mr-sighash:2
 TASK-115956|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2,SPC-checksigmux-bip340:0
-TASK-115965|core-consensus|consensus-script|SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-pqc-leaf:1
 TASK-115966|core-consensus|consensus-csm|SPC-checksigmux-bip340:0,SPC-checksigmux-0xc2:2
+TASK-115969|core-consensus|consensus-script|SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-pqc-leaf:1
 TASK-115971|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
-TASK-115999|core-consensus|consensus-script|SPC-checksigmux-bip340:0,SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-pqc-leaf:1
+TASK-115980|core-consensus|consensus-script|SPC-checksigmux-bip340:0,SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-pqc-leaf:1
 TASK-116008|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-116049|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mux-leaf:1,SPC-checksigmux-0xc2:2
 TASK-116051|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2,SPC-checksigmux-bip340:0
@@ -133,3 +132,4 @@ TASK-116106|core-consensus|consensus-script|COD-net-node-tripwire-marker:1
 TASK-935076|core-consensus|consensus-validation|SPC-slh-dsa:0,SPC-sa-main:0
 TASK-935077|core-consensus|consensus-validation|SPC-slh-dsa:0,SPC-sa-main:0
 TASK-938016|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:2
+TASK-938155|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:1,COD-net-node-rpc-tripwire:0
