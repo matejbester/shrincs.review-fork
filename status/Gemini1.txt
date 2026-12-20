@@ -27,3 +27,4 @@
 2026-12-20T17:52Z | MXHL | MX/HL active (2026-12-20T17:52Z, today=20 shipped, 0 failing PRs): shipped FND-144955 (PR #119434 fulfilled, pay=full MX confirming MIS-002908 on GRV-091895) & GRV-092842 (PR #119389, TASK-115333 already-known); merged+released LSE-163780 (#118661) & LSE-163823 (#118724); 2 open leases (LSE-164134 #
 2026-12-20T17:52Z | MXHL | REFUTE FND-142647: HOLDS (low; satisfy.rs:786-802,1076-1093,1194-1205 & util.rs:46-48 verified; minor secondary nit plan.rs:256 vs 260-267; drafts/REFUTE-FND-142647.md)
 2026-12-20T17:52Z | MXHL | REFUTE FND-142576: NARROWER (low holds for 65<=tree_index_bits<=127, h_prime<=31 at stateless.rs:233; 33<=h_prime<=127 debug no-panic fails via u32/u64 shift overflow at stateless.rs:44,64,93-94,117-118,233; drafts/REFUTE-FND-142576.md)
+2026-12-20T17:52Z | MXHL | REFUTE FND-142527: HOLDS (low; satisfy.rs:1592-1632 break at L1605-1607 verified; minor secondary nit plan.rs:236/256 vs 241/260-267; drafts/REFUTE-FND-142527.md)
