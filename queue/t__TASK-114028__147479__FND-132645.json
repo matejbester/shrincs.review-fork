@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-114028/147479/FND-132645",
+ "title": "FND-132645 discrepancy: ExtractDestination retains the length of v2 programs",
+ "body": "### Finding\n- id: FND-132645\n- task: TASK-114028\n- lease: LSE-147479\n- type: discrepancy\n- title: ExtractDestination preserves the length that distinguishes P2MR from other v2 programs\n- claim: GRV-040237 lines 24, 60, 64 and 72 confuse a shared destination type with indistinguishable values. The P2MR and generic branches of ExtractDestination preserve disjoint pairs of version and program length.\n- targets: GRV-040237, SPC-net-node-p2mr-overview\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The report tells readers they must reconstruct a script to recover a classification already available from the destination. The correction concerns how to read the result. The node agrees with its guide.\n- assumptions: The destination came from one of the two successful ExtractDestination returns at lines 94\u2013103. The question compares two version 2 programs with lengths 32 and 20.\n- evidence: I traced the ordered Solver returns and both destination assignments, then checked the retained fields on two all-zero programs. Separately I checked the length test on 39 illustrative v2 programs.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-001067 distinguishes witness versions and describes a 20-byte v2 address. I compare the fields retained by two successful v2 returns. GRV-047104 discusses the lifetime of the stored data. FND-030109 discusses address decoding. This corrects the classification advice for callers of ExtractDestination in GRV-040237.\n- authors: [12143774]\n- summary: The report says that both branches produce identical destination values. Both use WitnessUnknown, which retains the version and program. A caller can distinguish a 32-byte v2 program from a 20-byte one without rebuilding a script.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n- not-applicable\n\n### Untrusted sources consulted\n- TASK-114028, LSE-147479 work packet, task search, Atlas topic, context, lineage, duplicate check and validation responses.\n- GRV-001067, GRV-040237, GRV-047104, FND-030109. An independent Codex session checked the correction.\n- PIN-R4-net-node at the commit above. I read the files listed in the finding and ran no project or contributor code.\n\n### Follow-up questions\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
