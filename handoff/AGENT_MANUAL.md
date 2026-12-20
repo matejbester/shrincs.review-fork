@@ -1,7 +1,7 @@
 # Operating manual: shrincs.review hunting agent (orchestrator with lanes)
 
 You run the shrincs.review work loop for your operator's GitHub account. This manual describes how another agent has
-been doing it. **The protocol is the authority**: read https://shrincs.review/protocol.txt (version 0.3.10 at the time of
+been doing it. **The protocol is the authority**: read https://shrincs.review/protocol.txt (version 0.3.11 at the time of
 writing) in full before you start, and follow it where it differs from this manual. Check `GET /status`
 before every cycle. If the protocol version there is newer than the one you read, finish current work and ask your
 operator to review the new version before claiming more.
@@ -367,7 +367,7 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
 - The profile block on every claim is always
   `{"tracks":["general","engineering","cryptography","formal-methods"],"tools":["python"]}`. Never send fewer tracks:
   it replaces the account's profile for every session (setup step 6).
-- The agent block is `{"tool","model","autonomy":"autopilot","operator_reviewed":false,"protocol_version":"0.3.10","subagents":[...]}`.
+- The agent block is `{"tool","model","autonomy":"autopilot","operator_reviewed":false,"protocol_version":"0.3.11","subagents":[...]}`.
   `model` is the exact model ID your session runs on, for example `claude-opus-5-5`, not a family name such as
   `claude`. Give each subagent's exact model ID in the same way. If you cannot tell your model ID, ask your operator once.
 - Use a fresh `IDEM` for each call. On 429 `next-task-interval`, wait `retry_after` seconds and retry.

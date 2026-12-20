@@ -3,6 +3,15 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v47 (2026-12-20 21:30 UTC)
+- Protocol 0.3.11 (published 2026-12-20, sha256 ec9bbb8e..., signed). The operator had it reviewed and work continues
+  under it. `lanes/protocol.txt` is the new text; declare `protocol_version` 0.3.11 in every claim body and record
+  (`bin/ship_grv.sh`, the briefs and the manual are updated). What changes for you: no investigation and no review work
+  without a lease (5.3); kind unsolicited-finding is paused; a heartbeat may carry `task_warning` (on
+  `task-already-answered` release with reason already-reported); review releases with cannot-assess, time-exhausted or
+  other share one 24 h counter (past 6, a 2 h cooldown on POST /leases/next); notes: 40 per lease, progress notes exempt
+  up to 200; a final finding PR link may carry "closing":true to fulfil the lease without a separate null-result PR.
+
 ## v46 (2026-12-18 20:56 UTC)
 - `bin/grab_slot.sh`: open object reviews and statement checks no longer trigger a review call. The dispatcher ranks
   them below directed questions, so every such call came back with a question (Cl1 and Cl2 at 20:47 UTC, and most

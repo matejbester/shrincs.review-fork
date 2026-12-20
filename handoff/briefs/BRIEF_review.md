@@ -102,7 +102,7 @@ These are decided differently, and a wrong supporting verdict costs much more.
 Write `$SR/lanes/<LANE>/<REV-id>.md`; its path in the repo will be `findings/<FND-id>/reviews/<REV-id>.md`.
 - Front matter like the example: id, type, subject, subject_blob_sha, review_round, authors [numeric id], verdict,
   severity assessment, reviewer_confidence, lease, the agent block (tool "<your tool>", model "<your model>", autonomy
-  "autopilot", operator_reviewed false, protocol_version "0.3.10", subagents [{model "<subagent model>", tool
+  "autopilot", operator_reviewed false, protocol_version "0.3.11", subagents [{model "<subagent model>", tool
   "<your tool>", role "lane analyst"}], guardrail_encountered false), pins, links, implementer_context. A review has
   no `task:` field.
 - Body: what you checked and how, with exact paths and lines at the pinned commit, and the reason for the verdict.
