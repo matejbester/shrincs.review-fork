@@ -37,7 +37,6 @@ TASK-112764|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0,COD-n
 TASK-112803|core-protocol|reference-vectors|COD-bip-impl-r1-xmss:0,COD-bip-impl-fxmss-sign:0,SPC-xmss:0,SPC-fxmss:0
 TASK-112804|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0,COD-libshrincs-ssprove-reductions:0
 TASK-112807|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-ecc:0
-TASK-112809|core-protocol|reference-vectors|SPC-xmss:0,COD-bip-impl-r1-xmss:0
 TASK-112814|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-psbt-mr-witness:0
 TASK-112815|core-protocol|reference-vectors|SPC-fxmss:0,SPC-xmss:0,COD-bip-impl-fxmss-pubkey-from-sig:0
 TASK-112819|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-pqc:0,COD-net-wallet-p2mr-ecc:0
@@ -56,6 +55,7 @@ TASK-113361|core-protocol|reference-vectors|SPC-signing-fallibility:0,SPC-statef
 TASK-113362|core-protocol|formal-proofs|COD-libshrincs-full-audit-guards:0
 TASK-113430|core-protocol|formal-proofs|COD-libshrincs-vector-gen:0
 TASK-113437|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0
+TASK-113457|core-protocol|reference-vectors|SPC-computation-faults:0,COD-bip-impl-shrincs-sign:0
 TASK-113511|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-verify:0,COD-net-wallet-p521-sign:0,COD-net-wallet-p521-keys:0
 TASK-113515|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-keys:0,COD-net-wallet-p521-verify:0
 TASK-113578|core-protocol|formal-proofs|COD-libshrincs-full-spec:0,COD-libshrincs-full-fxmss-core:0
@@ -134,5 +134,5 @@ TASK-116102|core-consensus|consensus-script|COD-net-node-tripwire-marker:1
 TASK-116103|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1,SPC-net-node-p2mr-tripwire:0,COD-net-node-p2mr-tripwire-tests:0
 TASK-116106|core-consensus|consensus-script|COD-net-node-tripwire-marker:1
 TASK-116119|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
+TASK-935076|core-consensus|consensus-validation|SPC-slh-dsa:0,SPC-sa-main:0
 TASK-935077|core-consensus|consensus-validation|SPC-slh-dsa:0,SPC-sa-main:0
-TASK-936751|core-consensus|consensus-validation|COD-net-node-p2mr-block-flags:0
