@@ -1,4 +1,3 @@
-2026-12-19T07:48Z | QA | Live search recovered using limit 50. Screened 50 available tasks with no first-party QA match. RPC query returned zero. Cx2 has no pending lease.
 2026-12-19T07:53Z | QA | QA run completed. No Cx2 lease or failing PR. QCAP 600/600, AGENTS.md step 3 bars answer claims. Screened 50 tasks and six searches, added five local QA candidates, zero submissions.
 2026-12-19T07:57Z | QA | QA run complete. QCAP 600/600. No Cx2 lease or gate repair pending. Zero claims or submissions. Three local QA candidates saved in STATE.md.
 2026-12-19T08:00Z | QA | QA run complete. Daily answer cap reached. No Cx2 lease or gate repair pending. Screened 50 tasks, saved five local QA candidates, zero claims or submissions.
@@ -28,3 +27,4 @@
 2026-12-19T22:29Z | QF | RC checked 8 records (4 sibling, 4 retained), filed none, dropped 0. Claim blocked by HTTP 503 writes-overloaded. One extra request beyond retry limit, no lease obtained. Local MCP header fixed and duplicate checks passed.
 2026-12-19T23:08Z | QF | RC checked 17 records, filed FND-127928 quarter PR 103263 and FND-127944 half PR 103312, dropped 9. FND-127982 quarter PR 103410 open but unlinked. BLOCKED LSE-141732 link received 503 writes-overloaded on all 9 calls. Heartbeat 23:07:56, expiry 00:07:56 UTC. Resume link before release.
 2026-12-19T23:24Z | QF | RC checked 14 records (8 sibling, 2 retained, 4 dropped), filed none. BLOCKED linking existing quarter FND-127982 PR 103410 to LSE-141732. All 9 calls failed (3 submission limits, 6 overloads). Lease active, submissions empty at 23:24:04 UTC. Expiry 00:19:58 UTC. Link before release.
+2026-12-20T00:24Z | QF | RC checked 8 records, filed none, dropped 8. BLOCKED existing quarter FND-127982 PR 103410. Link at 00:24:07 UTC returned 403 unverified-submissions. LSE-141732 active until 01:20:50, note 85350 posted. Next link no earlier than 00:39:07 UTC. QCAP still shows Dec 19.
