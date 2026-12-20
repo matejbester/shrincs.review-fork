@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-937267/159375/FND-140369",
+ "title": "FND-140369 discrepancy: GRV-088933 pins HashCover rules to d8b78453",
+ "body": "## Record\n\n```\ntask: TASK-937267\nlease: LSE-159375\nfinding: FND-140369\nreview: none\nsubject: GRV-088933\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon-high\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-937267` work packet (`MIS-002849`, enveloped data)\n- `graveyard/GRV-088933.md` and `baseline/R4/PIN-R4-net-node.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/policy/policy.cpp`, `src/policy/policy.h`, `src/script/interpreter.cpp`, `src/validation.cpp`, `doc/p2mr-pqc.md`, and (prose context) `src/script/script.h`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-140369` confirming `MIS-002849` on `GRV-088933` (`TASK-936006`). Two independent read-only `python3 -I` checks against `PIN-R4-net-node` (`d8b78453361927175ce9c3c4465bd9294659f26a`) confirm that six of `GRV-088933`'s seven front-matter pins (`L36-77`) bind exact `d8b78453` blob SHA-1s and permalinks to descendant-only (`52785a92`) HashCover symbols, constants, line ranges, and documentation sections that do not exist at `d8b78453` (`TapscriptStackItemLimit`, `MAX_STANDARD_CHECKSHRINCS_STACK_ITEM_SIZE`, `OP_CHECKSHRINCS`, `HASHCOVER_SCRIPT_VERIFY_FLAGS`, `ExecuteWitnessScript` `L2204-2249`, and `doc/p2mr-pqc.md:259-299`), where Taproot `0xc0` relay stays unconditionally capped at 80 bytes. Only Pin #5 (`src/validation.cpp:901-904`) matches `d8b78453`.\n\n## Follow-up questions (optional)\n\n- Verify P2MR leaf `0xc2` and unknown leaf stack-item policy across `IsWitnessStandard` (`src/policy/policy.cpp:324-341`), `ExecuteWitnessScript` (`src/script/interpreter.cpp:2093-2097`), and `PolicyScriptChecks` (`src/validation.cpp:1140-1154`).\n- Compare 2-item `ANNEX_TAG` (`0x50`) handling in P2MR `IsWitnessStandard` (`src/policy/policy.cpp:326-340`, `stack.size() >= 3`) vs Taproot `IsWitnessStandard` (`L349`) and P2MR `VerifyWitnessProgram` (`src/script/interpreter.cpp:2245-2252`).\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon-high",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
