@@ -33,15 +33,14 @@ TASK-112357|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-vector-te
 TASK-112803|core-protocol|reference-vectors|COD-bip-impl-r1-xmss:0,COD-bip-impl-fxmss-sign:0,SPC-xmss:0,SPC-fxmss:0
 TASK-112804|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0,COD-libshrincs-ssprove-reductions:0
 TASK-112807|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-ecc:0
-TASK-112814|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-psbt-mr-witness:0
+TASK-112814|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-psbt-mr-witness:2
 TASK-112815|core-protocol|reference-vectors|SPC-fxmss:0,SPC-xmss:0,COD-bip-impl-fxmss-pubkey-from-sig:0
 TASK-112819|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-pqc:0,COD-net-wallet-p2mr-ecc:0
 TASK-112888|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0,COD-libshrincs-ssprove-schemes:0
 TASK-112899|core-protocol|reference-vectors|SPC-leaf-select:0,COD-bip-impl-sf-leaf-select:0
 TASK-112923|core-protocol|reference-vectors|SPC-stateful-parameters:0,SPC-leaf-select:0
 TASK-112941|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0
-TASK-112944|core-node|node-mempool-policy|COD-net-node-p2mr-policy:0,SPC-net-node-p2mr-standardness:0
-TASK-112950|core-node|node-mempool-policy|SPC-net-node-p2mr-standardness:0,COD-net-node-p2mr-policy:0
+TASK-112998|core-node|node-mempool-policy|COD-net-node-p2mr-policy:0
 TASK-112999|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-psbt:0,COD-net-wallet-p2mr-inputs:0,COD-net-wallet-p2mr-witness:0
 TASK-113246|core-protocol|formal-proofs|COD-libshrincs-proof-audit:2
 TASK-113313|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0,SPC-computation-faults:0
@@ -56,6 +55,7 @@ TASK-113578|core-protocol|formal-proofs|COD-libshrincs-full-spec:0,COD-libshrinc
 TASK-113580|core-consensus|consensus-validation|SPC-net-node-p2mr-signet:0
 TASK-113585|core-protocol|reference-vectors|SPC-fors:0,COD-bip-impl-slh-dsa:0
 TASK-113944|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1,SPC-net-node-p2mr-standardness:0
+TASK-113948|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1,SPC-net-node-p2mr-standardness:0
 TASK-114001|core-protocol|formal-proofs|SPC-fors:0,SPC-stateless-parameters:0
 TASK-114011|core-consensus|consensus-validation|SPC-net-node-p2mr-overview:2
 TASK-114070|core-protocol|formal-proofs|COD-libshrincs-full-schemes:0,COD-libshrincs-full-spec:0
@@ -121,7 +121,7 @@ TASK-116051|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2,SPC-checksigmux-
 TASK-116053|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-116063|core-consensus|consensus-csm|SPC-checksigmux-bip340:0,SPC-checksigmux-0xc2:2
 TASK-116069|core-node|node-tests-vectors|COD-net-node-p2mr-tripwire-tests:0,SPC-net-node-p2mr-tripwire:0
-TASK-116071|core-node|node-tests-vectors|SPC-net-node-p2mr-tripwire:0,COD-net-node-tripwire-eviction:0,COD-net-node-p2mr-tripwire-tests:0
+TASK-116071|core-node|node-tests-vectors|SPC-net-node-p2mr-tripwire:0,COD-net-node-tripwire-eviction:1,COD-net-node-p2mr-tripwire-tests:0
 TASK-116080|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0,COD-net-node-p2mr-tripwire-tests:0,COD-net-node-tripwire-marker:1
 TASK-116081|core-node|node-tests-vectors|SPC-net-node-p2mr-tripwire:0,COD-net-node-p2mr-tripwire-tests:0
 TASK-116082|core-consensus|consensus-script|SPC-net-node-p2mr-tripwire:0,COD-net-node-tripwire-marker:1
@@ -129,7 +129,7 @@ TASK-116101|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-116102|core-consensus|consensus-script|COD-net-node-tripwire-marker:1
 TASK-116103|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1,SPC-net-node-p2mr-tripwire:0,COD-net-node-p2mr-tripwire-tests:0
 TASK-116106|core-consensus|consensus-script|COD-net-node-tripwire-marker:1
-TASK-116128|core-node|node-tests-vectors|COD-net-node-tripwire-eviction:0,COD-net-node-p2mr-tripwire-tests:0,SPC-net-node-p2mr-tripwire:0
-TASK-116129|core-node|node-tests-vectors|COD-net-node-tripwire-eviction:0,COD-net-node-p2mr-tripwire-tests:0,SPC-net-node-p2mr-tripwire:0
+TASK-116128|core-node|node-tests-vectors|COD-net-node-tripwire-eviction:1,COD-net-node-p2mr-tripwire-tests:0,SPC-net-node-p2mr-tripwire:0
+TASK-116129|core-node|node-tests-vectors|COD-net-node-tripwire-eviction:1,COD-net-node-p2mr-tripwire-tests:0,SPC-net-node-p2mr-tripwire:0
 TASK-935077|core-consensus|consensus-validation|SPC-slh-dsa:0,SPC-sa-main:0
 TASK-938016|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:2
