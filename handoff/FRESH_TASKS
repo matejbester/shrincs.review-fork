@@ -64,6 +64,7 @@ TASK-113584|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
 TASK-113585|core-protocol|reference-vectors|SPC-fors:0,COD-bip-impl-slh-dsa:0
 TASK-113919|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:0
 TASK-113947|core-consensus|consensus-script|SPC-net-node-p2mr-overview:0,COD-net-node-p2mr-witness:0
+TASK-113951|core-consensus|consensus-validation|SPC-net-node-p2mr-overview:0
 TASK-114001|core-protocol|formal-proofs|SPC-fors:0,SPC-stateless-parameters:0
 TASK-114011|core-consensus|consensus-validation|SPC-net-node-p2mr-overview:0
 TASK-114070|core-protocol|formal-proofs|COD-libshrincs-full-schemes:0,COD-libshrincs-full-spec:0
@@ -102,6 +103,7 @@ TASK-115602|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2
 TASK-115611|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-tests:0
 TASK-115613|core-protocol|reference-vectors|COD-bip-vectors-signatures:0,SPC-reference-implementation:0
 TASK-115626|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:0
+TASK-115647|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:0
 TASK-115660|core-node|node-mempool-policy|COD-net-node-rpc-tripwire:0,SPC-net-node-p2mr-tripwire:0
 TASK-115662|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:0
 TASK-115668|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-secp256k1-vectors:0
@@ -138,7 +140,5 @@ TASK-116101|core-consensus|consensus-validation|COD-net-node-tripwire-marker:0
 TASK-116102|core-consensus|consensus-script|COD-net-node-tripwire-marker:0
 TASK-116103|core-consensus|consensus-validation|COD-net-node-tripwire-marker:0,SPC-net-node-p2mr-tripwire:0,COD-net-node-p2mr-tripwire-tests:0
 TASK-116104|core-consensus|consensus-validation|COD-net-node-tripwire-marker:0
-TASK-116107|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
 TASK-116110|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
-TASK-935076|core-consensus|consensus-validation|SPC-slh-dsa:0,SPC-sa-main:0
-TASK-935077|core-consensus|consensus-validation|SPC-slh-dsa:0,SPC-sa-main:0
+TASK-116112|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0,COD-net-node-rpc-tripwire:0
