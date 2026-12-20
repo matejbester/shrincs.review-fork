@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-111593/151637/FND-136402",
+ "title": "FND-136402 discrepancy: Correct the block counts for wider node hash inputs",
+ "body": "### Finding\n- id: FND-136402\n- task: TASK-111593\n- lease: LSE-151637\n- type: discrepancy\n- title: One extra address byte still fits in a single block for all three node hash calls\n- claim: GRV-040797 lines 24 and 70 say growing the address or N adds a compression to each call and preserves every output. A 23-byte address still fits all three calls in one block after the prefix. At N equal to 17 the returned node itself has 17 bytes.\n- targets: GRV-040797, COD-net-node-shrincs-verify, COD-net-node-shrincs-stateful, COD-net-node-shrincs-wots-tw\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The generalization in the report gives incorrect block counts and output sizes for changed field widths. The current implementation and the report\u2019s measurements at the pin stand.\n- assumptions: Vary one serialized width at a time in the report\u2019s calculation. Keep the 64-byte seed block, 32-byte digest and the first ten address bytes fixed.\n- evidence: I counted the bytes supplied by each function and independently assembled the fields and padded them to a block boundary. Both methods agree for all three calls at four pairs of widths. I also checked the copy range against the destination size.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-006111 counts Chain and Grind at the existing widths. GRV-040797 adds Parent and gives the correct margins. This correction addresses its subsequent extrapolation to different widths.\n- authors: [12143774]\n- summary: One extra address byte leaves all three block counts unchanged. One extra byte per node adds a block only to Parent and increases the returned width to 17 bytes. The current 16-byte result and block counts are correct.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n- not-applicable\n\n### Untrusted sources consulted\n- TASK-111593, LSE-151637, task search, Atlas topic, context, lineage, duplicate check and validation responses.\n- GRV-040797 and GRV-006111. An independent Codex session checked the width calculation.\n- PIN-R4-net-node at the commit above, src/crypto/shrincs.cpp. I also read src/crypto/sha256.h and src/crypto/sha256.cpp at the same commit as supplemental references outside the manifest. No project or contributor code ran.\n\n### Follow-up questions\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
