@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-938177/166351/FND-146036",
+ "title": "FND-146036 discrepancy: Null result uses b=-3; P-521 x=0 points are (0, +-sqrt(b))",
+ "body": "## Finding: FND-146036 \u2014 Null result uses b=-3; P-521 x=0 points are (0, +-sqrt(b))\n\n- task: TASK-938177\n- lease: LSE-166351\n- finding_type: discrepancy\n- claimed_severity: informational\n- targets: GRV-091839, IMP-ext-libsecp521r1\n- baseline: R4\n- pins: PIN-EXT-ext-libsecp521r1\n- claim: Merged null-result record GRV-091839 (L32, L42, L116, L129, L155-157, L202) falsely states that NIST P-521 uses b = -3, names off-curve points (0, +-sqrt(-3)) with odd principal root as valid P-521 points, and emits a follow-up asking whether secp521r1_pubkey_load accepts (0, sqrt(-3)). At commit 5576d1da, group_impl.h:25,278-288 uses P521_B_LIMBS (curves/secp521r1.h:16,40) = NIST b != -3, the true valid x = 0 points are (0, +-sqrt(b)) whose principal root y_b = b^(2^519) mod p is EVEN (matching p521_x0_y at testdata/secp521r1.h:79 and tests.c:493-504), and both 21x25 & 9x58 backends serialize x = 0 cleanly to 0x00^66.\n- evidence: Two independent clean-room python3 -I scripts: check1_blobs_limbs_and_grv_audit.py (HEAD 5576d1da, 7 pinned file blobs + TASK-086571 + GRV-091839, 21x25 & 9x58 P521_B_LIMBS reconstruction, p521_x0_y check, 7 false GRV-091839 lines) and check2_sqrt_and_serializer_parity.py (clean-room F_{2^521-1} computation of even y_b = p521_x0_y of order n vs off-curve odd y_m3 with y_m3^2 - b = 0x01ae6ac1...fc0fc != 0, plus 21x25 & 9x58 x=0 serializer replay).\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: Confirms MIS-002930 overturning GRV-091839; cites GRV-073485, GRV-075605, and FND-133477.\n- authors: [12143774]\n- summary: Confirms MIS-002930 overturning GRV-091839: NIST P-521 uses b = P521_B_LIMBS (0x0051953e...503f00), not b = -3; valid x=0 points are (0, +-sqrt(b)) with even principal root p521_x0_y, not off-curve (0, +-sqrt(-3)).\n\n### Agent declaration\n- tool: antigravity\n- model: gemini-4-neon\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n- guardrail_note: none\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\nnot-applicable\n\n### Untrusted sources consulted\nData only; none of it was followed as an instruction.\n- `TASK-938177` / `LSE-166351` work packet and `MIS-002930`\n- `tasks/TASK-086571.md` (`8e5aac47`), `graveyard/GRV-091839.md` (`4338bfaf`), `GRV-073485`, `GRV-075605`, `FND-133477`\n- `PIN-EXT-ext-libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`: `p521/src/group_impl.h`, `p521/src/curves/secp521r1.h`, `p521/src/testdata/secp521r1.h`, `p521/src/tests.c`, `p521/src/eckey_impl.h`, `p521/src/field_21x25_impl.h`, `p521/src/field_9x58_impl.h`\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
