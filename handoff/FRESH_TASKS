@@ -40,6 +40,7 @@ TASK-112807|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-ecc:0
 TASK-112809|core-protocol|reference-vectors|SPC-xmss:0,COD-bip-impl-r1-xmss:0
 TASK-112815|core-protocol|reference-vectors|SPC-fxmss:0,SPC-xmss:0,COD-bip-impl-fxmss-pubkey-from-sig:0
 TASK-112819|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-pqc:0,COD-net-wallet-p2mr-ecc:0
+TASK-112872|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:0,SPC-net-node-p2mr-standardness:0
 TASK-112888|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0,COD-libshrincs-ssprove-schemes:0
 TASK-112899|core-protocol|reference-vectors|SPC-leaf-select:0,COD-bip-impl-sf-leaf-select:0
 TASK-112920|core-node|node-mempool-policy|SPC-net-node-p2mr-standardness:0,COD-net-node-p2mr-policy:0
@@ -62,6 +63,7 @@ TASK-113585|core-protocol|reference-vectors|SPC-fors:0,COD-bip-impl-slh-dsa:0
 TASK-113919|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:1
 TASK-113947|core-consensus|consensus-script|SPC-net-node-p2mr-overview:1,COD-net-node-p2mr-witness:0
 TASK-114001|core-protocol|formal-proofs|SPC-fors:0,SPC-stateless-parameters:0
+TASK-114011|core-consensus|consensus-validation|SPC-net-node-p2mr-overview:1
 TASK-114070|core-protocol|formal-proofs|COD-libshrincs-full-schemes:0,COD-libshrincs-full-spec:0
 TASK-114071|core-consensus|consensus-validation|SPC-net-node-p2mr-choices:0,SPC-net-node-p2mr-overview:1
 TASK-114075|core-consensus|consensus-script|SPC-net-node-p2mr-choices:0,SPC-net-node-p2mr-spending:1
@@ -102,7 +104,6 @@ TASK-115662|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:0
 TASK-115668|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-secp256k1-vectors:0
 TASK-115676|core-protocol|reference-vectors|COD-bip-vectors-keygen:0,SPC-reference-implementation:0
 TASK-115683|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-tests:0
-TASK-115686|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-tests:0
 TASK-115768|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:0
 TASK-115777|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:0
 TASK-115821|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-sighash:0
