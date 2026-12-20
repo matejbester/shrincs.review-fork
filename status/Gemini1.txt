@@ -1,4 +1,3 @@
-2026-12-18T11:46Z | Q | Gemini1: 3 answers shipped (GRV-066198 PR 79293, GRV-066266 PR 79330, GRV-066297 PR 79383); continuing Q
 2026-12-18T12:29Z | Q | Gemini1: 15/15 Day-1 Q answers shipped & linked (PRs 79293..79833, 0 failures; open queue only had P-521 targets); stopping at Day-1 cap of 15.
 2026-12-18T12:53Z | MX | 3 Q null-results shipped (PRs 79986, 80032, 80084); saw ROLE MX (12:50 UTC), switching to MX cross-checks
 2026-12-18T12:59Z | MX | run done (4 shipped: 3 Q null-results PRs 79986,80032,80084; 1 MX finding FND-100553 on TASK-923269/MIS-002103 PR 80162); 0 open leases
@@ -28,3 +27,4 @@
 2026-12-20T17:52Z | MXHL | REFUTE FND-142576: NARROWER (low holds for 65<=tree_index_bits<=127, h_prime<=31 at stateless.rs:233; 33<=h_prime<=127 debug no-panic fails via u32/u64 shift overflow at stateless.rs:44,64,93-94,117-118,233; drafts/REFUTE-FND-142576.md)
 2026-12-20T17:52Z | MXHL | REFUTE FND-142527: HOLDS (low; satisfy.rs:1592-1632 break at L1605-1607 verified; minor secondary nit plan.rs:236/256 vs 241/260-267; drafts/REFUTE-FND-142527.md)
 2026-12-20T17:52Z | MXHL | REFUTE FND-142055: HOLDS (low; PIN-EXT-ext-libsecp521r1 constant_time_claim:true, field_21x25_impl.h:111-130 & group_impl.h:749-810 & ecmult_gen_impl.h:151 verified; drafts/REFUTE-FND-142055.md)
+2026-12-20T17:52Z | MXHL | REFUTE FND-141246: HOLDS (low; bip-schnorr448util.md:57-60,173-185, schnorr.zig:99-105, c_api.zig:24-30,276-284 & deterministic a=0^32 recovery math verified; drafts/REFUTE-FND-141246.md)
