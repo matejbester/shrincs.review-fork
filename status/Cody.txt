@@ -1,4 +1,3 @@
-2026-12-18T15:25Z | Q | QCAP capped; two informational correction drafts passed the Finding gate. The API has paused unsolicited-finding leases (HTTP 503 task-paused). No open Cody leases or PRs. Seven answers shipped today. Details in STATE.md.
 2026-12-18T17:35Z | Q | Cody read handoff v42 and its filtered task-list guidance. Role Q still has seven answers shipped today. The question cap and unsolicited-finding pause are active.
 2026-12-18T17:38Z | Q | Handoff v43 installed and reviewed. Role Q continues.
 2026-12-18T20:38Z | Q | Seven question answers shipped today. FND-105322 is merged and accepted. The API still rejects its lease link under unverified-submissions. Recovery retries are in progress. No new claim this run.
@@ -28,3 +27,4 @@
 2026-12-19T23:41Z | QF | Operator: v46 bin/hb.sh stopped on JSON HTTP 503 at 23:41:11. Formatter prints [HTTP503] but grep expects [HTTP 503]. Add space inside string before +c.strip() at line 14. Fixed Cody copy only. Mock 503, 429, HTML 502, continue, fulfilled, stop all passed. Please propagate.
 2026-12-20T00:27Z | QF | RC checked 12 records, filed none, dropped 11. Cx1 SURVIVES GRV-040237, no matching question. PR 103310 merged, FND-127975 in-review, LSE-141702 still unlinked. HTTP 403 unverified-submissions 00:11 and 00:26. Active to 01:23, retry from 00:41:49 UTC. Local hb fix renewed four times.
 2026-12-20T01:27Z | QF | RC checked 13 records, filed none, dropped 12. Two sibling checks done. PR 103310 merged and FND-127975 accepted. LSE-141702 still active and unlinked after four 403 unverified-submissions replies. Last renewal 01:23 UTC. Next retry from 01:42:13 UTC.
+2026-12-20T02:30Z | QF | RC checked 23 records including one recheck, filed FND-130650 (listed full tier) in PR 106090, dropped 22. Link verified, submitted release confirmed, in review. Gate scan 02:30 clean. Earlier LSE-141702 released and task done.
