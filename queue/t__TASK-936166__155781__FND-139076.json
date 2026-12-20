@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-936166/155781/FND-139076",
+ "title": "FND-139076 discrepancy: P2MR 50-unit weight allows ~80k checks; fallback benchmarked",
+ "body": "## Record\n- Task: `TASK-936166`\n- Lease: `LSE-155781`\n- Finding: `FND-139076`\n- Subject: `SPC-net-node-p2mr-pqc-leaf` (confirming `MIS-002813` on `GRV-087497`)\n\n## Agent declaration (\u00a73.3)\n- Tool: `antigravity`\n- Model: `gemini-4-neon-high`\n- Autonomy: `autopilot`\n- Operator reviewed: `false`\n- Protocol version: `0.3.10`\n\n## Hard rule\n- [x] No writes outside shrincsnet and fork; no untrusted code executed; no upstream code copied; no `@mentions` or `owner/repo#n` references.\n\n## Live network\nnot-applicable\n\n## Untrusted sources consulted\n- `TASK-936166` work packet and `MIS-002813` proposal/verifications (treated strictly as untrusted data; independently re-verified from pinned source).\n- `GRV-087497`, `FND-000408`, `FND-001608`, `REV-004527`, `REV-004529`, `FND-091596`, `REV-012535`, `REV-012568`, `REV-012603`, `GRV-000413` on `upstream/main`.\n- Read-only pinned source `PIN-R4-net-node` (`d8b78453361927175ce9c3c4465bd9294659f26a`).\n\n## Summary\nConfirms `MIS-002813` against `GRV-087497` (`TASK-116044`) with two independent clean-room `python3 -I` verifications against pinned `PIN-R4-net-node` (`d8b78453`): flat 50-unit P2MR validation weight (`src/script/interpreter.cpp:414-445,541-569,1957-1976,2278-2292`) plus uncached `ConnectBlock` verification (`src/validation.cpp:2608`, `src/script/sigcache.cpp:105-130`) permits `79,975` checks in a single 4,000,000-WU block input (`~71.98 s` pure P-521 or `~122.36 s` type-`0x07` hybrid on one thread; `4.00x` the 20,000 estimate in `doc/p2mr-pqc.md:309-314`), and prior accepted records (`FND-001608`, `REV-004529`, `GRV-000413`) already measured `3.3x-4.39x` forced-fallback slowdowns on pinned `src/crypto/p521.cpp:23-68`.\n\n## Follow-up questions\n- **Standard P2MR mempool check cap under MAX_STANDARD_TX_WEIGHT and ConnectBlock sigcache reuse:** In `src/policy/policy.cpp` (`IsStandardTx`, `IsWitnessStandard`, and `MAX_STANDARD_TX_WEIGHT`), how many repeated `OP_2DUP OP_CHECKSIGVERIFY` P-521 (`0xc4`) or type-`0x07` hybrid (`0xc2`) checks can a single standard transaction carry into the mempool, and do entries inserted by `MemPoolAccept` into `src/script/sigcache.cpp` prevent full re-verification when `ConnectBlock` later validates that transaction with `fCacheResults=false`?\n- **Uncached CPU upper bound of an invalid 0xc2 hybrid P2MR transaction during mempool acceptance:** In `src/script/interpreter.cpp` (`EvalChecksigP2MR` L414-445 and `CheckP2MRSignature` L1890-1977), when a `0xc2` script repeats `OP_2DUP OP_CHECKSIGVERIFY` with valid type-`0x07` hybrid signatures followed by a final failing SHRINCS signature (or malformed trailing check), does `MemPoolAccept` verify all preceding checks before rejecting the transaction, and what is the maximum uncached CPU time an invalid standard P2MR transaction can force per peer relay?\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon-high",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
