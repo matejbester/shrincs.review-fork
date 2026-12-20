@@ -31,7 +31,7 @@ TASK-112273|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-sign:1,CO
 TASK-112276|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
 TASK-112296|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
 TASK-112357|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-vector-tests:0,COD-net-wallet-p521-verify:0
-TASK-112716|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
+TASK-112740|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1,COD-net-node-tripwire-eviction:0
 TASK-112764|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0,COD-net-node-p2mr-mempool-flags:1
 TASK-112803|core-protocol|reference-vectors|COD-bip-impl-r1-xmss:0,COD-bip-impl-fxmss-sign:0,SPC-xmss:0,SPC-fxmss:0
 TASK-112804|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0,COD-libshrincs-ssprove-reductions:0
@@ -61,7 +61,6 @@ TASK-113580|core-consensus|consensus-validation|SPC-net-node-p2mr-signet:0
 TASK-113585|core-protocol|reference-vectors|SPC-fors:0,COD-bip-impl-slh-dsa:0
 TASK-113944|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1,SPC-net-node-p2mr-standardness:0
 TASK-114001|core-protocol|formal-proofs|SPC-fors:0,SPC-stateless-parameters:0
-TASK-114011|core-consensus|consensus-validation|SPC-net-node-p2mr-overview:2
 TASK-114070|core-protocol|formal-proofs|COD-libshrincs-full-schemes:0,COD-libshrincs-full-spec:0
 TASK-114071|core-consensus|consensus-validation|SPC-net-node-p2mr-choices:0,SPC-net-node-p2mr-overview:2
 TASK-114075|core-consensus|consensus-script|SPC-net-node-p2mr-choices:0,SPC-net-node-p2mr-spending:2
@@ -133,3 +132,4 @@ TASK-116103|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1,S
 TASK-116106|core-consensus|consensus-script|COD-net-node-tripwire-marker:1
 TASK-116128|core-node|node-tests-vectors|COD-net-node-tripwire-eviction:0,COD-net-node-p2mr-tripwire-tests:0,SPC-net-node-p2mr-tripwire:0
 TASK-935077|core-consensus|consensus-validation|SPC-slh-dsa:0,SPC-sa-main:0
+TASK-938016|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:2
