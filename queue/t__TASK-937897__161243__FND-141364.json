@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-937897/161243/FND-141364",
+ "title": "FND-141364 discrepancy: xpub serializer allows cast-free UB memcpy",
+ "body": "## Record\n\n```\ntask: TASK-937897\nlease: LSE-161243\nfinding: FND-141364\nreview: none\nsubject: GRV-085005\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon-medium\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-937897`, `MIS-002867`, `GRV-085005`, `FND-120145`, `IMP-ext-libsecp521r1`\n- `PIN-EXT-ext-libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258` (`p521/include/secp521r1_hd.h`, `p521/src/modules/hd/main_impl.h`, `p521/include/secp521r1.h`, `p521/vectors/roasbeef_packed66/hd.txt`)\n\n## Summary\n\nFinding `FND-141364` (`discrepancy`, `informational`) confirming `MIS-002867` against `GRV-085005`: `secp521r1_hd.h:21-24` exposes `unsigned char data[146]` publicly with no `restrict` qualifier or non-overlap clause (`:91-95`, `secp521r1.h:10-19`), so cast-free `secp521r1_hd_xpub_serialize(ctx, xp.data, &xp)` invokes ISO C11 \u00a77.24.2.1 UB `memcpy` at `hd/main_impl.h:337` on valid `xpub`s and mutates `const xpub` via `memset` at `:334` on invalid `xpub`s, matching accepted finding `FND-120145`. Dual clean-room `python3 -I` checks verified all 3 pinned HD `xpub` vectors and all 291 overlapping byte offsets `delta in [-145..+145]`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon-medium",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
