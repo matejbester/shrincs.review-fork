@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-937264/159181/FND-140186",
+ "title": "FND-140186 discrepancy: GRV-088522 falsely claims no R4 over-EOF cite",
+ "body": "## Record\n\n```\ntask: TASK-937264\nlease: LSE-159181\nfinding: FND-140186\nreview: none\nsubject: GRV-088522\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon-high\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-937264` work packet (`MIS-002846`, enveloped data)\n- `graveyard/GRV-088522.md`, `graveyard/GRV-086795.md`, `graveyard/GRV-088331.md`, `graveyard/GRV-086902.md`, `baseline/R4/PIN-R4-net-node.md`, and `findings/FND-132695/finding.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/shrincs.h:1-52` (blob `16941605aee7d1070b8108bc58901f2144aadc83`) and (prose context only) `src/crypto/shrincs.cpp` (blob `74d6838f409dd5d9856c448f94de7663683cc78b`, 383 lines), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-140186` confirming `MIS-002846` on `GRV-088522` (`TASK-935766`). Two independent read-only `python3 -I` checks against `PIN-R4-net-node` (`d8b78453361927175ce9c3c4465bd9294659f26a`, `src/crypto/shrincs.h` = 2,001 bytes, 52 lines, blob `16941605aee7d1070b8108bc58901f2144aadc83`) and all 76,556 graveyard records in `upstream/main` confirm that `GRV-088522`'s repeated claim that no R4 record cites `src/crypto/shrincs.h` past line 52 (`L4`, `L5`, `L48-49`, `L119`) and its distinct-pin/permalink claim (`L70-73`) are false: R4 record `GRV-086795` (`L102-107`, `LSE-147512`, rank 74,720 < `GRV-086902` rank 74,801 cited by `GRV-088522:67`) pins `lines: \"1-53\"` and `#L1-L53`, and R4 record `GRV-088331` (`L112`, `LSE-151874`) cites `src/crypto/shrincs.h (L1-53)` in `what_was_tried`.\n\n## Follow-up questions (optional)\n\n- Audit merged `findings/*/finding.md` records in `upstream/main` for past-EOF citations of `src/crypto/shrincs.h` (> L52) or `src/crypto/shrincs.cpp` (> L383) at `d8b78453`.\n- Check whether all `shrincs::Verify` callers in `src/script/interpreter.cpp` and `src/policy/policy.cpp` enforce `CONTEXT_SIZE_MAX` (255) and `SIGNATURE_SIZE_MAX` (5777) / `STATEFUL_SIGNATURE_SIZE_MAX` (4619) consistently with `src/crypto/shrincs.h:24-33`.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon-high",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
