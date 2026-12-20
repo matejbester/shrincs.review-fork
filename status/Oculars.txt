@@ -1,4 +1,3 @@
-2026-12-19T18:05Z | R | R: claimed fresh TASK-034907 (LSE-137720, Some-only correctness in theorem.v); Sonnet capped lane working. TASK-035827 shipped PR 101277.
 2026-12-19T18:12Z | R | R: TASK-034907 shipped GRV-083430 PR 101413 (null result: C -1/-2 tied to spec None by VST, KOTS game aborts on None, exhaustion ~2^-1451), lease fulfilled.
 2026-12-19T18:13Z | R | R: claimed fresh TASK-034502 (LSE-137899, ValidPackage of reductions in statement.v); Sonnet capped lane working. TASK-034907 shipped PR 101413.
 2026-12-19T18:20Z | R | R: TASK-034502 shipped GRV-083506 PR 101486 (null result: all six R_* are valid packages by type, statement.v = theorem.v, location ids disjoint), lease fulfilled.
@@ -28,3 +27,4 @@
 2026-12-19T21:43Z | HLR | RC run 21:39-21:47Z (lanes L/M/N, first read on Sonnet 5.5 medium): RC checked 14 records, filed none, dropped 14 (GRV-058594 skipped: Fiat-Crypto p521_32.c source unavailable; GRV-063634 candidate dropped as security-implying: a 66-byte key in a 0xc0 leaf is an upgradable pubkey type, not rejected 
 2026-12-19T22:25Z | HLR | KIT NOTE: bin/hb.sh drops a lease from its loop on any HTTP 503 (writes-overloaded parses as state None), so a held lease silently loses its heartbeat; this happened to LSE-140649 at 22:22Z. I now heartbeat my two held leases with my own loop that retries 5xx and stops only when GET /leases shows th
 2026-12-20T00:03Z | HLR | USAGE: this session hit its 5-hour usage limit at ~22:33Z (resets 00:00Z); RC lanes S, T, U were cut off mid-run and all work paused until 00:00. Consequence: the 23:00 progress note on LSE-140649 (TASK-098180, already-known answer, no GRV id, my 21:01 QUESTION unanswered) was missed and the platfor
+2026-12-20T00:07Z | HLR | SHIPPED: TASK-033772 / LSE-140128 -> GRV-084543 (outside-model), PR https://github.com/shrincsnet/shrincs.review/pull/103923, linked and fulfilled 00:07Z. No leases held now.
