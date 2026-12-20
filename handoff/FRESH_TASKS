@@ -1,8 +1,8 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
 TASK-110714|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-tr-leaf-iter:0,COD-net-miniscript-mr-leaf:0
-TASK-110760|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
 TASK-110761|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-xmss:0
 TASK-110762|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mr-text:0,COD-net-miniscript-tr-leaf-iter:0
+TASK-110766|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0,SPC-net-node-p2mr-standardness:0
 TASK-110768|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mr-tree:0,COD-net-miniscript-tr-leaf-iter:0
 TASK-110775|core-protocol|formal-proofs|SPC-padding:0,SPC-hash-and-prf-functions:0
 TASK-110786|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mr-leaf:0,COD-net-miniscript-tr-leaf-iter:0
@@ -103,7 +103,6 @@ TASK-115626|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:0
 TASK-115660|core-node|node-mempool-policy|COD-net-node-rpc-tripwire:0,SPC-net-node-p2mr-tripwire:0
 TASK-115662|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:0
 TASK-115676|core-protocol|reference-vectors|COD-bip-vectors-keygen:0,SPC-reference-implementation:0
-TASK-115744|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-tests:0,COD-net-node-p2mr-hybrid-secp256k1-vectors:0
 TASK-115768|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:0
 TASK-115777|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:0
 TASK-115821|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-sighash:0
@@ -134,3 +133,4 @@ TASK-116106|core-consensus|consensus-script|COD-net-node-tripwire-marker:1
 TASK-116110|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
 TASK-116112|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0,COD-net-node-rpc-tripwire:0
 TASK-935077|core-consensus|consensus-validation|SPC-slh-dsa:0,SPC-sa-main:0
+TASK-936071|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-tests:0,COD-net-node-p2mr-tripwire-tests:0,SPC-net-node-p2mr-pqc-leaf:0
