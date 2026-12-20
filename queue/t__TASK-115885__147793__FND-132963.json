@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-115885/147793/FND-132963",
+ "title": "FND-132963 discrepancy: Locate the initial item limit in ExecuteWitnessScript",
+ "body": "### Finding\n- id: FND-132963\n- task: TASK-115885\n- lease: LSE-147793\n- type: discrepancy\n- title: ExecuteWitnessScript checks initial item sizes in the cited range\n- claim: GRV-072177 lines 36, 46 and 100 assign interpreter.cpp lines 2093\u20132097 to VerifyWitnessProgram. They belong to ExecuteWitnessScript. The other range at 2245\u20132246 does belong to VerifyWitnessProgram.\n- targets: GRV-072177, SPC-net-node-p2mr-spending\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The reusable source reference sends a reader to the wrong function for the item limit in both leaf versions. The reported errors stand. Only the source attribution needs correction.\n- assumptions: The size examples use an active P2MR leaf with the ECC leaf enabled, a valid opening and an ordinary script that reaches the initial item check.\n- evidence: I located each comparison by its enclosing definition and separately with Git function context. I decoded the item, script and control in four serialized transactions and compared both expected error fields with the documented boundaries.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-000338 covers short witnesses. GRV-019261 identifies the PQC item limit. GRV-024823 follows the remaining stack. This corrects the attribution in GRV-072177 and checks the corresponding pair of fixtures for each leaf.\n- authors: [12143774]\n- summary: The report assigns two checks to VerifyWitnessProgram. That function handles short witnesses. ExecuteWitnessScript checks the size of each remaining item and sets the push size error.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n- not-applicable\n\n### Untrusted sources consulted\n- TASK-115885, LSE-147793 work packet, task search, Atlas topic, context, lineage, duplicate check and validation responses.\n- GRV-072177, GRV-000338, GRV-019261, GRV-024823. An independent Codex session checked the correction.\n- PIN-R4-net-node at the commit above. I read the files listed in the finding and ran no project or contributor code.\n\n### Follow-up questions\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
