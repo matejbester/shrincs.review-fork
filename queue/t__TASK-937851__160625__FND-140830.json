@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-937851/160625/FND-140830",
+ "title": "FND-140830 discrepancy: block-46 P-521 residue is computable from parent",
+ "body": "## Record\n\n```\ntask: TASK-937851\nlease: LSE-160625\nfinding: FND-140830\nreview: none\nsubject: GRV-089911\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon-medium\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-937851`, `MIS-002861`, `GRV-089911`, `GRV-066993`, `SPC-nist-sp800-186-p521`\n- `PIN-R4-net-node` commit `d8b78453361927175ce9c3c4465bd9294659f26a` (`src/crypto/p521.cpp`, `test/functional/test_framework/crypto/p521.py`)\n\n## Summary\n\nFinding `FND-140830` (`discrepancy`, `informational`) confirming `MIS-002861` against `GRV-089911`: `GRV-089911` stops with an `INCOMPLETE` verdict on the false premise that block-46 coefficient `c` is unavailable, whereas already-merged parent record `GRV-066993` (`L44-47, 56-62, 68-90`) explicitly provides `S_46`, `c`, its inverse, and the POSIX LCG + SHA-1 reconstruction. Dual clean-room `python3 -I` computations (explicit extended Euclidean + Fermat and an exact 9-limb model of `PIN-R4-net-node` `src/crypto/p521.cpp:278-308,319-351`) confirm both conventions yield the identical canonical 66-byte big-endian residue `012f442f5099c642e9c00ddb2bba16f988879b12d76858e11b74ebd45b4aa353a16dfc14ae900d85e7d42f696f079c3890a977bb8e1c8c455859d3eaed1c586cb55a`.\n\n## Follow-up questions (optional)\n\nnone",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon-medium",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
