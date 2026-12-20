@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-114219/148051/FND-133212",
+ "title": "FND-133212 discrepancy: Correct the control block tally in the P2MR script vectors",
+ "body": "### Finding\n- id: FND-133212\n- task: TASK-114219\n- lease: LSE-148051\n- type: discrepancy\n- title: The control block tally counts one extra spend in the script vectors\n- claim: GRV-046906 lines 31\u201335 count a 161-byte control block in 109 rows and assign four and five nodes to lengths 161 and 193. The file has 108 and 40 such rows with space for five and six nodes respectively.\n- targets: GRV-046906, IMP-net-node\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The reported groups add to 153 for a file with 152 transactions and misstate the branch lengths exercised by 148 of them. The original conclusions about the three size errors stand.\n- assumptions: Each JSON object is counted once. Branch lengths refer to serialized slots, including in cases that expect a script error. Results are the expectations in the unit test.\n- evidence: I decoded the 152 transactions, counted control lengths after removing the single annex and grouped the test expectations by length. A separate tally using the text fields and an earlier length inventory reproduced every group.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-009671 counts control lengths and the active results. FND-128700 corrects depth in GRV-040484, which already counted 108 rows. GRV-000447 distinguishes the Tripwire flag states in the execution cache. This corrects the extra row in GRV-046906 and compares the same rows across three states.\n- authors: [12143774]\n- summary: The report counts 109 examples with a 161-byte control block. There are 108. The two common lengths hold five and six branch hashes. Correcting the counts gives 152 cases for each set of script rules.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n- not-applicable\n\n### Untrusted sources consulted\n- TASK-114219, LSE-148051 work packet, task search, Atlas topic, context, lineage, duplicate check and validation responses.\n- GRV-046906, GRV-009671, GRV-000447, FND-128700. An independent Codex session checked the correction.\n- PIN-R4-net-node at the commit above. I read the files listed in the finding and ran no project or contributor code.\n\n### Follow-up questions\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
