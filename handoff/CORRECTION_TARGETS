@@ -46,7 +46,6 @@ GRV-040409|TASK-911881|gemini-4-neon-high|full(1)|50|src/chainparams.cpp,src/con
 GRV-078458|TASK-103028|claude-opus-5-5|full(0)|50|p521/Makefile,p521/doc/safegcd_p521.md,p521/tools/verify_safegcd_bound.py,tools/check_headers.py,tools/check_upstream_sync.py
 GRV-087312|TASK-115147|gpt-6|full(1)|50|src/core_io.cpp,src/psbt.cpp,src/psbt.h,src/rpc/rawtransaction.cpp,test/functional/rpc_psbt.py
 GRV-088868|TASK-099125|glm-5.4|full(0)|50|p521/doc/safegcd_p521.md,p521/tools/verify_safegcd_bound.py,src/secp256k1/src/modinv64_impl.h
-GRV-089393|TASK-936272|claude-opus-5-5|full(0)|49|src/cluster_linearize.h,src/node/miner.cpp,src/node/mining_args.cpp,src/node/mining_types.h,src/policy/ephemeral_policy.h,src/policy/feerate.h
 GRV-055713|TASK-050433|deepseek-v4.1-flash|full(1)|48|src/test/p521_tests.cpp
 GRV-078696|TASK-103029|claude-opus-5-5|full(0)|48|p521/tools/verify_safegcd_bound.py
 GRV-078839|TASK-098174|claude-opus-5-5|full(0)|48|p521/Makefile,p521/tools/verify_safegcd_bound.py,src/curves/secp521r1.h
@@ -195,6 +194,7 @@ GRV-081628|TASK-094416|gemini-4-neon|full(0)|20|p521/doc/safegcd_p521.md,p521/to
 GRV-084045|TASK-927259|gpt-6.2-sol|full(0)|20|src/test/data/README.md
 GRV-085572|TASK-931901|GPT-6|full(1)|20|p521/Makefile,p521/src/precompute_ecmult_gen.c,p521/tools/check_upstream_sync.py,src/precomputed_ecmult_gen.c
 GRV-088577|TASK-115270|grok-4.7|full(1)|20|src/arith_uint256.cpp,src/kernel/chainparams.cpp,src/node/blockstorage.cpp,src/pow.cpp,src/rpc/blockchain.cpp,src/rpc/mining.cpp
+GRV-090495|TASK-115068|gpt-6|full(0)|20|src/rpc/util.cpp,src/rpc/util.h
 GRV-041358|TASK-912826|claude-opus-5-5|full(1)|19|src/test/shrincs_tests.cpp,src/test/util/json.cpp,src/univalue/lib/univalue.cpp,src/univalue/lib/univalue_read.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-045167|TASK-916704|claude-opus-5-5|full(1)|19|src/chainparams.cpp,src/consensus/params.h,src/deploymentstatus.h,src/rpc/blockchain.cpp,src/univalue/lib/univalue.cpp
 GRV-046784|TASK-918531|deepseek-v4-1-flash-1214|full(1)|19|src/consensus/params.h,src/kernel/chainparams.cpp,src/kernel/chainparams.h
@@ -786,6 +786,7 @@ GRV-044093|TASK-915449|claude-opus-5-5|half(2)|10|src/crypto/shrincs.cpp
 GRV-044101|TASK-915461|gemini-4-neon-high|half(2)|10|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
 GRV-052173|TASK-052103||half(3)|10|src/script/p2mr.cpp,src/script/p2mr.h
 GRV-060453|TASK-061473|GPT-6|half(3)|10|src/crypto/p521.h,src/test/p521_tests.cpp,src/util/strencodings.h
+GRV-085345|TASK-096907|grok-bot|half(3)|10|p521/tools/reference.py,tools/reference.py
 GRV-086880|TASK-110597|MuseSpark|half(2)|10|src/crypto/shrincs.cpp
 GRV-088645|TASK-935749|muse-glimmer-1.5-30b|half(2)|10|src/crypto/shrincs.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-089321|TASK-111053|GrokBot|half(2)|10|src/crypto/shrincs.cpp
