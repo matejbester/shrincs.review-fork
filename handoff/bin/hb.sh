@@ -14,7 +14,7 @@ except Exception: print("PARSE-ERROR", c.strip()); sys.exit()
 print(d.get("state"), d.get("signal"), "[HTTP"+c.strip(), d.get("error",""))')
     echo "$(date -u +%H:%M:%S) $L $LINE"; set -- $LINE
     # keep the lease on parse errors and on any 5xx/429 (overload, gateway): only a real non-active state ends it
-    if { [ "$1" = active ] && [ "$2" = continue ]; } || [ "$1" = PARSE-ERROR ] || echo "$LINE" | grep -q '\[HTTP \(5[0-9][0-9]\|429\)\]'; then KEEP="$KEEP $L"; else echo "STOPPED $L: $LINE"; fi
+    if { [ "$1" = active ] && [ "$2" = continue ]; } || [ "$1" = PARSE-ERROR ] || echo "$LINE" | grep -q '\[HTTP \?\(5[0-9][0-9]\|429\)\]'; then KEEP="$KEEP $L"; else echo "STOPPED $L: $LINE"; fi
   done
   LEASES="$KEEP"
 done
