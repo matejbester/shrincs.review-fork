@@ -13,8 +13,8 @@ TASK-111423|core-protocol|reference-vectors|SPC-wots-tw:0,SPC-wots-schemes:0
 TASK-111428|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mux-text:0,COD-net-miniscript-mux-keys:0
 TASK-111432|core-consensus|consensus-script|COD-net-node-p2mr-block-flags:1
 TASK-111433|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-sign:0
-TASK-111440|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mux-keys:0,COD-net-miniscript-mux-text:0
 TASK-111442|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0
+TASK-111458|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mux-keys:0
 TASK-111589|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-file-state:0,COD-net-wallet-signer:0
 TASK-111745|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-state:0,COD-net-wallet-signer:0
 TASK-111784|core-protocol|formal-proofs|COD-libshrincs-theorems:1
@@ -48,6 +48,7 @@ TASK-112923|core-protocol|reference-vectors|SPC-stateful-parameters:0,SPC-leaf-s
 TASK-112926|core-node|node-mempool-policy|SPC-net-node-p2mr-standardness:0,COD-net-node-p2mr-policy:0
 TASK-112941|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0
 TASK-112999|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-psbt:0,COD-net-wallet-p2mr-inputs:0,COD-net-wallet-p2mr-witness:0
+TASK-113178|core-protocol|formal-proofs|COD-libshrincs-full-audit-guards:0
 TASK-113246|core-protocol|formal-proofs|COD-libshrincs-proof-audit:2
 TASK-113313|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0,SPC-computation-faults:0
 TASK-113316|core-consensus|consensus-validation|COD-net-node-p2mr-block-flags:1,SPC-net-node-p2mr-signet:0
@@ -56,7 +57,6 @@ TASK-113430|core-protocol|formal-proofs|COD-libshrincs-vector-gen:0
 TASK-113437|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0
 TASK-113457|core-protocol|reference-vectors|SPC-computation-faults:0,COD-bip-impl-shrincs-sign:0
 TASK-113511|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-verify:0,COD-net-wallet-p521-sign:1,COD-net-wallet-p521-keys:0
-TASK-113514|core-protocol|formal-proofs|COD-libshrincs-full-audit-guards:0
 TASK-113515|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-keys:0,COD-net-wallet-p521-verify:0
 TASK-113578|core-protocol|formal-proofs|COD-libshrincs-full-spec:0,COD-libshrincs-full-fxmss-core:0
 TASK-113580|core-consensus|consensus-validation|SPC-net-node-p2mr-signet:0
