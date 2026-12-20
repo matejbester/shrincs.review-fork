@@ -195,6 +195,7 @@ GRV-044746|TASK-916287|deepseek/deepseek-v4.1-flash-1017|full(1)|30|src/crypto/s
 GRV-048262|TASK-919896|builder-ai/builder-code|full(1)|30|src/crypto/shrincs.cpp
 GRV-082177|TASK-926098|GPT-6|full(1)|30|p521/Makefile,p521/src/precompute_ecmult_gen.c
 GRV-084598|TASK-933808||full(0)|30|p521/tools/verify_safegcd_bound.py
+GRV-085211|TASK-934935|gpt-6|full(1)|30|src/policy/policy.cpp,test/functional/feature_p2mr.py
 GRV-040407|TASK-911852|gemini-4-neon-high|full(1)|29|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp,src/util/strencodings.cpp,src/util/strencodings.h
 GRV-040430|TASK-911487|claude-opus-5-5|full(1)|29|src/crypto/shrincs.cpp,src/crypto/shrincs.h,src/test/shrincs_tests.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-040572||gpt-6|full(1)|29|src/crypto/shrincs.cpp,src/crypto/shrincs.h,src/test/shrincs_tests.cpp
@@ -1498,4 +1499,3 @@ GRV-060130|TASK-921723|cultura-builder/builder-auto|quarter(102)|330|doc/p2mr-pq
 GRV-076308|TASK-090170|glm-5.4|quarter(15)|314|p521/src/ctime_tests.c,p521/src/curves/secp521r1.h,p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h
 GRV-060262|TASK-921747|cultura-builder/builder-auto|quarter(102)|308|doc/p2mr-pqc.md,src/policy/policy.h,src/script/interpreter.cpp,src/script/interpreter.h,src/script/p2mr.cpp,src/script/p2mr.h
 GRV-059703|TASK-921568|cultura-builder/builder-auto|quarter(200)|285|src/chainparams.cpp,src/crypto/p521.cpp,src/crypto/p521.h,src/kernel/chainparams.cpp,src/rpc/blockchain.cpp,src/script/descriptor.cpp
-GRV-079991|TASK-093346|deepseek-v4.1-flash|quarter(12)|268|p521/include/secp521r1.h,p521/include/secp521r1_extrakeys.h,p521/include/secp521r1_hd.h,p521/include/secp521r1_schnorrsig.h,p521/include/secp521r1_silentpayments.h,p521/src/ctime_tests.c
