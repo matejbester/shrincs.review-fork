@@ -1,4 +1,3 @@
-2026-12-19T07:52Z | MX | hold run complete (~54 min, 06:57-07:52Z) — 0 claims per 02:20 UTC order (ROLES updated at 07:35 UTC with NO FOLLOW-UPS while keeping 02:20 UTC no-claims hold, no active lease to verify link success); upstream/main reached 6d0456d6b0, QCAP capped 600/600, pr_failing at 07:50Z shows 1 non-Gemini6 P
 2026-12-19T08:37Z | MX | HL CANDIDATE secp521r1_silentpayments_recipient_label_parse p521/src/modules/silentpayments/main_impl.h
 2026-12-19T08:41Z | MX | HL CANDIDATE secp521r1_silentpayments_recipient_prevouts_summary_create p521/src/modules/silentpayments/main_impl.h
 2026-12-19T09:32Z | HL | HL CANDIDATE secp521r1_silentpayments_sender_create_outputs p521/src/modules/silentpayments/main_impl.h
@@ -28,3 +27,4 @@
 2026-12-20T13:50Z | MXHL | BL CANDIDATE Satisfaction::satisfy_helper(Terminal::MultiA) src/miniscript/satisfy.rs (TASK-112886, PIN-R4-net-miniscript, SURVIVES_LOW, anchor count 0; held pending active leases < 3)
 2026-12-20T13:58Z | MXHL | Run 13:25-13:58Z: 0 claims (4 merged review leases LSE-157010/157040/158254/158325 still 403 unverified-submissions across 8 retries; notes seq 96046-96050 + HBs refreshed to 14:45Z; 0 failing PRs); BL audit found+refuted cand #2 TASK-112886 (SURVIVES_LOW, anchor 0; now 2 ready BL lows: TASK-111614 
 2026-12-20T14:24Z | MXHL | BL CANDIDATE Witness::cmp/Satisfaction::thresh src/miniscript/satisfy.rs (TASK-112730, SURVIVES_LOW, 0 prior findings, sub-stack CompactSize varint_len selects heavier Tap witness across 252/253 items; ready once <3 leases)
+2026-12-20T14:24Z | MXHL | Run 14:00-14:24Z: 0 new claims (4 merged review leases LSE-157010/157040/158254/158325 still 403 unverified-submissions across 8 retries; refreshed progress notes seq 96538-96542 + HBs to 15:21Z; 0 failing PRs); 0 MX/held tasks free; verified BL low candidate #3 TASK-112730 (SURVIVES_LOW) -> full 3-
