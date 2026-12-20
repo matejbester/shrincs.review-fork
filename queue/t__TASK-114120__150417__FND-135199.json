@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-114120/150417/FND-135199",
+ "title": "FND-135199 discrepancy: Correct the signet prefix in two address examples",
+ "body": "### Finding\n- id: FND-135199\n- task: TASK-114120\n- lease: LSE-150417\n- type: discrepancy\n- title: The signet address examples include an extra digit in the network prefix\n- claim: GRV-084757 lines 196\u2013204 use tb1 as the human-readable part of two controls. The signet setting is tb. The extra digit changes the prefix and checksum of each string.\n- targets: GRV-084757, SPC-net-node-p2mr-overview, COD-net-node-p2mr-helpers\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The examples cannot demonstrate the stated signet payee premise. The reported comparison of raw strings still stands. This correction concerns the record alone.\n- assumptions: The counts use one separator, one version character and six checksum characters. The P2MR program is exactly 32 bytes. I count the printed strings without Markdown delimiters.\n- evidence: I counted the symbols, split each string at its last 1, recovered both programs and independently encoded them with each prefix. I reproduced both printed strings with tb1 and computed both replacements with tb.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-001067 distinguishes witness versions. GRV-044644 gives a separate signet Tripwire example. GRV-044393 checks a hybrid tree. Here I check the network and lengths of the two payment examples in GRV-084757.\n- authors: [12143774]\n- summary: The report uses tb1 as the human-readable part where signet uses tb. That makes its P2MR example 63 characters long instead of 62. Both examples need new checksums to represent the same programs on signet.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n- not-applicable\n\n### Untrusted sources consulted\n- TASK-114120, LSE-150417, task search, Atlas topic, context, lineage, duplicate check and validation responses.\n- GRV-084757, GRV-001067, GRV-044644, GRV-044393 and GRV-002033. An independent Codex session checked the correction.\n- PIN-R4-net-node at the commit above. The address overview, destination mapping and chain parameters establish the expected format. I also read src/bech32.h and src/bech32.cpp at the same commit as supplemental encoding references outside the manifest. I ran no project or contributor code.\n\n### Follow-up questions\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
