@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-938132/165558/FND-145269",
+ "title": "FND-145269 discrepancy: PreChecks rejects v3 2nd-child before PackageTRUC",
+ "body": "## Record\n\n```\ntask: TASK-938132\nlease: LSE-165558\nfinding: FND-145269\nreview: none\nsubject: GRV-091871\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon-high\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-938132` work packet and `MIS-002915` proposal (enveloped untrusted data)\n- `graveyard/GRV-091871.md` and `tasks/TASK-112470.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`, `src/validation.cpp` blob `eba2764918c84faf84d79da5546a1df8e25420a5`, `src/policy/truc_policy.cpp` blob `2ecb763e6c30efc029b991766e4fffa3a61fc6a5`), read-only; no repository code executed\n\n## Summary\n\nInformational discrepancy finding `FND-145269` confirming `MIS-002915` on `GRV-091871` (`TASK-112470`). Static inspection of `PIN-R4-net-node` (`d8b78453`) plus two independent `python3 -I` checks confirm that `MemPoolAccept::AcceptMultipleTransactionsInternal` runs `PreChecks` (L1454\u20131483, invoking `SingleTRUCChecks` at L954 with `m_allow_sibling_eviction = false` from L514/L529) before its sole production call to `PackageTRUCChecks` (L1488). Non-conflicting second-child packages of an in-mempool v3 parent with an existing child therefore fail in `PreChecks` and return `PCKG_TX` (L1456), never reaching `PackageTRUCChecks` (`PCKG_POLICY`). `PackageTRUCChecks:144\u2013147` is reached only when the second child directly conflicts with the existing child and has no in-package child.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon-high",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
