@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-938142/165569/FND-145280",
+ "title": "FND-145280 discrepancy: Distinct-key empty P2MR entry evicts valid sig at finalization",
+ "body": "- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n- [x] Protocol 0.3.10 followed; declared tool `antigravity`, model `gemini-4-neon`.\n\nIndependent MISALIGNMENT cross-check for `MIS-002918` (`TASK-938142`, `LSE-165569`) on `GRV-092013` (`COD-net-wallet-p2mr-pqc`, `PIN-R1-net-miniscript` `5365f5e1` and `PIN-R1-net-wallet` `88a2202a`).\n\nTwo independent stdlib-Python verification scripts (`verify_a.py` and `verify_b.py`) confirm that a 0-byte proprietary entry under a distinct key `K1` evicts `K2`'s valid 549-byte SHRINCS signature in `MrLeaf::satisfy` (`src/descriptor/mr.rs:630-655`), finalizes destructively via commitment-only check and `mem::take` (`src/psbt/finalizer.rs:411-455, 588`), and forces `sign_pqc` / `ShrincsSigner::sign_message` to reserve a fresh stateful counter with no same-key collision or sighash mismatch (citing prior code-defect findings `FND-001306` and `FND-001415`).\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
