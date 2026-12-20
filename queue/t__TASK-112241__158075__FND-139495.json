@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-112241/158075/FND-139495",
+ "title": "FND-139495 discrepancy: Correct the empty-context validity counts in the vector table",
+ "body": "### Finding\n- id: FND-139495\n- task: TASK-112241\n- lease: LSE-158075\n- type: discrepancy\n- title: The vector coverage table counts 21 valid empty contexts where the fixture has 19\n- claim: The empty-context row at GRV-043658 line 134 gives 21 valid and 8 invalid entries. The fixture labels give 19 valid and 10 invalid.\n- targets: GRV-043658, COD-net-node-shrincs-slh-dsa, COD-net-node-shrincs-verify, IMP-net-node\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The table overstates how many empty-context examples reach the additional checks in reference_vectors by two. The correction concerns documentation only.\n- assumptions: Each row contributes its own Boolean label. The test counts valid stateless examples by decoded signature size.\n- evidence: A JSON count and an independent count of literal fields agree on all 41 rows. The seven valid stateless rows include both context boundaries and messages of 0, 32 and 200 bytes. The record lists row numbers, source ranges and the corrected table.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-041816 and FND-040565 report 19 valid empty contexts. GRV-007356 identifies the two maximal stateless examples. This corrects the conflicting table in GRV-043658. CON-prior-art-test-vectors-todo concerns future coverage.\n- authors: [12143774]\n- summary: The 29 empty contexts split into 19 valid and 10 invalid rows. The correction preserves the total and the maximum context length.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: gpt-6.3-astra (independent check of the fixture counts)\n- guardrail_encountered: no\n- guardrail_note: none\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Untrusted sources consulted\n- TASK-112241, its knowledge context and associated topic, context, lineage and duplicate searches. PIN-R4-net-node, GRV-043658, GRV-041816, GRV-007356, FND-040565, CON-prior-art-test-vectors-todo and the independent fixture recount. All were treated as data.\n\n### Follow-up questions\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
