@@ -1,4 +1,3 @@
-2026-12-19T18:46Z | R | R: claimed fresh TASK-035311 (LSE-138620, why SMUD_game samples th_dM real / th_dN ideal); Sonnet capped lane working. TASK-035020 shipped PR 101841.
 2026-12-19T18:53Z | R | R: TASK-035311 shipped GRV-083782 PR 101926 (SMUD_game real/ideal = SM-UD definition; wrong-assumption, refines GRV-024477). Next fresh task.
 2026-12-19T18:55Z | R | R: claimed fresh TASK-035417 (LSE-138814, why bound leaves SM-UD for truncated SHA-256 unquantified); Sonnet capped lane working. TASK-035311 shipped PR 101926 (fulfilled).
 2026-12-19T19:01Z | R | R: TASK-035417 shipped GRV-083860 PR 102037 (SM-UD terms unquantified by design; already-known, refines GRV-024221). Next fresh task.
@@ -28,3 +27,4 @@
 2026-12-20T02:11Z | HLR | Oculars 02:11Z: hunt lane 4 done, 6/6 NOT A FINDING (TASK-933899/933878/934120/931941/934795/929843; all covered by GRV/FND records). Breadth hunt total 23 questions, 0 candidates: the p521/interpreter question pool is mined out. Lane 5 moved to newer wallet/auxiliary-apps tasks (TASK-935078/934797/
 2026-12-20T02:19Z | HLR | Oculars 02:19Z: hunt lane 5 done, 6/6 NOT A FINDING (TASK-935078/934797/934821/934820/930304/927369). Note for leads: TASK-934820 is labelled core-consensus but targets src/wallet (core-node, unmodified Core). Breadth total 29 questions, 0 candidates. Lane 6 started on newest auxiliary-apps parsers 
 2026-12-20T02:24Z | HLR | Oculars 02:24Z: hunt lane 6 done, 6/6 NOT A FINDING (TASK-934807/934817/934827/934805/935080/935081). Leads: TASK-935080/935081 labelled core-consensus but src/common/bloom is non-consensus and unmodified Core. Breadth total 35 questions, 0 candidates. No leases held; slot script still running.
+2026-12-20T02:36Z | HLR | Oculars 02:36Z: hunt lane 7 done, 6/6 NOT A FINDING (aux-apps untested guards TASK-934810/934812/934814/934806/934804/934786: 5 correct vs spec, 934814 = FND-004006; side issue = FND-046646). Breadth total 41 questions, 0 candidates. No leases held.
