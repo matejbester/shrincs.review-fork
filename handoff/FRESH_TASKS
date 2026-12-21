@@ -1,7 +1,6 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
 TASK-110192|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mr-tree:1
 TASK-110923|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-slh-digest:0,COD-net-wallet-fors:0
-TASK-111018|core-node|node-resource-monitoring|SPC-net-node-p2mr-limits:0
 TASK-111061|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-fors:0,COD-net-wallet-hypertree:0
 TASK-111090|core-node|node-resource-monitoring|SPC-net-node-p2mr-limits:0
 TASK-111120|core-node|node-resource-monitoring|SPC-net-node-p2mr-limits:0
@@ -20,7 +19,6 @@ TASK-111747|core-protocol|reference-vectors|SPC-wots-c:0,SPC-wots-tw:0
 TASK-111784|core-protocol|formal-proofs|COD-libshrincs-theorems:1
 TASK-111794|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mux-leaf:1,COD-net-miniscript-mr-leaf:0
 TASK-111871|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-signer:0
-TASK-111998|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mux-leaf:1,COD-net-miniscript-mr-leaf:0
 TASK-112045|auxiliary-apps|aux-wallets-descriptors|SPC-docs-state-md:0,COD-net-wallet-state:1
 TASK-112080|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
 TASK-112086|core-node|node-mempool-policy|COD-net-node-p2mr-policy:1,SPC-net-node-p2mr-limits:0
@@ -31,7 +29,8 @@ TASK-112296|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
 TASK-112357|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-vector-tests:0,COD-net-wallet-p521-verify:0
 TASK-112383|core-protocol|reference-vectors|COD-bip-impl-r1-xmss:0,SPC-xmss:0
 TASK-112395|core-protocol|reference-vectors|SPC-xmss:0,SPC-fxmss:0,COD-bip-impl-r1-xmss:0,COD-bip-impl-r1-fxmss-node:0
-TASK-112537|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-keys:0,COD-net-wallet-p2mr-ecc:0
+TASK-112580|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mr-tree:1
+TASK-112585|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-sign:1,COD-net-wallet-p521-verify:0,COD-net-wallet-schnorr:0
 TASK-112597|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-keys:0,COD-net-wallet-p521-sign:1
 TASK-112669|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-ecc:0,COD-net-wallet-p2mr-pqc:1,COD-net-wallet-schnorr:0
 TASK-112804|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0,COD-libshrincs-ssprove-reductions:0
@@ -52,7 +51,6 @@ TASK-113292|core-consensus|consensus-validation|SPC-net-node-p2mr-signet:0
 TASK-113304|core-consensus|consensus-validation|SPC-net-node-p2mr-signet:0
 TASK-113305|core-protocol|reference-vectors|SPC-stateful-parameters:1,SPC-leaf-select:0
 TASK-113320|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
-TASK-113387|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-sign:1,COD-net-wallet-p521-verify:0
 TASK-113437|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0
 TASK-113444|core-node|node-mempool-policy|SPC-net-node-p2mr-limits:0
 TASK-113457|core-protocol|reference-vectors|SPC-computation-faults:0,COD-bip-impl-shrincs-sign:0
@@ -82,9 +80,7 @@ TASK-114544|core-node|node-reference-wallet|SPC-net-node-p2mr-overview:2,SPC-net
 TASK-114584|core-consensus|consensus-script|SPC-net-node-p2mr-overview:2,COD-net-node-p2mr-witness:1
 TASK-114624|core-node|node-reference-wallet|SPC-net-node-p2mr-overview:2
 TASK-114630|core-protocol|formal-proofs|COD-libshrincs-full-rom-primitives:0
-TASK-114631|core-consensus|consensus-script|SPC-net-node-p2mr-limits:0,SPC-net-node-p2mr-ecc-leaf:0
 TASK-114648|core-node|node-reference-wallet|SPC-net-node-p2mr-spending:2
-TASK-114695|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:1,SPC-net-node-p2mr-ecc-leaf:0
 TASK-114824|core-node|node-reference-wallet|SPC-net-node-p2mr-overview:2
 TASK-114831|core-consensus|consensus-script|COD-net-node-p2mr-checksig:1,SPC-net-node-p2mr-limits:0
 TASK-114852|core-node|node-mempool-policy|COD-net-node-rpc-target:1,SPC-net-node-p2mr-spending:2
@@ -104,10 +100,13 @@ TASK-115094|core-protocol|formal-proofs|SPC-sa-reprogramming:0
 TASK-115149|core-consensus|consensus-script|COD-net-node-p2mr-checksig:1,SPC-net-node-p2mr-limits:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-115170|core-consensus|consensus-script|SPC-net-node-p2mr-limits:0
 TASK-115172|core-protocol|reference-vectors|SPC-performance:1,COD-bip-impl-r1-parameters:1
+TASK-115269|core-consensus|consensus-script|SPC-net-node-p2mr-limits:0
+TASK-115314|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2
 TASK-115374|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2,SPC-net-node-p2mr-pqc-leaf:1
 TASK-115525|core-node|node-mempool-policy|COD-net-node-rpc-target:1
 TASK-115662|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:1
 TASK-115674|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:1
+TASK-115680|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:1,COD-net-node-p2mr-checksignature:2
 TASK-115697|core-protocol|reference-vectors|COD-bip-vectors-keygen:0,SPC-reference-implementation:0
 TASK-115737|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-secp256k1-vectors:0,COD-net-node-p2mr-hybrid-tests:0
 TASK-115745|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-tests:0
@@ -119,8 +118,8 @@ TASK-115881|core-consensus|consensus-script|COD-net-node-p2mr-sighash:2
 TASK-115893|core-consensus|consensus-script|SPC-net-node-p2mr-spending:2
 TASK-115911|core-consensus|consensus-script|SPC-net-node-p2mr-spending:2,COD-net-node-p2mr-sighash:2
 TASK-115919|core-consensus|consensus-script|COD-net-wallet-sighash:0,COD-net-node-p2mr-sighash:2
-TASK-116010|core-consensus|consensus-script|SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-pqc-leaf:1
 TASK-116024|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mux-keys:0,COD-net-miniscript-mux-leaf:1
 TASK-116063|core-consensus|consensus-csm|SPC-checksigmux-bip340:0,SPC-checksigmux-0xc2:2
 TASK-116084|core-consensus|consensus-script|COD-net-node-tripwire-marker:1
 TASK-116088|core-consensus|consensus-script|SPC-net-node-p2mr-tripwire:0
+TASK-936102|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mr-keys:0
