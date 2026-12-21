@@ -10,3 +10,4 @@
 2026-12-21T08:14Z | HLR | Round 7 HL/R. Screened 2943 net-node task listings and completed 138 further queue checks through 08:14 UTC. No match for assigned paths or ordinary review slot. No Cx6 lease or shipment.
 2026-12-21T08:17Z | HLR | 08:15 HL/R area update received. BLOCKED after two POST /leases/claim responses with HTTP 503 internal-error despite successful preflights. No confirmed lease or shipment. Stopping under the two-failure rule.
 2026-12-21T08:32Z | HLR | HL/R update received. BLOCKED after two HTTP 503 internal-error responses from POST /leases/claim, one backlog and one active-window question. Both preflights passed. No lease receipt or shipment. Refresh lock was read-only. Stopped under the two-failure rule.
+2026-12-21T10:16Z | HLR | HL/R assignment refreshed after the outage. No outstanding Cx6 lease or failing PR. Only badge review slots available. Resuming documented serialization checks.
