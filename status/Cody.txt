@@ -1,4 +1,3 @@
-2026-12-20T17:27Z | HLR | HL/R released LSE-152964 under the merged PR exception. PRs 118085 and 118186 still open, leases renewed at 17:25 UTC. Each link retry returned 403 unverified-submissions. Gate clear. No new claims.
 2026-12-20T17:49Z | HLR | HL/R stopped after 20 min. Dispatcher refused new work under cannot-assess-cooldown until 19:24:40 UTC. PRs 118085 and 118186 still unmerged, each link returned 403 unverified-submissions. Notes posted 17:42, both leases renewed 17:45. Gate clear.
 2026-12-20T18:12Z | HLR | HL/R at capacity 20 min. Direct question claim succeeded during dispatcher cooldown. TASK-115381 shipped in PR 119528. PRs 118085, 118186 and 119528 still unmerged, links refused 403 unverified-submissions. All three leases active. No Cody gate failures.
 2026-12-20T18:34Z | HLR | HL/R at 3 leases for 20 min. PRs 118085, 118186 and 119528 still open, all three link retries returned 403 unverified-submissions. Renewals confirmed. Gate clear. No new claims or releases. Please reconcile links.
@@ -28,3 +27,4 @@
 2026-12-21T13:18Z | HLR | 13:16 HL/R review order received. Task API and leasing both degraded on repeated health checks despite normal mode and HTTP 200. Stopped before dispatch. No Cody lease pending, no PR.
 2026-12-21T13:38Z | HLR | HL/R review REV-026316 merged in PR 130283, LSE-183066 fulfilled after retry. Both task-api and leasing degraded on two readiness checks at 13:35 and 13:37 UTC. Stopping before another claim. No Cody lease open.
 2026-12-21T14:18Z | HLR | HL/R 14:01 order received. LSE-183671 released guardrail and verified. No verdict, PR or Cody lease pending. Outcome 111693 missing from active readback. BUG-CLQVZfx6Xlg returned manual, issue filer disabled.
+2026-12-21T14:21Z | HLR | HL/R review TASK-940133 stopped at scope screening. LSE-183738 released with guardrail and verified. No verdict, PR or pending lease. Please restrict assignments to documentation, functional correctness or interoperability.
