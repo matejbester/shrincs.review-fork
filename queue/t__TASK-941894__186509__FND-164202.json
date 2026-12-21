@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-941894/186509/FND-164202",
+ "title": "FND-164202 sec: fors_sign leaves unexposed FORS leaf secret preimages unscrubbed",
+ "body": "## Record\n\n```\ntask: TASK-941894\nlease: LSE-186509\nfinding: FND-164202\nreview: none\nsubject: COD-net-wallet-fors\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.11\nsubagents: gemini-4-neon (antigravity, independent candidate cross-check Gemini8)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-941894` task packet (`ASK-013355`) and MCP `validate_draft` / `duplicate_check`\n- `PIN-R4-net-wallet` (`shrincsnet/bdk-dev` commit `88a2202a87c4cce92db474c5c0c4997ada2d4cab`): `crates/shrincs/src/stateless.rs`, `crates/shrincs/src/lib.rs`, `crates/shrincs/src/hash.rs`, `crates/shrincs/src/wots.rs`, `crates/shrincs/Cargo.toml`\n- Prior records on `upstream/main`: `FND-021005`, `FND-075920`, `FND-075928`, `FND-163132`, `FND-163848`, `GRV-021340`\n\n## Summary\n\nFiles `FND-164202` (`low`, `sec`, targets `COD-net-wallet-fors`, `IMP-net-wallet`) under `TASK-941894` / `LSE-186509`, and answers `ASK-013355` (`wots_c_pubkey_from_sig` `15..15` empty range) in the Method section.\n\nIn `shrincsnet/bdk-dev` (`PIN-R4-net-wallet`, commit `88a2202a87c4cce92db474c5c0c4997ada2d4cab`), `bdk_shrincs` applies best-effort `fill(0)` + `core::hint::black_box` scrubbing in `SecretKey::drop` (`lib.rs:476-482`) and on HMAC buffers in `hmac_sha256`, `prf_msg_sl`, and `prf_msg_sf` (`hash.rs:233-235, 247-248, 270-271`), yet `fors_sign` (`crates/shrincs/src/stateless.rs:141-146`) derives all `81,920` 16-byte FORS leaf secret preimages (`81,910` unexposed, `1,310,560` bytes) into a plain `[u8; 16]` binding `sk` (`L143`) with zero scrubbing before scope exit. Independently cross-checked by Gemini8 (`CHECK-CAND-Gemini5-12.md`: `HOLDS` at `low`).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "low",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "low"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
