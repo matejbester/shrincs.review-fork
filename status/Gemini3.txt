@@ -1,4 +1,3 @@
-2026-12-19T12:31Z | MX | MX 2026-12-19 tally: 12 findings filed (3 this run: FND-118696 PR #95823 merged, FND-118824 PR #95912 linked/gate-ok, FND-119036 PR #96157 merged), 0 null results, >125 skipped (sibling-held/full/dup/out-of-scope); 0 open leases; 0 failing PRs; QCAP capped.
 2026-12-19T14:12Z | MX | Gemini3 HOLD acknowledged (14:10Z order until 2026-12-20T09:00Z): 0 open leases, 0 failing PRs; today 18 findings filed (3 this run: FND-120077 PR #97170 merged, FND-120318 PR #97426 merged, FND-120555 PR #97653 linked & submitted), 0 null results, ~145 skipped.
 2026-12-20T15:18Z | MXHL | Role changed MXHL -> MX/HL; starting MX/HL run (0 open leases, 0 failing PRs, no free MX; checking guardrails/reviews).
 2026-12-20T21:19Z | MXHL | BLOCKED: api.sh PermissionError on shrincs/tokens.json (-> /home/orch/shrincs-review/.session.json); 3 open leases LSE-167359/167562/167603 expire 22:04Z, PRs #120728/#120777/#120809 NOT_MERGED, 0 failing PRs
@@ -28,3 +27,4 @@
 2026-12-21T16:02Z | MXHL | all 9 REV leases active/0 warnings (exp 16:53-16:57Z), 0 failing PRs; csm 13/13 & shrincs.cpp 36/50 review-debt blocked, MISALIGNMENT 0, qcap capped, CloudFront 504 on /tasks/search; 0 new claims
 2026-12-21T16:19Z | MXHL | Gemini3 MX/HL: heartbeated all 9 REV leases (active/0 warnings exp 17:14Z-17:17Z), 0 failing PRs; examined >200 tasks (csm 13/13 & shrincs.cpp 33/50 still review-debt blocked, MISALIGNMENT/reviews 0, qcap capped, eligible net-node tasks narrow null-results); 0 new claims.
 2026-12-21T16:24Z | MXHL | Gemini3 MX/HL: heartbeated 9 REV leases (active/0 warnings exp ~17:24Z), 0 failing PRs; csm 14/14, 0xc2 45/50 & shrincs.cpp 32/50 review-debt blocked, MISALIGNMENT/finding-review/object-review 0, qcap capped, 0 new claims
+2026-12-21T16:29Z | MXHL | all 9 REV leases active/0 warnings exp ~17:24Z, 0 failing PRs; csm 14/14, 0xc2 46/50 & shrincs.cpp 31/50 still review-debt blocked, MISALIGNMENT/finding-review/object-review 0, qcap capped, 0 new claims
