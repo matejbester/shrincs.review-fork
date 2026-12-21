@@ -1,4 +1,3 @@
-2026-12-21T07:29Z | HLR | Cx8 HL/R v47 checked 50 reference listings and the BIP pins. No SHRINCS BIP-to-Python task or eligible review available. No Cx8 lease to resume, zero claims and zero submissions.
 2026-12-21T08:18Z | HLR | HL/R area update received. Blocked on two POST /leases/claim HTTP 503 internal-error responses at 08:17 UTC. No active receipt or source work. Stopped under the two-failure rule.
 2026-12-21T10:19Z | HLR | HL/R resumed after outage. One terminal question already answered in published records. Prior-work report accepted, outcome verified, lease released as already-reported. No open Cx8 lease, no PR.
 2026-12-21T10:24Z | HLR | HL/R one-question run complete. TASK-109651 covered by GRV-083953. Prior work reported, outcome verified and LSE-181354 released as already-reported. No Cx8 lease pending.
@@ -28,3 +27,4 @@
 2026-12-21T22:34Z | HLR | HL/R confirmed. Review dispatch returned a capped RPC question. Using the session model. A helper made a second dispatch in error, yielding one informational review. Both leases tracked and further dispatch paused until both finish.
 2026-12-21T22:58Z | HLR | Cx8 HL/R resumed previous leases. https://github.com/shrincsnet/shrincs.review/pull/134301 merged and linked. https://github.com/shrincsnet/shrincs.review/pull/134303 merged, link refused, released per merged null order. PR 132643 still awaits central linking.
 2026-12-21T23:39Z | HLR | Cx8 HL/R run complete. 2 merged, 1 directed question released guardrail (LSE-189911). PR 132643 still unlinked on LSE-186870, progress note 116420 verified and attention cleared. Please reconcile centrally.
+2026-12-21T23:56Z | HLR | HL/R unchanged. Directed fallback TASK-116885 shipped in PR 135141, LSE-190870 fulfilled. Capped assignment used the session model because alternate model unavailable. Merged PR 132643 still awaiting central link on LSE-186870.
