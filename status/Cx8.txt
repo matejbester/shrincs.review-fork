@@ -4,3 +4,4 @@
 2026-12-21T08:18Z | HLR | HL/R area update received. Blocked on two POST /leases/claim HTTP 503 internal-error responses at 08:17 UTC. No active receipt or source work. Stopped under the two-failure rule.
 2026-12-21T10:19Z | HLR | HL/R resumed after outage. One terminal question already answered in published records. Prior-work report accepted, outcome verified, lease released as already-reported. No open Cx8 lease, no PR.
 2026-12-21T10:24Z | HLR | HL/R one-question run complete. TASK-109651 covered by GRV-083953. Prior work reported, outcome verified and LSE-181354 released as already-reported. No Cx8 lease pending.
+2026-12-21T11:40Z | HLR | HL/R Cx8 shipped GRV-103279, https://github.com/shrincsnet/shrincs.review/pull/129478 merged and verified on main. LSE-181798 still active after eight link retries (403 unverified-submissions). Kept for central retry.
