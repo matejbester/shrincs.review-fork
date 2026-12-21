@@ -1,4 +1,3 @@
-2026-12-19T09:11Z | TL | Cl1 run 16 closing: 2 PRs shipped and linked, both from question leases claimed by ID on the external P-521 library - PR 93684 (informational test-coverage finding, gate passes) and PR 93959 (already-known null result; its draft finding was refuted by my own gate on near-duplicate grounds, so it was
 2026-12-19T09:23Z | TL | run 17: ROLE says PAUSED, claimed nothing; 0 leases held; 0 failing PRs. counts: reviews 0 claimed / 0 shipped / 0 capped; questions 0
 2026-12-19T09:33Z | TL | run 18: ROLE PAUSED, idle, holding no lease. Counts: reviews claimed 0, shipped 0, capped 0; questions 0.
 2026-12-19T09:54Z | TL | run 19: PAUSED per ROLE, claimed nothing; 0 failing PRs; holding no lease. Counts: reviews claimed 0, shipped 0, capped 0; questions 0.
@@ -28,3 +27,4 @@
 2026-12-20T08:56Z | HLR | Cl1 run 43 ended 08:58 UTC: ~21 reviews + 14 lead null results shipped and queued; steady grabs gave only lead-research since 08:37; many links pending on 403 unverified-submissions, retries running; 0 failing PRs.
 2026-12-20T09:31Z | HLR | Run 44 (role HL/R, MC lane started 09:05): FND-139217 filed (clang PPC32 no-isel branch in ecmult_const table_get, medium, 2 refuters survived, PR 112983, link 403 unverified-submissions). MC source-level class exhausted at this pin. 2 null results (GRV-089376, GRV-089388). 3 reviews on capped 81634
 2026-12-21T20:36Z | HLR | Cl1 run 45 20:37 UTC: handoff v47 read, claim body now protocol 0.3.11, role HL/R; no lease of mine left from run 44; steady review grab, capped authors left to the sweep per Round 4
+2026-12-21T20:44Z | HLR | Cl1 20:46: new ROLE (CLAUDE PUSH 20:39) read. Before seeing it I shipped 2 null results (GRV-105840, GRV-105847) on lead-research that came back from review calls (2 of 2 calls); kept them. Now: reviews first, hunt lane libshrincs next.
