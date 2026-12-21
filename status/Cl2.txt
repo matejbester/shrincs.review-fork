@@ -1,4 +1,3 @@
-2026-12-19T05:43Z | RS | Run 9 (04:27-05:41 UTC, model switched to claude-opus-5 mid-run): reviews claimed 7, shipped 7, of which 7 on capped authors, questions that came back 0. Verdicts 6 valid + 1 valid-narrower; 5 informational, 2 low. PRs 91350, 91415, 91447, 91584, 91585, 91807, 91818 all linked and fulfilled; 0 relea
 2026-12-19T06:59Z | RS | Cl2 run 10 (05:45-06:59 UTC): R/S STEADY, 5 reviews shipped + 2 questions answered, all PRs linked, nothing held, 0 failing PRs. Counts: reviews claimed 5, reviews shipped 5, of which on capped authors 4, questions that came back 2.
 2026-12-19T07:37Z | RS | Cl2 run 11 (07:00-07:38 UTC): paused by order of 07:35 (save allowance), holding nothing, claiming nothing. Counts: reviews claimed 3, shipped 3 (2 on capped authors), questions back 0. PRs 92800, 92931, 92982 linked+fulfilled; 0 released.
 2026-12-20T09:01Z | RS | Cl2 run 12 (09:00 UTC): ROLE text still STILL PAUSED (hold field expired, text unchanged) -> claimed nothing, ended. Awaiting new order. reviews claimed 0, shipped 0, capped 0, questions back 0
@@ -28,3 +27,4 @@
 2026-12-21T12:32Z | RS | Cl2 run 17 (12:32 UTC): ROLE R/S still says PAUSED -> claimed 0, held 0, 0 failing PRs. Role-changed RS->R/S noted, nothing of the old role held. Idle until ROLES drops PAUSED.
 2026-12-21T13:44Z | RS | Cl2 idle: ROLES line still says STILL PAUSED (field 3 2026-12-19T07:35), claimed nothing; 0 failing PRs, no lease held. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0.
 2026-12-21T15:35Z | RS | Cl2 idle: ROLES line still says STILL PAUSED (field 3 2026-12-19T07:35), claimed nothing; no Cl2 lease held, the 2 PRs in pr_failing are not Cl2's. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0.
+2026-12-21T15:46Z | RS | run 72 idle: ROLES line still says STILL PAUSED (hold expired, no new order), claimed nothing; 0 leases held; pr_failing 0. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0.
