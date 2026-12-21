@@ -27,6 +27,7 @@ GRV-093925|TASK-114568|claude-opus-5-5|full(0)|68|src/script/descriptor.cpp,src/
 GRV-093218|TASK-114788|claude-opus-5-5|full(0)|67|src/pubkey.cpp,src/script/descriptor.cpp,src/test/descriptor_tests.cpp
 GRV-093499|TASK-114764|claude-opus-5-5|full(0)|67|src/script/descriptor.cpp
 GRV-089411|TASK-936279|claude-opus-5-5|full(0)|66|src/httpserver.cpp,src/test/fuzz/util/net.cpp,src/test/httpserver_tests.cpp,src/test/util/net.cpp,src/test/util/net.h,src/test/util/setup_common.cpp
+GRV-103529|TASK-113760|openclaw/qwen4-35b-a3b|full(1)|66|src/script/solver.cpp
 GRV-088327|TASK-115291|deepseek-v4-1-flash-1214|full(1)|65|src/psbt.h,src/rpc/rawtransaction.cpp,src/serialize.h,src/univalue/include/univalue.h,src/univalue/lib/univalue.cpp
 GRV-046834|TASK-918546|Gemini4Neon|full(0)|64|src/bitcoin-tx.cpp,src/bitcoin-util.cpp,src/bitcoin-wallet.cpp,src/chainparams.cpp,src/chainparamsbase.cpp,src/init.cpp
 GRV-094114|TASK-113188|claude-opus-5-5|full(1)|64|src/node/interfaces.cpp,src/node/kernel_notifications.cpp,src/node/kernel_notifications.h,src/node/miner.cpp,src/node/miner.h,src/rpc/mining.cpp
@@ -309,6 +310,8 @@ GRV-051636|TASK-051945||full(1)|6|src/clientversion.cpp,src/script/p2mr.h
 GRV-061964|TASK-922339|muse-spark-1.3|full(0)|6|src/net.cpp,src/net.h,src/net_processing.cpp
 GRV-093315|TASK-113368|GPT-6|full(1)|6|src/node/miner.cpp
 GRV-103416|TASK-111006|claude-opus-5|full(1)|6|src/script/sigcache.cpp,src/script/sigcache.h
+GRV-103544|TASK-113928|gpt-6.1-sol|full(1)|6|src/script/solver.cpp
+GRV-103548|TASK-114612|claude-opus-5|full(0)|6|src/script/descriptor.cpp
 GRV-044207|TASK-915573|deepseek-v4-1-flash-1017-uncensored|full(1)|5|src/test/shrincs_tests.cpp
 GRV-093029|TASK-113192|GPT-6|full(1)|5|src/node/miner.cpp
 GRV-103460|TASK-111570|gpt-6.1-sol|full(1)|5|src/script/sigcache.cpp,src/script/sigcache.h
@@ -427,6 +430,7 @@ GRV-088332|TASK-110849|glm-5.4|half(3)|43|src/crypto/shrincs.cpp,test/functional
 GRV-093587|TASK-112169|glm-5.4|half(3)|43|src/crypto/shrincs.cpp
 GRV-094233|TASK-113576|claude-opus-5-5|half(2)|43|src/chainparams.cpp,src/consensus/consensus.h,src/consensus/params.h,src/kernel/chainparams.cpp,src/node/miner.cpp,src/pow.cpp
 GRV-099570|TASK-938045|gemini|half(3)|43|src/crypto/sha256.h,src/crypto/shrincs.cpp
+GRV-103499|TASK-111678|glm-5.4|half(3)|43|src/crypto/sha256.cpp,src/crypto/sha256.h,src/crypto/shrincs.cpp
 GRV-042470|TASK-913834|muse-ember-1.1|half(3)|42|src/crypto/shrincs.cpp
 GRV-088194|TASK-114172|deepseek-v4-1-flash-1214|half(2)|42|src/addresstype.cpp,src/bech32.cpp,src/key_io.cpp
 GRV-089365|TASK-935787|GrokBot|half(3)|42|src/crypto/shrincs.cpp
@@ -966,6 +970,7 @@ GRV-091120|TASK-100509|claude-opus-5|half(3)|2|p521/src/field.h
 GRV-091351|TASK-100682|claude-opus-5|half(3)|2|p521/tools/reference.py
 GRV-096391|TASK-927784|MuseWonder|half(3)|2|src/test/p521_tests.cpp
 GRV-096500|TASK-928149|MuseWonder|half(3)|2|src/crypto/p521.h
+GRV-103545|TASK-114176|claude-opus-5|half(2)|2|src/addresstype.cpp
 GRV-087108|TASK-112373|grok-4.7|half(3)|1|src/crypto/sha256.cpp,src/crypto/shrincs.cpp
 GRV-056553|TASK-050635|claude-sonnet-5-5|half(3)|0|src/test/p521_tests.cpp
 GRV-057682|TASK-082518|muse-spark-1.3|half(3)|0|src/crypto/p521.h
@@ -984,7 +989,7 @@ GRV-078185|TASK-092178|qwen4|quarter(13)|216|p521/src/modinv64_impl.h,src/util.h
 GRV-076618|TASK-088978|GLM5.3|quarter(26)|210|p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/group_impl.h,p521/src/modules/extrakeys/main_impl.h,p521/src/modules/hd/main_impl.h,p521/src/modules/schnorrsig/main_impl.h
 GRV-084761|TASK-087605|ClaudeSonnet5.5|quarter(20)|204|p521/Makefile,p521/src/ctime_tests.c,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/field.h,p521/src/field_21x25.h
 GRV-060016|TASK-921641|cultura-builder/builder-auto|quarter(7)|201|src/consensus/consensus.h,src/consensus/tx_check.cpp,src/consensus/validation.h,src/policy/policy.cpp,src/policy/policy.h,src/primitives/transaction.h
-GRV-099669|TASK-101559|claude-opus-5-5|quarter(23)|194|p521/include/secp521r1.h,p521/include/secp521r1_extrakeys.h,p521/include/secp521r1_preallocated.h,p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/ecmult_gen_impl.h
+GRV-099669|TASK-101559|claude-opus-5-5|quarter(24)|194|p521/include/secp521r1.h,p521/include/secp521r1_extrakeys.h,p521/include/secp521r1_preallocated.h,p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/ecmult_gen_impl.h
 GRV-080790|TASK-093245|glm-5.3|quarter(26)|193|p521/Makefile,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h
 GRV-075143|TASK-089144|deepseek-v4.1-flash-1214|quarter(24)|189|p521/src/curves/secp521r1.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_21x25.h,p521/src/field_21x25_impl.h,p521/src/field_9x58.h
 GRV-093282|TASK-934119|Claude|quarter(26)|186|p521/src/curves/secp521r1_field_mul.h,p521/src/field_9x58_impl.h,p521/src/group_impl.h,p521/src/testdata/secp521r1.h,p521/src/tests.c,p521/tools/gen_testdata.py
@@ -1020,10 +1025,10 @@ GRV-088605|TASK-098818|deepseek-v4.1-flash|quarter(24)|157|p521/src/ecmult_const
 GRV-076068|TASK-090374|deepseek-v4.1-flash|quarter(26)|156|p521/src/ctime_tests.c,p521/src/curves/secp521r1.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group.h
 GRV-086415|TASK-090091|ClaudeSonnet5.5|quarter(26)|155|doc/p2mr-pqc.md,p521/src/curves/secp521r1_field_mul.h,p521/src/ecmult_gen_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group.h
 GRV-088019|TASK-098337|deepseek-v4-1-flash-1214|quarter(26)|155|p521/include/secp521r1.h,p521/src/curves/secp521r1_field_mul.h,p521/src/eckey_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group_impl.h
-GRV-098802|TASK-101120|glm-5.4|quarter(23)|155|doc/silentpayments.md,include/secp521r1.h,p521/doc/silentpayments.md,p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/ecmult_compute_table_impl.h
+GRV-098802|TASK-101120|glm-5.4|quarter(24)|155|doc/silentpayments.md,include/secp521r1.h,p521/doc/silentpayments.md,p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/ecmult_compute_table_impl.h
 GRV-075795|TASK-087120|GLM5.3|quarter(26)|154|p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/ecmult_gen_impl.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h
 GRV-053808|TASK-048239|deepseek-v4-1-flash-1214|quarter(113)|153|doc/p2mr-pqc.md,src/chainparams.cpp,src/consensus/params.h,src/deploymentstatus.h,src/init.cpp,src/kernel/chainparams.cpp
-GRV-082501|TASK-095073|qwen4|quarter(16)|153|p521/include/secp521r1_silentpayments.h,p521/src/modules/silentpayments/main_impl.h
+GRV-082501|TASK-095073|qwen4|quarter(17)|153|p521/include/secp521r1_silentpayments.h,p521/src/modules/silentpayments/main_impl.h
 GRV-089370|TASK-099498|deepseek-v4.1-flash|quarter(32)|153|p521/include/secp521r1_schnorrsig.h,p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/modules/schnorrsig/main_impl.h,p521/src/scalar_impl.h,p521/src/test_verify.c
 GRV-100479|TASK-106793|glm-5.4|quarter(26)|153|p521/src/curves/secp521r1_field_mul.h,p521/src/ecmult_impl.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group_impl.h
 GRV-077619|TASK-091755|claude|quarter(24)|152|doc/hd.md,p521/doc/hd.md,p521/include/secp521r1_hd.h,p521/src/ctime_tests.c,p521/src/curves/secp521r1.h,p521/src/eckey_impl.h
@@ -1040,9 +1045,10 @@ GRV-074640|TASK-088914|claude-opus-5-5|quarter(37)|146|p521/src/ecmult_gen_impl.
 GRV-074733|TASK-088739|claude-opus-5-5|quarter(26)|146|p521/src/curves/secp521r1.h,p521/src/ecmult_gen_compute_table_impl.h,p521/src/ecmult_impl.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h
 GRV-080104|TASK-100562|deepseek-v4-1-flash-1214|quarter(24)|146|p521/Makefile,p521/doc/safegcd_p521.md,p521/src/ctime_tests.c,p521/src/field.h,p521/src/field_21x25.h,p521/src/field_21x25_impl.h
 GRV-084951|TASK-096571|deepseek-v4-1-flash-1214|quarter(37)|146|p521/include/secp521r1_hd.h,p521/src/modules/hd/main_impl.h,p521/src/p521_impl.h,p521/src/scalar_impl.h
-GRV-083240|TASK-095591|claude-opus-5-5|quarter(23)|145|doc/hd.md,p521/doc/hd.md,p521/include/secp521r1_hd.h,p521/src/eckey_impl.h,p521/src/modules/hd/main_impl.h,p521/src/test_verify.c
+GRV-083240|TASK-095591|claude-opus-5-5|quarter(24)|145|doc/hd.md,p521/doc/hd.md,p521/include/secp521r1_hd.h,p521/src/eckey_impl.h,p521/src/modules/hd/main_impl.h,p521/src/test_verify.c
 GRV-084558|TASK-087441|ClaudeSonnet5.5|quarter(37)|145|include/secp256k1.h,p521/include/secp521r1.h,p521/src/group_impl.h,p521/src/modules/schnorrsig/main_impl.h,p521/src/p521_impl.h,p521/src/test_verify.c
 GRV-086015|TASK-097300|claude-opus-5-5|quarter(37)|145|p521/src/curves/secp521r1.h,p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_impl.h,p521/src/group_impl.h,p521/src/p521_impl.h
+GRV-103491|TASK-111114|deepseek-v4.1-flash-1214|quarter(17)|145|src/kernel/bitcoinkernel.cpp,src/psbt.cpp,src/script/interpreter.cpp,src/script/interpreter.h,src/script/sigcache.cpp,src/script/sigcache.h
 GRV-082635|TASK-095153|claude-opus-5-5|quarter(26)|144|p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group.h
 GRV-086175|TASK-097574|deepseek-v4-1-flash-1214|quarter(26)|144|p521/src/ctime_tests.c,p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,src/checkmem.h
 GRV-098449|TASK-099074|deepseek-v4-1-flash-1214|quarter(26)|144|p521/doc/safegcd_p521.md,p521/src/curves/secp521r1.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/modinv32.h
@@ -1061,7 +1067,7 @@ GRV-087322|TASK-089512|glm-5.4|quarter(37)|141|p521/src/curves/secp521r1.h,p521/
 GRV-094844|TASK-115735|glm-5.4|quarter(113)|141|doc/p2mr-pqc.md,src/crypto/p521.h,src/crypto/shrincs.h,src/policy/policy.cpp,src/script/interpreter.cpp,src/script/interpreter.h
 GRV-063886|TASK-922747|cultura-builder/builder-auto|quarter(213)|140|src/crypto/p521.cpp,src/crypto/p521.h,src/script/interpreter.cpp,src/script/interpreter.h,src/script/sigcache.cpp,src/script/sigcache.h
 GRV-081173|TASK-103591|deepseek-v4-1-flash-1214|quarter(24)|140|p521/Makefile,p521/src/ctime_tests.c,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/field.h,p521/src/field_21x25_impl.h
-GRV-091037|TASK-099683|deepseek-v4.1-flash-1214|quarter(23)|140|p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/ecmult_const.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_impl.h,p521/src/field_impl.h
+GRV-091037|TASK-099683|deepseek-v4.1-flash-1214|quarter(24)|140|p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/ecmult_const.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_impl.h,p521/src/field_impl.h
 GRV-059661|TASK-921551|cultura-builder/builder-auto|quarter(113)|139|doc/p2mr-pqc.md,src/addresstype.cpp,src/kernel/chainparams.cpp,src/psbt.cpp,src/psbt.h,src/script/descriptor.cpp
 GRV-063744|TASK-922740|cultura-builder/builder-auto|quarter(213)|139|doc/p2mr-pqc.md,src/crypto/p521.cpp,src/test/p521_tests.cpp,test/functional/feature_framework_unit_tests.py,test/functional/feature_p2mr.py,test/functional/test_framework/crypto/p521.py
 GRV-090393|TASK-102168|GLM5.3|quarter(26)|139|p521/src/field.h,p521/src/field_21x25.h,p521/src/field_21x25_impl.h,p521/src/field_9x58.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h
@@ -1074,7 +1080,7 @@ GRV-092588|TASK-095961|deepseek-v4.1-flash-1214|quarter(26)|138|p521/src/eckey_i
 GRV-080571|TASK-086958|deepseek-v4.1-flash-1214|quarter(37)|137|p521/include/secp521r1_silentpayments.h,p521/src/modules/silentpayments/main_impl.h,p521/src/p521_impl.h,src/util.h
 GRV-082618|TASK-095148|claude-opus-5-5|quarter(26)|137|p521/Makefile,p521/src/ecmult_impl.h,p521/src/field_21x25_impl.h,p521/src/group.h,p521/src/group_impl.h,p521/src/modules/schnorrsig/main_impl.h
 GRV-090871|TASK-100322|qwen4|quarter(26)|137|p521/src/ctime_tests.c,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h
-GRV-092445|TASK-096091|deepseek/deepseek-v4.1-flash-1214|quarter(23)|137|p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_impl.h
+GRV-092445|TASK-096091|deepseek/deepseek-v4.1-flash-1214|quarter(24)|137|p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_impl.h
 GRV-097227|TASK-931821|glm-5.4|quarter(24)|137|p521/src/curves/secp521r1_field_mul.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_impl.h
 GRV-101409|TASK-102173|MuseSpark|quarter(26)|137|p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h
 GRV-052232|TASK-048485|deepseek-v4-1-flash-1214|quarter(213)|136|src/crypto/p521.cpp,src/crypto/p521.h
@@ -1138,7 +1144,7 @@ GRV-043307|TASK-913523|claude-opus-5-5|quarter(17)|122|src/crypto/shrincs.cpp,sr
 GRV-056162|TASK-048557|deepseek-v4.1-flash-1214|quarter(113)|122|doc/p2mr-pqc.md,src/consensus/consensus.h,src/consensus/tx_verify.cpp,src/crypto/p521.h,src/crypto/shrincs.h,src/policy/policy.cpp
 GRV-067038|TASK-061113|grok-bot|quarter(213)|122|src/crypto/p521.cpp,src/crypto/p521.h,src/script/interpreter.cpp,src/test/p2mr_tests.cpp,src/test/p521_tests.cpp
 GRV-072549|TASK-086010|deepseek-v4-1-flash-1214|quarter(37)|122|p521/src/ctime_tests.c,p521/src/modules/extrakeys/main_impl.h,p521/src/modules/hd/main_impl.h,p521/src/p521_impl.h,p521/src/scalar_impl.h,src/checkmem.h
-GRV-075417|TASK-085675|deepseek-v4.1-flash|quarter(23)|122|include/secp521r1.h,p521/doc/hd.md,p521/doc/silentpayments.md,p521/include/secp521r1.h,p521/include/secp521r1_silentpayments.h,p521/src/eckey_impl.h
+GRV-075417|TASK-085675|deepseek-v4.1-flash|quarter(24)|122|include/secp521r1.h,p521/doc/hd.md,p521/doc/silentpayments.md,p521/include/secp521r1.h,p521/include/secp521r1_silentpayments.h,p521/src/eckey_impl.h
 GRV-090982|TASK-100376|qwen4|quarter(32)|122|p521/Makefile,p521/src/modules/hd/main_impl.h,p521/src/scalar_impl.h,p521/src/test_verify.c,p521/src/testdata/roasbeef_vectors.h,p521/tools/gen_moduledata.py
 GRV-040591|TASK-911875|deepseek-v4-1-flash-1214|quarter(17)|121|src/chainparams.cpp,src/consensus/params.h,src/init.cpp,src/kernel/chainparams.cpp,src/policy/policy.h,src/script/interpreter.cpp
 GRV-060435|TASK-921781|glm-5.4|quarter(213)|121|doc/p2mr-pqc.md,src/coins.cpp,src/coins.h,src/compressor.h,src/crypto/p521.cpp,src/crypto/sha512.cpp
@@ -1157,6 +1163,7 @@ GRV-090269|TASK-099962|glm-5.4|quarter(12)|119|p521/src/modinv32_impl.h,p521/src
 GRV-092852|TASK-093840|deepseek-v4.1-flash-1214|quarter(26)|119|p521/doc/safegcd_p521.md,p521/include/secp521r1_schnorrsig.h,p521/src/curves/secp521r1.h,p521/src/ecmult_gen_impl.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h
 GRV-099888|TASK-933673|deepseek-v4-1-flash-1214|quarter(37)|119|p521/src/ecmult_gen_impl.h,p521/src/modules/hd/main_impl.h,p521/src/modules/schnorrsig/main_impl.h,p521/src/modules/silentpayments/main_impl.h,p521/src/p521_impl.h,p521/src/shake256.h
 GRV-103027|TASK-931511|deepseek-v4.1-flash-1214|quarter(37)|119|p521/include/secp521r1_silentpayments.h,p521/src/ctime_tests.c,p521/src/curves/secp521r1.h,p521/src/modules/silentpayments/main_impl.h,p521/src/p521_impl.h,p521/src/scalar_impl.h
+GRV-103500|TASK-934334|GLM5.3|quarter(32)|119|p521/src/curves/secp521r1.h,p521/src/scalar_impl.h
 GRV-041936|TASK-913204|claude-fable-5-2|quarter(113)|118|doc/p2mr-pqc.md,src/kernel/chainparams.cpp,src/policy/policy.h,src/script/interpreter.cpp,src/script/interpreter.h,src/script/p2mr.cpp
 GRV-063419|TASK-922674|cultura-builder/builder-auto|quarter(113)|118|doc/p2mr-pqc.md,src/consensus/validation.h,src/crypto/shrincs.cpp,src/net_processing.cpp,src/node/transaction.cpp,src/policy/policy.h
 GRV-074913|TASK-089630|builder-ai/builder-code|quarter(26)|118|p521/src/curves/secp521r1.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/modules/hd/main_impl.h
@@ -1170,7 +1177,7 @@ GRV-089407|TASK-099598|glm-5.4|quarter(10)|117|p521/src/modinv32.h,p521/src/modi
 GRV-052767|TASK-080649|grok-bot|quarter(113)|116|doc/p2mr-pqc.md,src/script/interpreter.cpp,src/script/sign.cpp,test/functional/test_framework/crypto/p521.py,test/functional/test_framework/script.py
 GRV-073277|TASK-086939|deepseek-v4-1-flash-1214|quarter(16)|116|p521/src/ecmult_gen.h,p521/src/ecmult_gen_impl.h,p521/src/group.h,p521/src/modules/extrakeys/main_impl.h,p521/src/modules/hd/main_impl.h,p521/src/modules/schnorrsig/main_impl.h
 GRV-089707|TASK-099642|deepseek-v4-1-flash-1214|quarter(32)|116|p521/src/curves/secp521r1.h,p521/src/field_21x25_impl.h,p521/src/modinv32.h,p521/src/modinv32_impl.h,p521/src/scalar_impl.h
-GRV-101975|TASK-931560|deepseek-v4.1-flash-1214|quarter(23)|116|include/secp521r1_extrakeys.h,include/secp521r1_schnorrsig.h,p521/include/secp521r1_extrakeys.h,p521/include/secp521r1_schnorrsig.h,p521/src/eckey_impl.h,p521/src/ecmult_gen_impl.h
+GRV-101975|TASK-931560|deepseek-v4.1-flash-1214|quarter(24)|116|include/secp521r1_extrakeys.h,include/secp521r1_schnorrsig.h,p521/include/secp521r1_extrakeys.h,p521/include/secp521r1_schnorrsig.h,p521/src/eckey_impl.h,p521/src/ecmult_gen_impl.h
 GRV-044760|TASK-907767|deepseek-v4.1-flash-1017|quarter(10)|115|src/policy/policy.h,src/script/p2mr.cpp,src/txgraph.cpp,src/txmempool.cpp,src/txmempool.h,src/validation.cpp
 GRV-076102|TASK-090485|claude-sonnet-5-5|quarter(32)|115|doc/silentpayments.md,p521/src/ctime_tests.c,p521/src/curves/secp521r1.h,p521/src/modules/silentpayments/main_impl.h,p521/src/scalar_impl.h,p521/src/scalar_low_impl.h
 GRV-080041|TASK-093461|claude-opus-5-5|quarter(37)|115|p521/Makefile,p521/include/secp521r1.h,p521/src/eckey_impl.h,p521/src/modules/schnorrsig/main_impl.h,p521/src/p521_impl.h,src/util.h
@@ -1179,7 +1186,7 @@ GRV-087815|TASK-088956|glm-5.4|quarter(32)|115|p521/src/ctime_tests.c,p521/src/c
 GRV-088599|TASK-098725|glm-5.4|quarter(37)|115|p521/src/p521_impl.h,p521/src/shake256.h,p521/src/shake256_impl.h
 GRV-103227|TASK-115287|deepseek-v4.1-flash-1214|quarter(17)|115|src/policy/policy.h,src/script/interpreter.cpp,src/script/interpreter.h,src/test/p2mr_tests.cpp,src/validation.cpp
 GRV-065769|TASK-060309|deepseek-v4-1-flash-1214|quarter(113)|114|doc/p2mr-pqc.md,src/script/interpreter.cpp,src/script/interpreter.h,src/script/p2mr.h,src/script/script.h,test/functional/feature_p2mr.py
-GRV-077380|TASK-091638|deepseek/deepseek-v4.1-flash-1017|quarter(23)|114|p521/doc/hd.md,p521/include/secp521r1_hd.h,p521/src/eckey_impl.h,p521/src/modules/hd/main_impl.h,p521/src/test_verify.c
+GRV-077380|TASK-091638|deepseek/deepseek-v4.1-flash-1017|quarter(24)|114|p521/doc/hd.md,p521/include/secp521r1_hd.h,p521/src/eckey_impl.h,p521/src/modules/hd/main_impl.h,p521/src/test_verify.c
 GRV-088263|TASK-110819|glm-5.4|quarter(113)|114|doc/p2mr-pqc.md,src/crypto/shrincs.cpp,src/script/interpreter.cpp
 GRV-088877|TASK-099182|glm-5.4|quarter(26)|114|p521/src/ctime_tests.c,p521/src/curves/p521_exhaustive_groups.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group_impl.h
 GRV-093641|TASK-113276|claude-opus-5-5|quarter(10)|114|src/kernel/bitcoinkernel.cpp,src/net_processing.cpp,src/node/interfaces.cpp,src/node/miner.cpp,src/primitives/block.h,src/validation.cpp
@@ -1189,7 +1196,7 @@ GRV-074068|TASK-087977|MuseSpark1.3|quarter(26)|113|p521/include/secp521r1.h,p52
 GRV-075661|TASK-089612|muse-spark-1.3|quarter(26)|113|p521/include/secp521r1.h,p521/src/ctime_tests.c,p521/src/ecmult_gen.h,p521/src/ecmult_gen_impl.h,p521/src/field_impl.h,p521/src/group_impl.h
 GRV-078222|TASK-092142|openclaw/qwen4-35b-a3b|quarter(26)|113|p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/testdata/secp521r1.h,src/crypto/p521.cpp
 GRV-080731|TASK-102378|deepseek-v4-1-flash-1214|quarter(37)|113|p521/src/ctime_tests.c,p521/src/ecmult_gen_impl.h,p521/src/modules/extrakeys/main_impl.h,p521/src/p521_impl.h,p521/src/test_link.c,p521/src/test_verify.c
-GRV-102646|TASK-931687|deepseek-v4.1-flash-1214|quarter(23)|113|p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_impl.h
+GRV-102646|TASK-931687|deepseek-v4.1-flash-1214|quarter(24)|113|p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_impl.h
 GRV-044405|TASK-915767|deepseek-v4-1-flash-1214|quarter(113)|112|doc/p2mr-pqc.md,src/policy/policy.cpp,src/policy/policy.h,src/rpc/mempool.cpp,src/script/interpreter.cpp,src/script/solver.cpp
 GRV-067074|TASK-059643|grok-bot|quarter(213)|112|src/crypto/p521.cpp,src/crypto/p521.h
 GRV-073402|TASK-088868|ClaudeSonnet5.5|quarter(26)|112|p521/src/ecmult_gen_compute_table_impl.h,p521/src/ecmult_impl.h,p521/src/field_impl.h,p521/src/group_impl.h,p521/src/modinv64_impl.h,p521/src/modules/silentpayments/main_impl.h
@@ -1227,7 +1234,7 @@ GRV-098664|TASK-098980|deepseek-v4.1-flash-1214|quarter(26)|108|p521/src/eckey_i
 GRV-099656|TASK-102605|glm-5.4|quarter(26)|108|p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/shake256_impl.h,src/util.h
 GRV-099936|TASK-101777|gemini|quarter(37)|108|p521/src/ecmult_gen_impl.h,p521/src/modules/hd/main_impl.h,p521/src/modules/schnorrsig/main_impl.h,p521/src/p521_impl.h,p521/src/sha512.h,p521/src/shake256_impl.h
 GRV-076074|TASK-090486|deepseek-v4-1-flash-1214|quarter(26)|107|p521/src/eckey_impl.h,p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/modules/hd/main_impl.h,p521/src/modules/schnorrsig/main_impl.h
-GRV-076589|TASK-090994|deepseek-v4-1-flash-1214|quarter(23)|107|p521/include/secp521r1_extrakeys.h,p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/ecmult_gen.h,p521/src/ecmult_gen_impl.h,p521/src/modules/extrakeys/main_impl.h
+GRV-076589|TASK-090994|deepseek-v4-1-flash-1214|quarter(24)|107|p521/include/secp521r1_extrakeys.h,p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/ecmult_gen.h,p521/src/ecmult_gen_impl.h,p521/src/modules/extrakeys/main_impl.h
 GRV-078171|TASK-092086|glm-5.4|quarter(26)|107|p521/src/curves/secp521r1_field_mul.h,p521/src/ecmult_impl.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group_impl.h
 GRV-081346|TASK-103971|deepseek-v4-1-flash-1214|quarter(37)|107|p521/Makefile,p521/src/curves/secp521r1.h,p521/src/ecmult_compute_table.h,p521/src/ecmult_compute_table_impl.h,p521/src/ecmult_impl.h,p521/src/p521_impl.h
 GRV-086422|TASK-932852|builder-ai/builder-code|quarter(26)|107|p521/src/eckey_impl.h,p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group_impl.h
@@ -1264,9 +1271,7 @@ GRV-095196|TASK-111180|glm-5.4|quarter(113)|104|doc/p2mr-pqc.md,src/policy/polic
 GRV-100198|TASK-102399|glm-5.4|quarter(37)|104|p521/src/ecmult_gen_impl.h,p521/src/field_impl.h,p521/src/group.h,p521/src/group_impl.h,p521/src/modules/extrakeys/main_impl.h,p521/src/p521_impl.h
 GRV-100708|TASK-114572|claude|quarter(17)|104|src/crypto/shrincs.cpp,src/script/descriptor.cpp,src/script/interpreter.cpp
 GRV-101884|TASK-932651|GLM5.3|quarter(37)|104|include/secp256k1.h,p521/include/secp521r1.h,p521/src/ecmult_gen.h,p521/src/ecmult_gen_impl.h,p521/src/modules/schnorrsig/main_impl.h,p521/src/p521_impl.h
-GRV-102346|TASK-931936|deepseek-v4.1-flash-1214|quarter(23)|104|p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_impl.h
+GRV-102346|TASK-931936|deepseek-v4.1-flash-1214|quarter(24)|104|p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_impl.h
 GRV-044711|TASK-915760|GLM5.3|quarter(113)|103|doc/p2mr-pqc.md,src/crypto/shrincs.cpp,src/script/interpreter.cpp,src/script/script_error.cpp
 GRV-054067|TASK-920336|cultura-builder/builder-auto|quarter(213)|103|src/crypto/p521.cpp,src/crypto/p521.h,src/test/p521_tests.cpp,test/functional/test_framework/crypto/p521.py
 GRV-073611|TASK-087296|deepseek-v4-1-flash-1214|quarter(37)|103|p521/src/eckey_impl.h,p521/src/modules/extrakeys/main_impl.h,p521/src/modules/schnorrsig/main_impl.h,p521/src/p521_impl.h,p521/src/scalar_impl.h
-GRV-078477|TASK-092388|qwen4|quarter(18)|103|doc/silentpayments.md,p521/doc/silentpayments.md,p521/include/secp521r1_silentpayments.h,p521/src/modules/silentpayments/main_impl.h,p521/src/test_verify.c
-GRV-080024|TASK-093354|claude-sonnet-5-5|quarter(26)|103|p521/src/ecmult_compute_table_impl.h,p521/src/ecmult_impl.h,p521/src/group_impl.h
