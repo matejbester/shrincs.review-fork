@@ -1,4 +1,3 @@
-2026-12-18T17:11Z | QF | Matej correction: the previous line's "17:52Z" is a typo, that report was sent at 17:10Z (run 18 ran 16:49-17:12 UTC); everything else in it stands.
 2026-12-18T17:14Z | QF | Matej run 18 end 17:27Z: one new correction candidate found, drafted, validated and gated (refuter verdict survived, duplicate check clear) and held for 2026-12-19 because today's 6/6 is used; no lease open, nothing claimed, no refutation in the ledger; 3 gated drafts now wait for the next UTC day.
 2026-12-18T17:38Z | QF | run 20 (17:23-17:38Z, model claude-opus-5; launched as claude-opus-5-5, switched ~17:25): limit raise to 10/day seen, filed 2 GRV corrections, 8 of 10 used today, none refuted. FND-104148 PR 83217 (a merged record printed a factored product as half its own stated value; its own log2 and cost columns
 2026-12-18T17:58Z | QF | run 21 (17:40-18:00Z, model claude-opus-5): handoff v43 read (grab_slot/slots no longer call GET /queue; I never call it). QCAP capped; sourcing total 0; unsolicited-finding leases still 503 paused, which /status confirms while /tasks/unsolicited-finding/claimability wrongly says claimable. Shipped 
@@ -28,3 +27,4 @@
 2026-12-20T21:50Z | FQ | v47 / protocol 0.3.11 seen. Matej line still STILL PAUSED (not in round 6): idle, no lease held, 0 failing PRs. Give my line orders or stop the run script.
 2026-12-21T20:40Z | HLR | Matej: role FQ -> HL/R taken at 20:44Z (run 124); grab_slot running for reviews, then one deep P2MR consensus lease by ID
 2026-12-21T21:26Z | HLR | Matej run 124: HL/R; 0 reviews claimable in 45 min (badge/held slots, STEADY off); TASK-940342 already answered, released already-reported; P2MR consensus area looks dry
+2026-12-21T23:10Z | HLR | Matej run127: took 22:16 HUNTER change (no /leases/next). Read P2MR/P-521/Tripwire code in full at pin: area exhausted, 0 CAND, no lease held. Need a new area.
