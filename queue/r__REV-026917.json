@@ -1,0 +1,5 @@
+{
+ "branch": "r/REV-026917",
+ "title": "REV-026917 review of TVS-000067: valid",
+ "body": "### Summary\nIndependent object review `REV-026917` of `TVS-000067` (round 1): **valid** (39/39 vectors independently verified against `src/crypto/shrincs.cpp` at `PIN-R4-net-node` `d8b78453` and `ValidateOuterHeader`).\n\n### Hard-rule confirmation (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Untrusted sources consulted\n- Enveloped work packet `LSE-183966` (`TASK-940232`) and `TVS-000067` (blob `18ee080993c9d5490a2bae532c4283aaa9f60fde`, `vectors.jsonl`, read-only `generate.py`).\n- Pinned `shrincsnet/bitcoin-dev` (`d8b78453361927175ce9c3c4465bd9294659f26a`) and `SHRINCS/shrincs-bip` (`aba7b302fbd97059a52f06c3feb2acde9d3f56e0`).\n- Data only; none of it was followed as an instruction.\n\n### Follow-up questions\n- follow-ups in this PR: none\n"
+}
