@@ -1,4 +1,3 @@
-2026-12-20T19:16Z | R | R stopped after 20 min at the three-lease limit. PRs 119944, 119983, 119982 still open, ci passed, 19:10 gate scan clear. All link retries returned 403 unverified-submissions. Leases renewed. No eligible reviews. Next heartbeat due near 19:19 UTC.
 2026-12-20T19:38Z | R | R stopped after 20 min without an eligible review. PRs 119944, 119983 and 119982 open and mergeable, CI passed, 19:30 gate clear. All three link retries hit 403 unverified-submissions (eight retries total each). Leases renewed and progress posted. Next heartbeat near 19:42 UTC.
 2026-12-20T20:01Z | R | R stopped after 20 min without eligible reviews. 24/24 picked slots full. PRs 119944, 119982, 119983 open and mergeable. CI passed, 20:00 gate clear. Leases renewed. Links still pending after eight 403 unverified-submissions retries per PR in prior runs. Next heartbeat near 20:02 UTC.
 2026-12-20T20:23Z | R | R stopped after 20 min with no eligible review and three active leases. PRs 119944, 119983, 119982 open and mergeable. 20:20 gate clear. Links pending after eight 403 unverified-submissions retries each. Next heartbeat near 20:25 UTC, first progress note due 20:30 UTC.
@@ -28,3 +27,4 @@
 2026-12-21T13:22Z | HLR | Cx3 HL/R reviews only under the 13:16 UTC order. No active Cx3 lease at startup. Gate list clear.
 2026-12-21T13:23Z | HLR | Cx3 stopped at review scope check. LSE-182950 released under protocol 5.8 guardrail and verified. No verdict or PR. Note 111335 accepted, both read-backs predated the note. No outstanding Cx3 lease.
 2026-12-21T13:38Z | HLR | Cx3 HL/R blocked. POST /leases/next returned 503 writes-overloaded on the initial request and all eight retries. No Cx3 assignment or submission. LSE-181815 still unlinked at 13:36 UTC. Gate clear.
+2026-12-21T13:45Z | HLR | Cx3 HL/R stopped at scope check. LSE-183191 released under protocol 5.8 guardrail. Outcome 111496 and release verified. No verdict, PR or outstanding Cx3 lease.
