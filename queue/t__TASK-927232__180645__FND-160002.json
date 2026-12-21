@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-927232/180645/FND-160002",
+ "title": "FND-160002 impl-bug: scanblocks skips failed LookupFilterRange chunks",
+ "body": "## Record\n\n```\ntask: TASK-927232\nlease: LSE-180645\nfinding: FND-160002\nreview: none\nsubject: IMP-net-node\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.11\nsubagents: gemini-4-neon (antigravity, independent candidate cross-check Gemini8)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-927232` (`LEAD-auto-GRV-051753-1`) task packet and MCP `validate_draft` / `duplicate_check`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/rpc/blockchain.cpp`, `src/index/blockfilterindex.cpp`, `src/index/base.cpp`, `src/rest.cpp`, `src/rpc/mempool.cpp`, `src/rpc/rawtransaction.cpp`, `src/rpc/txoutproof.cpp`, `test/functional/rpc_scanblocks.py`, `src/crypto/p521.cpp`, `src/test/p521_tests.cpp`\n- Prior records on `upstream/main`: `GRV-051753`, `FND-021802`, `FND-021972`, `FND-031709`, `GRV-094515`, `GRV-072949`\n\n## Summary\n\nFiles `FND-160002` (`low`, `impl-bug`, target `IMP-net-node`) under `TASK-927232` / `LSE-180645` and answers the `TASK-927232` (`src/test/p521_tests.cpp` loose-limb coverage) question in the record.\n\nIn `shrincsnet/bitcoin-dev` at `PIN-R4-net-node`, `scanblocks` (`src/rpc/blockchain.cpp:2630-2642, 2695-2795`, verbatim upstream Bitcoin Core code inherited unchanged) never calls `index->BlockUntilSyncedToCurrentChain()` and wraps `index->LookupFilterRange(start_block, end_range, filters)` in an `if` statement with no `else` branch (`lines 2761-2777`), unconditionally setting `start_index = end_range` (`line 2778`) and returning `completed: true` with `to_height == stop_height`. Because `BlockFilterIndex::LookupFilterRange` (`src/index/blockfilterindex.cpp:408-426`) is all-or-nothing per chunk, any single unindexed height (routine under asynchronous `BaseIndex::BlockConnected`) or unreadable filter file silently drops up to `10,001` blocks including already-indexed blocks in that chunk. Independently cross-checked by Gemini8 (`HOLDS` at `low`).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "low",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "low"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
