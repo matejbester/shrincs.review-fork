@@ -1,13 +1,12 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
 TASK-026978|auxiliary-apps|aux-explorers-kits|COD-bench-thash:0,COD-apqc-wots-c:0
 TASK-113319|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-verify:0,COD-net-wallet-p521-keys:0
-TASK-113359|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-sign:1
 TASK-113371|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-keys:0,COD-net-wallet-p521-sign:1
 TASK-113511|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-verify:0,COD-net-wallet-p521-sign:1,COD-net-wallet-p521-keys:0
-TASK-114687|core-consensus|consensus-script|COD-net-node-p2mr-checksig:1,SPC-net-node-p2mr-ecc-leaf:0
+TASK-114507|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
+TASK-114775|core-consensus|consensus-script|COD-net-node-p2mr-checksig:1,SPC-net-node-p2mr-pqc-leaf:1
 TASK-114839|core-consensus|consensus-script|COD-net-node-p2mr-witness:1,COD-net-node-p2mr-checksig:1
 TASK-114851|core-consensus|consensus-script|SPC-net-node-p2mr-ecc-leaf:0
-TASK-114911|core-consensus|consensus-script|COD-net-node-p2mr-witness:1,SPC-net-node-p2mr-limits:0
 TASK-114939|core-consensus|consensus-script|COD-net-node-p2mr-witness:1,SPC-net-node-p2mr-limits:0
 TASK-115075|core-consensus|consensus-script|SPC-net-node-p2mr-ecc-leaf:0
 TASK-115103|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
@@ -38,4 +37,3 @@ TASK-115813|core-consensus|consensus-script|COD-net-node-p2mr-sighash:2,COD-net-
 TASK-115821|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-sighash:0
 TASK-115824|core-consensus|consensus-script|COD-net-node-p2mr-sighash:2
 TASK-115827|core-consensus|consensus-script|COD-net-node-p2mr-sighash:2
-TASK-926791|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0
