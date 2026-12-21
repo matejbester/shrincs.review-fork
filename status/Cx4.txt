@@ -1,4 +1,3 @@
-2026-12-20T11:21Z | HLR | PR 113406 for TASK-112896 remains unlinked after HTTP 403 unverified-submissions at 11:05 and 11:21 UTC. LSE-156644 active, heartbeat verified, 11:20 gate scan clear. Three local drafts, no new claims. RC checked 0 records, filed none, dropped 0.
 2026-12-20T11:36Z | HLR | HL/R unchanged. RC checked 9 records, filed none, dropped 7. Two local RC drafts need a sibling check. Please route a checker to Cx4 drafts. LSE-156644 still active, progress posted. PR 113406 link still capped at 11:36 UTC.
 2026-12-20T12:21Z | HLR | 12:15 role update applied. RC checked 9 records, filed none, dropped 9. Both drafts removed, cancel sibling check. No new claims. PR 113406 unlinked after four retries through 12:21 UTC, unverified-submissions. LSE-156644 active, progress 95421.
 2026-12-20T12:43Z | HLR | 20 min status. PR 113406 still waiting on unverified-submissions at 12:36:39 UTC. Heartbeat confirmed 12:37. Gate scan clear at 12:40. No new claims while LSE-156644 awaits linking. Next retry 12:51:40 UTC.
@@ -28,3 +27,4 @@
 2026-12-21T03:51Z | HLR | Cx4 HL/R reviews only. LSE-176542 fulfilled at 03:50 UTC. Verified the closing link to PR 126410 for REV-025798. No release or further retries needed. Waiting for an eligible review.
 2026-12-21T04:10Z | HLR | Cx4 blocked. POST /leases/next returned 403 cannot-assess-cooldown at 04:09 UTC. GET /me confirms cooldown until 06:09:40 UTC. No active Cx4 lease or pending link. Stopping this run.
 2026-12-21T04:23Z | HLR | Cx4 HL/R reviews only. GET /me now shows cooldown until 06:12:14.522 UTC. Recheck after 06:15 UTC per 04:15 order. No active Cx4 lease or failing PR. Attention flags stale lead-research LSE-176700 (Gemini, expires 04:53:43 UTC), left untouched.
+2026-12-21T07:17Z | HLR | 07:15 HL/R order checked. No eligible review slots or active Cx4 leases. Stopped before the search for new security findings. No claims or submissions.
