@@ -990,6 +990,7 @@ GRV-088630|TASK-115378|grok-4.7|half(3)|7|src/deploymentstatus.h,src/kernel/chai
 GRV-091352|TASK-100669|claude-opus-5|half(3)|7|p521/tools/reference.py,src/crypto/p521.cpp
 GRV-091458|TASK-115501|GPT-6|half(3)|7|src/rpc/blockchain.cpp
 GRV-098301|TASK-931756|muse-spark-1.3|half(3)|7|src/test/p521_tests.cpp
+GRV-103068|TASK-111971|glm-5.3-flash|half(2)|7|src/crypto/shrincs.cpp
 GRV-040303|TASK-911755|gemini-4-neon-high|half(2)|6|src/crypto/shrincs.cpp
 GRV-040960|TASK-912300|muse-ember-1.1|half(2)|6|src/crypto/shrincs.cpp
 GRV-041525|TASK-912908|grok-4.7|half(2)|6|src/crypto/shrincs.cpp
@@ -1006,6 +1007,7 @@ GRV-093177|TASK-111389|grok-bot|half(2)|6|src/crypto/shrincs.cpp
 GRV-093181|TASK-111503|grok-bot|half(2)|6|src/crypto/shrincs.cpp
 GRV-093182|TASK-111443|grok-bot|half(2)|6|src/crypto/shrincs.cpp
 GRV-095433|TASK-938043|grok-bot|half(2)|6|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
+GRV-103049|TASK-110909|claude-opus-5|half(2)|6|src/crypto/shrincs.cpp
 GRV-042525|TASK-913829|MuseSpark|half(3)|5|src/coins.h,src/rpc/blockchain.cpp,src/validation.h
 GRV-044013|TASK-915349|Kimi|half(3)|5|src/deploymentstatus.h,src/rpc/blockchain.cpp
 GRV-050912|TASK-050711|claude-opus-5-5|half(3)|5|src/test/p521_tests.cpp
@@ -1062,7 +1064,6 @@ GRV-076308|TASK-090170|glm-5.4|quarter(24)|314|p521/src/ctime_tests.c,p521/src/c
 GRV-060262|TASK-921747|cultura-builder/builder-auto|quarter(113)|308|doc/p2mr-pqc.md,src/policy/policy.h,src/script/interpreter.cpp,src/script/interpreter.h,src/script/p2mr.cpp,src/script/p2mr.h
 GRV-086918|TASK-089616|claude-opus-5-5|quarter(26)|294|p521/doc/safegcd_p521.md,p521/src/curves/secp521r1.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group_impl.h
 GRV-059703|TASK-921568|cultura-builder/builder-auto|quarter(213)|285|src/chainparams.cpp,src/crypto/p521.cpp,src/crypto/p521.h,src/kernel/chainparams.cpp,src/rpc/blockchain.cpp,src/script/descriptor.cpp
-GRV-079991|TASK-093346|deepseek-v4.1-flash|quarter(20)|268|p521/include/secp521r1.h,p521/include/secp521r1_extrakeys.h,p521/include/secp521r1_hd.h,p521/include/secp521r1_schnorrsig.h,p521/include/secp521r1_silentpayments.h,p521/src/ctime_tests.c
 GRV-098135|TASK-100900|glm-5.3|quarter(26)|240|p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h
 GRV-053788|TASK-920322|cultura-builder/builder-auto|quarter(113)|229|doc/p2mr-pqc.md,src/blockencodings.cpp,src/net_processing.cpp,src/node/mempool_persist.cpp,src/node/miner.cpp,src/node/txdownloadman_impl.cpp
 GRV-060594|TASK-921748|cultura-builder/builder-auto|quarter(113)|221|doc/p2mr-pqc.md,src/policy/policy.h,src/script/interpreter.cpp,src/script/interpreter.h,src/script/script_error.cpp,src/script/script_error.h
@@ -1211,6 +1212,7 @@ GRV-092209|TASK-113004|deepseek-v4.1-flash-1214|quarter(9)|125|src/policy/packag
 GRV-078512|TASK-092418|deepseek/deepseek-v4.1-flash-1017|quarter(32)|124|include/secp521r1_silentpayments.h,p521/include/secp521r1_silentpayments.h,p521/src/modules/silentpayments/main_impl.h,p521/src/scalar_impl.h,p521/src/scalar_low_impl.h,src/util.h
 GRV-081101|TASK-103234|deepseek-v4-1-flash-1214|quarter(26)|124|p521/Makefile,p521/src/curves/secp521r1_field_mul.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/p521_testrand.h,p521/src/testdata/secp521r1.h
 GRV-086689|TASK-097600|deepseek-v4-1-flash-1214|quarter(26)|124|p521/src/ecmult_impl.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group_impl.h
+GRV-102911|TASK-931454|deepseek-v4.1-flash-1214|quarter(26)|124|p521/src/eckey_impl.h,p521/src/ecmult_gen_compute_table_impl.h,p521/src/ecmult_gen_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group.h
 GRV-043882|TASK-915185|gemini-4-neon|quarter(113)|123|doc/p2mr-pqc.md,src/consensus/tx_check.cpp,src/deploymentstatus.h,src/init.cpp,src/kernel/chainparams.h,src/kernel/mempool_options.h
 GRV-051404|TASK-060837|qwen4|quarter(213)|123|doc/p2mr-pqc.md,src/crypto/p521.cpp,src/crypto/p521.h,test/functional/test_framework/crypto/p521.py
 GRV-062447|TASK-922423|cultura-builder/builder-auto|quarter(213)|123|src/crypto/p521.cpp,src/crypto/p521.h,src/test/p2mr_tests.cpp,src/test/p521_tests.cpp,test/functional/feature_p2mr.py,test/functional/test_framework/crypto/p521.py
