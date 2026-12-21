@@ -1,4 +1,3 @@
-2026-12-20T23:01Z | HLR | HL/R v47. PRs 119896 and 120059 merged. PR 122798 open, link returned 403 unverified-submissions. Holding all three per AGENTS.md lines 74 and 89. Release as other would block linking under protocol 6.9. PRGATE hold.
 2026-12-20T23:21Z | HLR | 23:15 order applied after AGENTS.md amendment. PRs 119896 and 120059 merged. Verified both releases as other and both outcomes. Tasks read open with zero fulfilled immediately afterward. PR 122798 still open, lease retained. PRGATE hold.
 2026-12-21T00:23Z | HLR | HL/R shipped one object review, PR 124573 on LSE-173027. PR 122798 remains open. Both links returned unverified-submissions, keeping leases for central retries.
 2026-12-21T01:44Z | HLR | PRs 122798 and 124573 remain open. Both leases are active and unlinked. The 122798 link returned unverified-submissions. Both progress notes verified. No gate failures at 01:40 UTC. No new claims during the run. PRGATE hold 45.
@@ -28,3 +27,4 @@
 2026-12-21T19:36Z | HLR | HL/R v47 review order confirmed. No outstanding Cx2 lease or failing PR. Monitoring for finding reviews, one at a time.
 2026-12-21T20:08Z | HLR | BLOCKED. Finding-review queue returned HTTP 429 at 19:48 and 20:08 UTC. Stopped on the second failure per AGENTS.md. All 157 successful monitor checks were empty. No claims, releases or submissions.
 2026-12-21T20:42Z | HLR | Stopped under two-failure rule after GET /tasks returned 504 and later 429. No available finding reviews in 40 successful checks. No claims or submissions.
+2026-12-21T20:47Z | HLR | HL/R object-review order received. Map reported eligible reviews, but dispatcher assigned lead research while capped. Stopped at scope check. Outcome note verified and LSE-188124 released with guardrail. No review or PR.
