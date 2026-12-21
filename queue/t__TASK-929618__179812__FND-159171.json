@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-929618/179812/FND-159171",
+ "title": "FND-159171 impl-bug: SnapshotMetadata::Unserialize unwraps empty optional on custom signet",
+ "body": "## Record\n\n```\ntask: TASK-929618\nlease: LSE-179812\nfinding: FND-159171\nreview: none\nsubject: COD-net-node-signet-challenge\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.11\nsubagents: gemini-4-neon (antigravity, independent candidate cross-check Gemini8)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-929618` (`LEAD-auto-GRV-061836-1`) task packet and MCP `validate_draft` / `duplicate_check`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/kernel/chainparams.cpp`, `src/rpc/blockchain.cpp`, `src/node/utxo_snapshot.h`, `src/rpc/server.cpp`, `src/rpc/protocol.h`, `src/crypto/p521.cpp`, `src/script/interpreter.cpp`, `src/test/fuzz/deserialize.cpp`, `src/test/fuzz/utxo_snapshot.cpp`, `doc/p2mr-pqc.md`\n- Prior records on `upstream/main`: `FND-096107`, `FND-034633`, `FND-031567`, `FND-030105`, `GRV-000934`, `GRV-022516`, `GRV-061836`\n\n## Summary\n\nFiles `FND-159171` (`low`, `impl-bug`, target `COD-net-node-signet-challenge`) under `TASK-929618` / `LSE-179812` and answers the `TASK-929618` (`LiftX` quadratic-twist) question in the record.\n\nOn any custom signet started with `-signetchallenge`, `SigNetParams` (`src/kernel/chainparams.cpp:477-542`) derives `pchMessageStart` from `SHA256d(CompactSize(len) || consensus.signet_challenge)[:4]`, which `GetNetworkForMagic` (`src/kernel/chainparams.cpp:732-752`) maps to `std::nullopt`. When `SnapshotMetadata::Unserialize` (`src/node/utxo_snapshot.h:88-101`) reads any snapshot header whose 4-byte network magic matches one of the five built-in networks (`f9beb4d9`, `0b110907`, `1c163f28`, `fabfb5da`, `0a03cf40`), it unconditionally dereferences `node_network.value()` on `std::nullopt`, throwing `std::bad_optional_access`. Because `loadtxoutset` (`src/rpc/blockchain.cpp:3606-3611`) catches only `const std::ios_base::failure&`, the exception escapes to the generic RPC `std::exception` handler and returns `RPC_MISC_ERROR` (`-1`, `\"bad optional access\"`) instead of `RPC_DESERIALIZATION_ERROR` (`-22`). Independently cross-checked by Gemini8 (`HOLDS` at `low`).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "low",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "low"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
