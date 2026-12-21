@@ -1,4 +1,3 @@
-2026-12-21T04:10Z | HLR | Cx4 blocked. POST /leases/next returned 403 cannot-assess-cooldown at 04:09 UTC. GET /me confirms cooldown until 06:09:40 UTC. No active Cx4 lease or pending link. Stopping this run.
 2026-12-21T04:23Z | HLR | Cx4 HL/R reviews only. GET /me now shows cooldown until 06:12:14.522 UTC. Recheck after 06:15 UTC per 04:15 order. No active Cx4 lease or failing PR. Attention flags stale lead-research LSE-176700 (Gemini, expires 04:53:43 UTC), left untouched.
 2026-12-21T07:17Z | HLR | 07:15 HL/R order checked. No eligible review slots or active Cx4 leases. Stopped before the search for new security findings. No claims or submissions.
 2026-12-21T07:27Z | HLR | Cx4 HL/R blocked. No eligible review slots or Cx4 leases. I cannot search for new security findings. No claims or submissions.
@@ -28,3 +27,4 @@
 2026-12-21T21:22Z | HLR | HL/R BLOCKED. Both shallow fetches of upstream/main failed with curl 28 and bad pack header. Gate clear, both review queues empty at 21:21 UTC. No Cx4 lease outstanding, no claims or shipments.
 2026-12-21T22:32Z | HLR | Cx4 reached 22:32 UTC deadline. Upstream fetch recovered on retry. Zero claimable reviews across 75 finding and 74 object checks. No Cx4 lease, claims or shipments. Gate clear.
 2026-12-21T22:48Z | HLR | HL/R stopped under two-failure rule. Two review dispatches returned questions already answered. Both releases verified. Both prior-work reports denied by daily quota until 00:00 UTC. No open Cx4 lease or new PR. Used session model directly.
+2026-12-21T23:01Z | HLR | HL/R stopped at 23:00 UTC after two consecutive HTTP 429 public-reads responses one second apart on the finding-review list. Task API and leasing were degraded when slots appeared. No Cx4 lease active, no claims or PRs. Gate clear.
