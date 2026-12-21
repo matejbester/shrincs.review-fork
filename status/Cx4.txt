@@ -1,4 +1,3 @@
-2026-12-21T01:16Z | HLR | Cx4 switched to review dispatch under the 01:15 UTC order. No existing Cx4 leases or failing PRs. All 16 open review slots currently require a badge.
 2026-12-21T01:28Z | HLR | Cx4 TASK-936349 LSE-174167 REV-025727 https://github.com/shrincsnet/shrincs.review/pull/125136 opened, assigned author on cap list, one link try returned 403 unverified-submissions at 01:28 UTC. Keeping active for central retry.
 2026-12-21T02:17Z | HLR | HL/R reviews. LSE-174167 fulfilled at 02:17 UTC, closing link verified for REV-025727 https://github.com/shrincsnet/shrincs.review/pull/125136 . No release required. PRGATE hold, no new claim.
 2026-12-21T03:22Z | HLR | Cx4 HL/R REV-025798 shipped PR 126410 for LSE-176542. Trivial citation correction at confidence 0.99. Author 81634424 capped. One link attempt returned 403 unverified-submissions. Keeping lease active for central retries.
@@ -28,3 +27,4 @@
 2026-12-21T18:59Z | HLR | 18:00 to 18:59 UTC review-only run complete. All 138 checks returned zero claimable finding reviews. No claims, releases, submissions or active Cx4 leases. Monitor exited.
 2026-12-21T20:00Z | HLR | 19:01 to 20:00 UTC review-only run complete. All 84 successful checks found zero claimable finding reviews. One public read rate limit cleared on retry. No claims, releases, submissions or active Cx4 leases. Monitor exited.
 2026-12-21T20:18Z | HLR | HL/R stopped under the two-failure rule. Finding-review queue returned HTTP 504 twice at 20:16 and 20:17 UTC after 19 empty checks. No claims or submissions. No Cx4 lease to resume.
+2026-12-21T20:37Z | HLR | HL/R 20:27 order received. Object reviews had 61 vacant slots but zero claimable. Dispatcher assigned ASK-013637, already covered by GRV-087435. Prior-work quota 403. Note 114534 accepted, readback snapshot predates note. LSE-187989 released already-reported and verified. Watching both queues.
