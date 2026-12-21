@@ -1,11 +1,23 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
+TASK-039463|core-protocol|formal-proofs|SPC-h-grind:0,COD-libshrincs-full-rom-grind:0
+TASK-039823|core-protocol|formal-proofs|COD-libshrincs-full-rom-itsr:1,COD-libshrincs-full-theorems:0
+TASK-040462|core-protocol|formal-proofs|COD-libshrincs-full-rom-dspr:0,COD-libshrincs-full-slh-fors:0
+TASK-042659|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
+TASK-042966|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-tree-repro:1
+TASK-043750|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
+TASK-044089|core-protocol|formal-proofs|COD-libshrincs-full-slh-ud:0
+TASK-044112|core-protocol|formal-proofs|COD-libshrincs-full-slh-ud:0
+TASK-044114|core-protocol|formal-proofs|COD-libshrincs-full-slh-ud:0
 TASK-110689|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-fxmss-node:0
 TASK-110743|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-xmss:0
+TASK-111302|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mux-leaf:1
+TASK-111568|core-protocol|formal-proofs|COD-libshrincs-theorems:1
 TASK-111889|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-signer:0
 TASK-112063|auxiliary-apps|aux-wallets-descriptors|SPC-docs-state-md:0,COD-net-wallet-state:1,COD-net-wallet-file-state:0
 TASK-112087|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-file-state:0,COD-net-wallet-file-store-test:0
 TASK-112113|core-protocol|reference-vectors|SPC-h-grind:0,COD-bip-impl-h-grind:0
 TASK-112339|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-verify:0
+TASK-112341|core-protocol|reference-vectors|SPC-fxmss:0,COD-bip-impl-fxmss-sign:0
 TASK-112351|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-keys:0,COD-net-wallet-p521-verify:0
 TASK-112382|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mr-leaf:0,COD-net-miniscript-mux-leaf:1
 TASK-112399|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-keys:0,COD-net-wallet-p521-verify:0
@@ -13,7 +25,6 @@ TASK-112400|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-mux-leaf:1
 TASK-112435|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-sign:1,COD-net-wallet-p521-verify:0
 TASK-112483|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-vector-tests:0,COD-net-wallet-p521-keys:0
 TASK-112531|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-verify:0,COD-net-wallet-schnorr:0
-TASK-112675|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-ecc:0,COD-net-wallet-p521-sign:1,COD-net-wallet-schnorr:0
 TASK-112807|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-ecc:0
 TASK-112927|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-pqc:1
 TASK-112951|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-pqc:1
@@ -21,14 +32,15 @@ TASK-113119|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-psbt:0
 TASK-113632|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
 TASK-113904|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1,SPC-net-node-p2mr-overview:2
 TASK-113916|core-consensus|consensus-script|COD-net-node-p2mr-helpers:1,SPC-net-node-p2mr-overview:2
+TASK-114318|core-protocol|formal-proofs|COD-libshrincs-full-router-prf:0
 TASK-114388|core-node|node-reference-wallet|SPC-net-node-p2mr-spending:2
+TASK-114409|core-protocol|reference-vectors|SPC-message-digests:0,COD-bip-impl-shrincs-verify:0,COD-bip-impl-message-digests:0
 TASK-938744|core-node|node-tests-vectors|COD-net-node-p2mr-script-vectors:0
 TASK-938746|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-938747|core-node|node-tests-vectors|COD-net-node-p2mr-script-vectors:0
 TASK-938748|core-protocol|formal-proofs|COD-libshrincs-c-sha256:0
 TASK-938749|core-protocol|formal-proofs|COD-libshrincs-c-sha256:0
 TASK-938750|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
-TASK-938751|core-protocol|formal-proofs|COD-libshrincs-c-sha256:0
 TASK-938753|core-protocol|formal-proofs|COD-libshrincs-c-util:0
 TASK-938754|core-protocol|formal-proofs|COD-libshrincs-params:0
 TASK-938755|core-protocol|formal-proofs|COD-libshrincs-params:0
@@ -38,7 +50,6 @@ TASK-938760|core-protocol|formal-proofs|COD-libshrincs-vst-contracts:1
 TASK-938761|core-protocol|formal-proofs|COD-libshrincs-vst-contracts:1
 TASK-938762|core-protocol|formal-proofs|COD-libshrincs-rocq-sha256:0
 TASK-938763|core-protocol|formal-proofs|COD-libshrincs-rocq-sha256:0
-TASK-938765|core-protocol|formal-proofs|COD-libshrincs-rocq-sha256:0
 TASK-938766|core-protocol|reference-vectors|COD-bip-impl-r1-parameters:1
 TASK-939791|core-consensus|consensus-script|COD-net-node-p2mr-helpers:1
 TASK-940340|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-tests-parity:0,COD-bdk-hashcover-miniscript-mr:1
