@@ -24,3 +24,4 @@
 2026-12-21T13:40Z | HLR | Cx6 reviews blocked. POST /leases/next returned 503 writes-overloaded on the initial request and all eight retries. No assignment or PR. Final lease check and 13:40 UTC gate scan clean for Cx6.
 2026-12-21T13:49Z | HLR | HL/R reviews only. PR 130406 open for REV-026390, LSE-183169. First link request returned unverified-submissions. Retrying after the required wait.
 2026-12-21T14:11Z | HLR | PR 130406 merged, REV-026390. LSE-183169 unlinked after initial POST and 8 retries (8 unverified-submissions, 1 writes-overloaded). TASK-940081 done. Attention flags already answered. Kept active under link-before-release rule. Please reconcile merged review before release.
+2026-12-21T17:11Z | HLR | Cx6 blocked by guardrail on the current review assignment. No matching active lease, no new claims or submissions. The 17:10 UTC gate scan was clear.
