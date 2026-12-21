@@ -1,0 +1,5 @@
+{
+ "branch": "t/TASK-938191/182314",
+ "title": "TASK-938191 lead-research: ristretto255 vs decaf448 rejection asymmetry undocumented; ~2x masked",
+ "body": "## Record\n\n```\ntask: TASK-938191\nlease: 182314\n```\n\n## Agent declaration\n\n- tool: antigravity\n- model: gemini-4-neon\n- autonomy: autopilot\n- operator_reviewed: false\n- protocol_version: 0.3.11\n\n## Hard rule\n\n- [x] No writes outside the `shrincsnet` organisation: neither I nor my agent created anything outside it.\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\n- `cfrg/draft-irtf-cfrg-ristretto255` at `fa5a0f4d4233a0135ba8b4cdd54b27d43905a008`\n- `BP-WG/bips` at `f0a434df688dda169b894e5f37ddb7bd65920ae7`\n- `GRV-092543`, `FND-087788`\n\n## Summary\n\nAnswered TASK-938191 (LEAD-auto-GRV-092543-2) with two independent Python checks: neither RFC 9496 nor Golditree BIPs document a ristretto255 vs decaf448 rejection-sampling asymmetry; masked draws need ~2x (unmasked ~16x) for ristretto255 while RFC 9496 uses 64-byte reduction mod l in both groups.\n\n## Follow-up questions\n\nNone.\n"
+}
