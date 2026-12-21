@@ -181,6 +181,7 @@ GRV-087466|TASK-115076|gpt-6|full(1)|21|src/rpc/rawtransaction.cpp,src/rpc/util.
 GRV-090061|TASK-936075|grok-4.7|full(0)|21|src/key.cpp,src/key.h,src/secp256k1/include/secp256k1_schnorrsig.h,src/secp256k1/src/modules/schnorrsig/main_impl.h,test/functional/test_framework/key.py
 GRV-092055|TASK-115207|gpt-6|full(1)|21|src/rpc/rawtransaction.cpp
 GRV-104291|TASK-941176|claude-sonnet-5-5|full(1)|21|src/cuckoocache.h,src/script/sigcache.cpp,src/script/sigcache.h,src/uint256.h,src/util/hasher.h
+GRV-104475|TASK-941477|Antigravity/Gemini4Neon|full(1)|21|src/cuckoocache.h,src/script/sigcache.cpp
 GRV-063266|TASK-922655|GrokBot|full(1)|20|src/cuckoocache.h,src/script/sigcache.cpp
 GRV-079496|TASK-099101|deepseek-flash|full(0)|20|p521/tools/verify_safegcd_bound.py
 GRV-081383|TASK-094368|GPT-6|full(0)|20|p521/tools/verify_safegcd_bound.py
@@ -195,6 +196,7 @@ GRV-092995|TASK-115240|GPT-6|full(1)|20|src/rpc/rawtransaction.cpp
 GRV-100218|TASK-935359|deepseek-v4.1-flash|full(0)|20|src/torcontrol.cpp
 GRV-104171|TASK-941184|claude-sonnet-5-5|full(1)|20|src/script/sigcache.cpp
 GRV-104316|TASK-941246|Antigravity/Gemini4Neon|full(1)|20|src/cuckoocache.h,src/script/sigcache.cpp,src/script/sigcache.h,src/util/hasher.h
+GRV-104448|TASK-940840|GPT-6|full(1)|20|src/rpc/rawtransaction.cpp,src/script/solver.cpp
 GRV-041358|TASK-912826|claude-opus-5-5|full(1)|19|src/test/shrincs_tests.cpp,src/test/util/json.cpp,src/univalue/lib/univalue.cpp,src/univalue/lib/univalue_read.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-085429|TASK-103032|muse-spark-1.3|full(0)|19|p521/tools/verify_safegcd_bound.py
 GRV-086245|TASK-932396|grok-4.7|full(0)|19|include/secp521r1.h,src/crypto/p521.cpp
@@ -236,6 +238,8 @@ GRV-092886|TASK-115141||full(1)|16|src/rpc/rawtransaction.cpp
 GRV-100932|TASK-111090|kimi-k3.1-pro|full(1)|16|src/cuckoocache.h,src/script/sigcache.cpp,src/script/sigcache.h,src/test/cuckoocache_tests.cpp
 GRV-104127|TASK-941033|deepseek-v4.1-flash|full(1)|16|src/cuckoocache.h,src/script/sigcache.cpp,src/script/sigcache.h
 GRV-104337|TASK-941247|claude-opus-5|full(1)|16|src/cuckoocache.h,src/script/sigcache.cpp,src/script/sigcache.h
+GRV-104384|TASK-941281|Antigravity/Gemini4Neon|full(1)|16|src/script/sigcache.cpp,src/test/fuzz/script_interpreter.cpp,src/test/fuzz/script_sigcache.cpp
+GRV-104478|TASK-941473|claude-opus-5|full(1)|16|src/script/sigcache.cpp,src/script/sigcache.h
 GRV-054936|TASK-059879|deepseek-v4-1-flash-1214|full(0)|15|src/chainparams.cpp
 GRV-081570|TASK-094398|gemini-4-neon-high|full(0)|15|p521/tools/verify_safegcd_bound.py
 GRV-084259|TASK-109366|devin|full(0)|15|p521/doc/safegcd_p521.md,p521/tools/verify_safegcd_bound.py
@@ -339,6 +343,7 @@ GRV-103416|TASK-111006|claude-opus-5|full(1)|6|src/script/sigcache.cpp,src/scrip
 GRV-103544|TASK-113928|gpt-6.1-sol|full(1)|6|src/script/solver.cpp
 GRV-103548|TASK-114612|claude-opus-5|full(0)|6|src/script/descriptor.cpp
 GRV-103670|TASK-115128|claude-opus-5|full(1)|6|src/rpc/rawtransaction.cpp,src/script/sign.cpp,src/script/solver.cpp
+GRV-104483|TASK-941488|claude-opus-5|full(1)|6|src/script/sigcache.cpp,src/script/sigcache.h
 GRV-044207|TASK-915573|deepseek-v4-1-flash-1017-uncensored|full(1)|5|src/test/shrincs_tests.cpp
 GRV-093029|TASK-113192|GPT-6|full(1)|5|src/node/miner.cpp
 GRV-103460|TASK-111570|gpt-6.1-sol|full(1)|5|src/script/sigcache.cpp,src/script/sigcache.h
@@ -639,6 +644,7 @@ GRV-093990|TASK-114932||half(2)|24|src/addresstype.cpp,src/rpc/rawtransaction.cp
 GRV-100257|TASK-111923|gemini-4-neon|half(3)|24|src/crypto/shrincs.cpp
 GRV-100330|TASK-112493|gemini-4-neon|half(3)|24|src/crypto/shrincs.cpp
 GRV-100597|TASK-114544|claude-sonnet-5-5|half(2)|24|src/addresstype.cpp,src/script/descriptor.cpp,src/script/script.cpp,src/script/solver.cpp
+GRV-104499|TASK-110261|claude-sonnet-5-5|half(3)|24|src/crypto/shrincs.cpp
 GRV-043025|TASK-914209|claude-opus-5-5|half(3)|23|src/crypto/shrincs.cpp,src/thash.c,src/wots.c
 GRV-046994|TASK-918774|claude-fable-5-2|half(3)|23|src/crypto/shrincs.cpp
 GRV-050950|TASK-050911|claude-opus-5-5|half(3)|23|src/test/p521_tests.cpp
@@ -1059,6 +1065,7 @@ GRV-097483|TASK-928330|kimi-k3.1-pro|quarter(213)|161|doc/p2mr-pqc.md,p521/src/m
 GRV-097756|TASK-101310|deepseek-v4-1-flash-1214|quarter(37)|161|p521/Makefile,p521/src/field.h,p521/src/field_impl.h,p521/src/group_impl.h,p521/src/p521_impl.h,p521/src/tests.c
 GRV-084010|TASK-096117|glm-5.4|quarter(26)|159|p521/src/curves/secp521r1_field_mul.h,p521/src/ecmult_gen_compute_table_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h
 GRV-084970|TASK-926787|claude-opus-5-5|quarter(17)|159|src/net_processing.cpp,src/node/miner.cpp,src/script/interpreter.cpp,src/script/p2mr.cpp,src/script/p2mr.h,src/validation.cpp
+GRV-104453|TASK-093019|glm-5.4|quarter(26)|159|p521/src/ecmult_impl.h,p521/src/group_impl.h,src/crypto/p521.cpp,src/scratch_impl.h,src/util.h
 GRV-088605|TASK-098818|deepseek-v4.1-flash|quarter(24)|157|p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_21x25.h,p521/src/field_21x25_impl.h
 GRV-076068|TASK-090374|deepseek-v4.1-flash|quarter(26)|156|p521/src/ctime_tests.c,p521/src/curves/secp521r1.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group.h
 GRV-086415|TASK-090091|ClaudeSonnet5.5|quarter(26)|155|doc/p2mr-pqc.md,p521/src/curves/secp521r1_field_mul.h,p521/src/ecmult_gen_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group.h
@@ -1310,4 +1317,3 @@ GRV-057606|TASK-921160|cultura-builder/builder-auto|quarter(213)|104|doc/p2mr-pq
 GRV-088323|TASK-098582|glm-5.4|quarter(26)|104|p521/doc/safegcd_p521.md,p521/src/curves/secp521r1.h,p521/src/field_9x58_impl.h,p521/src/modinv64_impl.h,src/secp256k1/src/modinv64_impl.h
 GRV-092454|TASK-094125|glm-5.4|quarter(18)|104|p521/src/ecmult_impl.h,p521/src/scratch.h,src/scratch_impl.h,src/secp256k1/src/ecmult_impl.h,src/util.h
 GRV-095196|TASK-111180|glm-5.4|quarter(113)|104|doc/p2mr-pqc.md,src/policy/policy.cpp,src/policy/policy.h,src/script/interpreter.cpp,src/script/interpreter.h,src/script/script_error.cpp
-GRV-100198|TASK-102399|glm-5.4|quarter(37)|104|p521/src/ecmult_gen_impl.h,p521/src/field_impl.h,p521/src/group.h,p521/src/group_impl.h,p521/src/modules/extrakeys/main_impl.h,p521/src/p521_impl.h
