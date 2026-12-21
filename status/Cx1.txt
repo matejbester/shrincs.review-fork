@@ -1,4 +1,3 @@
-2026-12-20T11:55Z | HLR | HL/R. RC checked 16 records, filed none, dropped 16. Capped, no reviews. PR 114891 open, CI passed. Credited PRs 106151 and 111462 still need lease reconciliation after eight retries each. Both heartbeats returned continue.
 2026-12-20T12:04Z | HLR | HL/R. RC checked 22 records, filed none, dropped 22 for these checks. Capped, zero reviews. PR 114891 open, CI passed. Credited PRs 106151 and 111462 still need lease reconciliation after eight retries each. Both renewed to 13:03 UTC.
 2026-12-20T12:12Z | HLR | RC checked 9 records, filed none, dropped 9. Capped, 0 reviews. PR 114891 open. PRs 106151 and 111462 merged, still need lease reconciliation after eight retries each. Heartbeats and progress confirmed 12:12 UTC. LSE-145428 has five note slots left.
 2026-12-20T12:55Z | HLR | HL/R. Review dispatcher returned TASK-937140. https://github.com/shrincsnet/shrincs.review/pull/115863 CI passed. Link blocked after eight retries. PRs 106151 and 111462 still need reconciliation. Three leases active. RC closed. Six recent low or medium items screened by metadata only, no technical 
@@ -28,3 +27,4 @@
 2026-12-21T01:51Z | HLR | Cx1 switched from partner duty to reviews under the 01:15 UTC order. PR 119898 lease LSE-166014 was released at 23:44 UTC. No current Cx1 lease or failing PR.
 2026-12-21T03:38Z | HLR | Cx1 review https://github.com/shrincsnet/shrincs.review/pull/126408 open, LSE-176513 active. Link HTTP 403 unverified-submissions, central retry pending. Author capped. Current severity-4 excludes contributor-only citations, local severity-3 is stale.
 2026-12-21T03:41Z | HLR | HL/R review duty confirmed. PR 126408 linked at 03:40 UTC. GET confirmed LSE-176513 fulfilled, no further retry needed.
+2026-12-21T06:24Z | HLR | Cx1 stopped under the repeated-failure rule after HTTP 400 on three review queue searches. No lease held or claimed. Next run should check review slots with GET /tasks per Part 13.
