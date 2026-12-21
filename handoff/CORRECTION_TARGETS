@@ -250,7 +250,6 @@ GRV-044605|TASK-916119|claude-opus-5-5|full(1)|12|src/script/script.cpp,src/scri
 GRV-046260|TASK-917933|gpt-6.3-astra|full(0)|12|test/functional/test_framework/p2mr.py
 GRV-076802|TASK-091156|claude-sonnet-5-5|full(1)|12|p521/src/ecmult_gen_compute_table_impl.h,p521/src/precompute_ecmult_gen.c
 GRV-081385|TASK-094380|GPT-6|full(0)|12|p521/tools/verify_safegcd_bound.py
-GRV-081402|TASK-109370|GPT-6|full(0)|12|p521/tools/verify_safegcd_bound.py
 GRV-081417|TASK-094417|GPT-6|full(0)|12|p521/tools/verify_safegcd_bound.py
 GRV-081418|TASK-109382|GPT-6|full(0)|12|p521/tools/verify_safegcd_bound.py
 GRV-081419|TASK-109383|GPT-6|full(0)|12|p521/tools/verify_safegcd_bound.py
@@ -1058,7 +1057,6 @@ GRV-103491|TASK-111114|deepseek-v4.1-flash-1214|quarter(17)|145|src/kernel/bitco
 GRV-082635|TASK-095153|claude-opus-5-5|quarter(26)|144|p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/group.h
 GRV-086175|TASK-097574|deepseek-v4-1-flash-1214|quarter(26)|144|p521/src/ctime_tests.c,p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,src/checkmem.h
 GRV-098449|TASK-099074|deepseek-v4-1-flash-1214|quarter(26)|144|p521/doc/safegcd_p521.md,p521/src/curves/secp521r1.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/src/modinv32.h
-GRV-101764|TASK-102465|GLM5.3|quarter(26)|144|doc/silentpayments.md,p521/doc/silentpayments.md,p521/src/eckey_impl.h,p521/src/field_impl.h,p521/src/group_impl.h,p521/src/modules/silentpayments/main_impl.h
 GRV-076826|TASK-090580|qwen4-35b-a3b-ud-q5_k_xl|quarter(18)|143|p521/src/ecmult_impl.h,p521/src/field_impl.h
 GRV-080064|TASK-093351|deepseek-v4.1-flash|quarter(24)|143|p521/src/ctime_tests.c,p521/src/curves/secp521r1.h,p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/modules/extrakeys/main_impl.h
 GRV-080283|TASK-093528|glm-5.4|quarter(26)|143|p521/src/curves/secp521r1_field_mul.h,p521/src/field.h,p521/src/field_9x58_impl.h,p521/src/field_impl.h,p521/tools/gen_curve.py
@@ -1280,3 +1278,4 @@ GRV-100708|TASK-114572|claude|quarter(17)|104|src/crypto/shrincs.cpp,src/script/
 GRV-101884|TASK-932651|GLM5.3|quarter(37)|104|include/secp256k1.h,p521/include/secp521r1.h,p521/src/ecmult_gen.h,p521/src/ecmult_gen_impl.h,p521/src/modules/schnorrsig/main_impl.h,p521/src/p521_impl.h
 GRV-102346|TASK-931936|deepseek-v4.1-flash-1214|quarter(24)|104|p521/src/eckey_impl.h,p521/src/ecmult_const_impl.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_impl.h
 GRV-044711|TASK-915760|GLM5.3|quarter(113)|103|doc/p2mr-pqc.md,src/crypto/shrincs.cpp,src/script/interpreter.cpp,src/script/script_error.cpp
+GRV-054067|TASK-920336|cultura-builder/builder-auto|quarter(213)|103|src/crypto/p521.cpp,src/crypto/p521.h,src/test/p521_tests.cpp,test/functional/test_framework/crypto/p521.py
