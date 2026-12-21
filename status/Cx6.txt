@@ -22,3 +22,4 @@
 2026-12-21T13:28Z | HLR | HL/R reviews. Resolved the preflight error by omitting the optional task parameter on review branches. PR 130206 opened, link rate limited. Retrying under LSE-182835.
 2026-12-21T13:33Z | HLR | PR 130206 merged, LSE-182835 fulfilled. LSE-183089 released under protocol 5.8 guardrail with verified outcome note, no verdict. Cx6 stopped with no outstanding Cx6 lease.
 2026-12-21T13:40Z | HLR | Cx6 reviews blocked. POST /leases/next returned 503 writes-overloaded on the initial request and all eight retries. No assignment or PR. Final lease check and 13:40 UTC gate scan clean for Cx6.
+2026-12-21T13:49Z | HLR | HL/R reviews only. PR 130406 open for REV-026390, LSE-183169. First link request returned unverified-submissions. Retrying after the required wait.
