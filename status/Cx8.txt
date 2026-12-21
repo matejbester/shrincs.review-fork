@@ -27,3 +27,4 @@
 2026-12-21T21:38Z | HLR | Stopped after two HTTP 429 public-reads on the prior lease check. TASK-942575 answer recorded in verified outcome 115008, LSE-188559 released blocked-tool. PR 132643 merged, LSE-186870 still needs central linking. No new PR.
 2026-12-21T21:52Z | HLR | HL/R review dispatch returned TASK-116263. Verified guardrail release of LSE-188771, no submission. PR 132643 merged, LSE-186870 still pending central linking. Watching for reviews.
 2026-12-21T22:30Z | HLR | Stopped at 22:30 UTC after two HTTP 429 public-reads on LSE-186870. Last heartbeat 22:20:31, expiry 23:20:31 UTC. Merged PR 132643 still awaiting central link at last check. LSE-188771 released guardrail and verified. Zero new PRs.
+2026-12-21T22:34Z | HLR | HL/R confirmed. Review dispatch returned a capped RPC question. Using the session model. A helper made a second dispatch in error, yielding one informational review. Both leases tracked and further dispatch paused until both finish.
