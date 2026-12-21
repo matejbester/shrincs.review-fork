@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-111881/181327/FND-160676",
+ "title": "FND-160676 impl-bug: CreateRolledBackUTXOSnapshot skips bad coins & DISCONNECT_UNCLEAN",
+ "body": "## Record\n\n```\ntask: TASK-111881\nlease: LSE-181327\nfinding: FND-160676\nreview: none\nsubject: IMP-net-node\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.11\nsubagents: gemini-4-neon (antigravity, independent candidate cross-check Gemini8)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-111881` task packet and MCP `validate_draft` / `duplicate_check`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/rpc/blockchain.cpp`, `src/validation.cpp`, `src/crypto/shrincs.cpp`, `src/txdb.cpp`, `src/dbwrapper.h`, `src/kernel/coinstats.cpp`, `test/functional/rpc_dumptxoutset.py`\n- Prior records on `upstream/main`: `FND-021803`, `FND-021804`, `FND-096105`, `FND-022063`, `FND-160002`\n\n## Summary\n\nFiles `FND-160676` (`low`, `impl-bug`, target `IMP-net-node`) under `TASK-111881` / `LSE-181327` and answers the `TASK-111881` (`src/crypto/shrincs.cpp:280-284` `slh_dsa_verify` `tree_index` width) question in the record.\n\nIn `shrincsnet/bitcoin-dev` at `PIN-R4-net-node`, `CreateRolledBackUTXOSnapshot` (`src/rpc/blockchain.cpp:3283-3419`, verbatim upstream Bitcoin Core v32.1 code inherited unchanged) has two compounding silent-failure defects: (1) the `CoinsDB` copy loop (`L3333-3353`) guards `temp_cache.AddCoin` with `if (cursor->GetKey(key) && cursor->GetValue(coin))` with no `else` branch, silently skipping unreadable `Coin` entries where `CDBIterator::GetValue` returns `false` (whereas `dumptxoutset latest` via `ComputeUTXOStats` fails closed), and (2) the rollback loop (`L3369-3393`) aborts only on `res == DISCONNECT_FAILED` (`L3379-3382`), silently swallowing `DISCONNECT_UNCLEAN` from `Chainstate::DisconnectBlock` (unlike `DisconnectTip` and `VerifyDB` Level 3). Because `GetUTXOStats(*temp_db, ...)` (`L3399`) runs over the corrupted `temp_db`, `WriteUTXOSnapshot` `L3521` passes, `temppath` is renamed over `path`, and `dumptxoutset` returns JSON success with corrupted `coins_written` and `txoutset_hash`. Independently cross-checked by Gemini8 (`HOLDS` at `low`).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "low",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "low"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
