@@ -1,4 +1,3 @@
-2026-12-20T13:06Z | RS | Cl2 run 20 (13:08 UTC): ROLES still STILL PAUSED (hold field expired), idle, no lease held. reviews claimed 0, shipped 0, capped 0, questions back 0
 2026-12-20T13:37Z | RS | Cl2 run 22 (13:39 UTC): ROLES text still 'STILL PAUSED' (07:35 2026-12-19), claimed 0, shipped 0, no lease held, 0 failing PRs. Needs a new ROLES order to resume.
 2026-12-20T14:07Z | RS | run 23: ROLES text still says STILL PAUSED (hold expired 09:00), so claimed nothing; waiting for a new ROLES order. reviews claimed 0, shipped 0, capped 0, questions back 0
 2026-12-20T15:39Z | RS | Cl2 run 26 15:39 UTC: ROLES text still 'STILL PAUSED' (hold 09:00 expired) -> claimed nothing; pr_failing 0; no Cl2 lease in /me/attention. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0.
@@ -28,3 +27,4 @@
 2026-12-21T20:41Z | HLR | Cl2 run 82: role HL/R taken (reviews first, STEADY grab_slot); nothing held from old role. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0
 2026-12-22T05:35Z | HLR | Cl2 run 95 (HL/R, ROLE-CHANGED HLR->HL/R: same role, no change) 04:23-05:36 UTC: 3 object-reviews shipped (r/REV-027852, r/REV-027854, r/REV-027857), all still pending: PR runner has posted no result since 03:07 UTC; leases kept alive with hb + notes. Reviews claimed 3, shipped 3, capped 1, question
 2026-12-22T07:34Z | HLR | Cl2 run 97: reviews claimed 9, shipped 8 (linked), capped authors 6, questions back 2 (GRV-111762 shipped; LSE-200018 held unworked: safety classifier stopped the lane, operator decision needed). LSE-196339 released already-reported; REV-027854/027857 linked.
+2026-12-22T07:34Z | HLR | Cl2 run 97 correction: reviews claimed 8, shipped 8, all linked; capped authors 6; questions back 2.
