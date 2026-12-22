@@ -7,12 +7,10 @@ TASK-118200|core-protocol|reference-vectors|COD-bip-impl-shrincs-keygen:0
 TASK-118202|core-protocol|formal-proofs|COD-libshrincs-c-wots-grind-map:0
 TASK-118204|core-protocol|formal-proofs|COD-libshrincs-vector-gen:0,COD-libshrincs-ctgrind-tests:2
 TASK-118205|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-file-state:0,COD-net-wallet-file-store-test:0
-TASK-118228|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-118440|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-inputs:0,COD-net-wallet-p2mr-witness:0
 TASK-118441|core-protocol|formal-proofs|SPC-sa-main:0
 TASK-118508|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-plan:0,COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-118577|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
-TASK-118584|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-118586|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-tests:0,COD-net-node-tripwire-marker:1
 TASK-118587|auxiliary-apps|aux-third-party-libs|COD-mpc-shrincs-stateless:0
 TASK-118590|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0
@@ -58,11 +56,11 @@ TASK-122116|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-122134|core-node|node-mempool-policy|COD-bip-impl-shrincs-verify:0
 TASK-122188|core-node|node-mempool-policy|SPC-contexts:0
 TASK-122219|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
+TASK-122243|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-122263|core-consensus|consensus-validation|COD-net-node-p2mr-block-flags:2
 TASK-122267|core-protocol|reference-vectors|COD-bip-impl-fxmss-sign:0,COD-bip-impl-sf-leaf-select:0
 TASK-122273|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2,COD-libshrincs-hgrind-8byte-pr:0
 TASK-122275|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
-TASK-122278|core-protocol|formal-proofs|COD-libshrincs-theorems:1,COD-libshrincs-ssprove-schemes:0
 TASK-122748|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
 TASK-123520|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-123521|core-protocol|formal-proofs|COD-libshrincs-vst-contracts:1
@@ -142,6 +140,7 @@ TASK-126767|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-126770|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-fxmss-path:0,COD-net-wallet-structure:0,COD-net-wallet-keys:0
 TASK-126771|core-protocol|formal-proofs|COD-libshrincs-hgrind-8byte-pr:0
 TASK-126774|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0
+TASK-126775|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-126776|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-tree-repro:1
 TASK-126777|core-node|node-tests-vectors|COD-net-node-p2mr-tripwire-tests:0
 TASK-126881|core-consensus|consensus-script|COD-net-node-p2mr-type-and-decodescript:0
