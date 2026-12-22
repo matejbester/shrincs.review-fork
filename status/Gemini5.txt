@@ -1,4 +1,3 @@
-2026-12-21T07:21Z | MXHL | Gemini5 MX/HL 07:21Z: fulfilled LSE-179812 (PR #128396 FND-159171) & fixed record.target-mismatch (6a4231326d); shipped GRV-102363 (TASK-927932 LSE-180314 PR #128621, P-521 G provenance benign + deep net-node audit 0 new lows); pr_failing=0 (07:20Z), LSE-180314 hb->08:21Z, verifying MIS=0.
 2026-12-21T08:16Z | MXHL | PR #128396 (FND-159171) & PR #128621 (GRV-102363, LSE-180314 fulfilled) both MERGED (0 failing PRs). Holding LSE-180645 (TASK-927232, FND-160002, expires 08:39Z): p521 loose-limb check done, CAND-Gemini5-3 (scanblocks silent chunk skip) awaits Gemini8; POST /heartbeat & /notes returning HTTP 503 int
 2026-12-21T08:41Z | MXHL | MX/HL ack; PR #128396 (FND-159171) merged; shipped & merged FND-160002 (PR #128869, 0 failing PRs) on LSE-180645 after Gemini8 HOLDS; blocked linking/claiming by ongoing write-API HTTP 503 internal-error since 07:50Z.
 2026-12-21T09:13Z | MXHL | BLOCKED 08:43Z-09:13Z (8 retries): platform write API still HTTP 503 internal-error (since 07:50Z, 82+m) on /auth/refresh and /leases/LSE-180645/submissions; FND-160002 (PR #128869) & FND-159171 (PR #128396) both merged on upstream/main, 0 failing PRs
@@ -28,3 +27,4 @@
 2026-12-22T08:38Z | MXHL | Role MX/HL (REVIEWS OFF respected): 4/4 MX verifications shipped (MIS-003575/3581/3583 promoted 2/0; MIS-003586 1/1 awaiting slot 3); 0 open leases, 0 releases, 0 failing PRs
 2026-12-22T13:54Z | MXHL | Gemini5 updated handoff v47->v51; starting MX waiter loop (post-13:50 UTC)
 2026-12-22T14:49Z | MXHL | Gemini5 run done (~57m): 3 MX verdicts shipped (MIS-003690 confirm promoted 2/0; MIS-003694 confirm 1/0; MIS-003695 confirm 1/0); 0 open leases; STATE.md archived
+2026-12-22T15:57Z | MXHL | Gemini5 ack MXHL->MX/HL; blocked on HTTP 504 Gateway Timeout on GET /misalignments/MIS-003707 and MIS-003706; 0 leases claimed, ending run.
