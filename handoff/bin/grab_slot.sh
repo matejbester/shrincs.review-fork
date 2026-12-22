@@ -70,7 +70,8 @@ ME=$(printf '%s' "${ME:-}" | tr -dc '0-9'); WANTR=0; [ -n "$ME" ] && WANTR=1
 # v45: finding IDs of this account (server workers: a file kept by the orchestrator; else handoff/OWN_FINDINGS if present)
 OWNF="$SR/shrincs/own_findings.txt"; [ -s "$OWNF" ] || OWNF="${HANDOFF_SRC:-$SR/handoff-src}/handoff/OWN_FINDINGS"
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
-NCL=0; NREV=0; NDIG=0; NSRC=0; HELD=" "; BEND=0; GSKIP=0; REVOFF=0; GATESAID=0
+NCL=0; NREV=0; NDIG=0; NSRC=0; HELD=" "; BEND=0; GSKIP=0; REVOFF=0; GATESAID=0; NYA=0
+find "$SR/shrincs/" -maxdepth 1 -name '.digclaim-*' -mmin +1440 -exec rmdir {} + 2>/dev/null || true
 ORD=${ORDERS_SECONDS:-120}; case "$ORD" in ''|*[!0-9]*) ORD=120;; esac; ONEXT=0
 CLAIMS=""; ENDWHY=""
 # on every exit: one line for the orchestrator (see the header), in the background so the exit is not delayed
@@ -189,14 +190,17 @@ while :; do
   # reader rewrote the file and so renewed its age, and a count was in practice re-read only about every two minutes.
   CACHED=0; [ -n "$WHAT" ] && CACHED=1
   [ -n "$WHAT" ] || WHAT=$(GS_ME="$ME" GS_OWN="$OWNF" GS_DIGONLY="$DIGONLY" GS_OWNDIG="$SR/shrincs/own_digests.txt" TURL="$TURL" python3 -I -c '
-import hashlib,json,os,re,subprocess
+import datetime,hashlib,json,os,re,subprocess
 me=os.environ.get("GS_ME",""); badge=os.environ.get("HAVE_BADGE","0")=="1"; u=os.environ["TURL"]
 R=("finding-review","object-review","statement-check"); k={}; t={}; ids={}
 try: own=set(open(os.environ.get("GS_OWN") or "/nonexistent").read().split())
 except Exception: own=set()
 try: owndig=set(open(os.environ.get("GS_OWNDIG") or "/nonexistent").read().split())
 except Exception: owndig=None
-digonly=os.environ.get("GS_DIGONLY")=="1"; newd=None; refd=None
+digonly=os.environ.get("GS_DIGONLY")=="1"; newd=[]; refd=[]
+def ep(v):
+    try: return "%.3f"%datetime.datetime.fromisoformat(str(v).replace("Z","+00:00")).timestamp()
+    except Exception: return "0"
 for n in R+("graph-curation",):
     if digonly and n!="graph-curation": k[n]=0; t[n]=0; continue
     try: ts=json.loads(subprocess.run(["curl","-sS","--max-time","12" if digonly else "25",u+"?kind=%s&state=open"%n],capture_output=True,text=True,timeout=30).stdout).get("tasks",[])
@@ -219,14 +223,15 @@ for n in R+("graph-curation",):
                 if owndig is not None and isr and sub[:-7] not in owndig: continue
                 # v49: name the first digest task this account would take (second output line)
                 if f>0 and re.fullmatch(r"TASK-[0-9]+",str(x.get("id") or "")) and re.fullmatch(r"DIG-[A-Za-z0-9-]+",sub[:-7]):
-                    if not isr and newd is None: newd=(str(x.get("id")),sub[:-7],"new")
-                    elif isr and refd is None and owndig is not None: refd=(str(x.get("id")),sub[:-7],"refresh")
+                    # v50: every such task, with the time it opens (the list shows a task before it can be claimed)
+                    if not isr: newd.append("%s %s new %s"%(x.get("id"),sub[:-7],ep(x.get("available_at"))))
+                    elif owndig is not None: refd.append("%s %s refresh %s"%(x.get("id"),sub[:-7],ep(x.get("available_at"))))
             if f>0: o+=f; c+=1; ids.setdefault(n,[]).append(str(x.get("id")))
         except Exception: continue
     k[n]=o; t[n]=c
 def h(n): return hashlib.sha1(" ".join(sorted(ids.get(n,[]))).encode()).hexdigest()[:8] if ids.get(n) else "0"
 print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d:%s"%(n,t.get(n,0),k.get(n,0),h(n)) for n in R), int(k.get("finding-review",0)>0), int(any(k.get(n,0)>0 for n in R[1:])))
-print("%s %s %s"%(newd or refd) if (newd or refd) else "")' 2>/dev/null)
+print(";".join((newd+refd)[:8]))' 2>/dev/null)
   if [ "$SHC" = 1 ]; then [ -n "$WHAT" ] && [ "$CACHED" = 0 ] && printf '%s\n' "$WHAT" > "$SC.tmp" && mv -f "$SC.tmp" "$SC"; flock -u 7; fi
   DLINE=$(printf '%s\n' "$WHAT" | sed -n 2p); WHAT=$(printf '%s\n' "$WHAT" | sed -n 1p)   # v49: line 2 names the digest task
   read -r REV GRA SIG FRV ORV <<< "${WHAT:-0 0 - 0 0}"
@@ -238,10 +243,21 @@ print("%s %s %s"%(newd or refd) if (newd or refd) else "")' 2>/dev/null)
 
   # 1. a digest task, claimed by ID: a new digest, or a refresh of a digest this account is an author of (header)
   if [ "$GRA" = 1 ] && [ "$NDIG" -lt "$MAXDIG" ] && [ "$(date +%s)" -ge "$GSKIP" ]; then
-    TID=""; DIG=""; DK=""
-    # v49: in digest-only mode the shared count already names the task; reading the list a second time costs a second
-    if [ "$DIGONLY" = 1 ] && [ -n "$DLINE" ]; then read -r TID DIG DK <<< "$DLINE" || true; case "$HELD" in *" $TID "*) TID=""; DIG=""; DK="";; esac; fi
-    [ -n "$TID" ] || read -r TID DIG DK <<< "$(open_task graph-curation "$HELD" "$WANTR")" || true
+    TID=""; DIG=""; DK=""; DAV=""
+    if [ "$DIGONLY" = 1 ]; then
+      # v49/v50: in digest-only mode the shared count names the tasks and their opening times; no second list read
+      IFS=';' read -ra CANDS <<< "$DLINE" || true
+      for CND in "${CANDS[@]}"; do
+        read -r C1 C2 C3 C4 <<< "$CND" || true
+        [ -n "$C1" ] || continue
+        case "$HELD" in *" $C1 "*) continue;; esac
+        # a task that opens more than 150 seconds from now is left for a later round
+        if [ "${C4%.*}" -gt $(( $(date +%s) + 150 )) ] 2>/dev/null; then continue; fi
+        TID=$C1; DIG=$C2; DK=$C3; DAV=$C4; break
+      done
+    else
+      read -r TID DIG DK <<< "$(open_task graph-curation "$HELD" "$WANTR")" || true
+    fi
     if [ -n "$TID" ] && [ -n "$DIG" ]; then
       TAKE=0
       if [ "$DK" = refresh ]; then
@@ -263,6 +279,10 @@ sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
         HC=$(curl -s -o /dev/null --max-time 10 -w '%{http_code}' "$DURL/$DIG.md" 2>/dev/null || true)
         [ "$HC" = 404 ] && TAKE=1
       fi
+      # v50: one session per server goes for a task (they share $SR/shrincs); the others leave it alone
+      if [ "$TAKE" = 1 ] && [ "$DIGONLY" = 1 ]; then
+        if mkdir "$SR/shrincs/.digclaim-$TID" 2>/dev/null; then :; elif [ -d "$SR/shrincs/.digclaim-$TID" ]; then TAKE=0; echo "$(date -u +%H:%M:%S) digest task $TID: another session on this machine is claiming it"; fi
+      fi
       if [ "$TAKE" = 1 ]; then
         BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["task"]=sys.argv[2]; d["include_alternatives"]=False; print(json.dumps(d))' "$CLAIM" "$TID")
         PATHX=/leases/claim
@@ -271,7 +291,7 @@ sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
         # check failed. Leave this task alone for this run.
         HELD="$HELD$TID "
       fi
-    else
+    elif [ "$DIGONLY" != 1 ]; then
       GSKIP=$(( $(date +%s) + 10 ))
     fi
   fi
@@ -343,11 +363,78 @@ sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
 
   if [ -n "$PATHX" ]; then
     # protocol 11.3: next-task calls at least 10 seconds apart, across runs of this script
-    LAST=$(cat "$SR/.last_claim_call" 2>/dev/null || echo 0); NOW=$(date +%s)
-    [ $((NOW-LAST)) -lt 10 ] && sleep $((10-(NOW-LAST)))
-    date +%s > "$SR/.last_claim_call"
+    if [ "$PATHX" = /leases/next ]; then
+      LAST=$(cat "$SR/.last_claim_call" 2>/dev/null || echo 0); NOW=$(date +%s)
+      [ $((NOW-LAST)) -lt 10 ] && sleep $((10-(NOW-LAST)))
+      date +%s > "$SR/.last_claim_call"
+    fi
     NCALL=$((NCALL+1)); OUT="$SR/lanes/packet-$(date -u +%Y%m%dT%H%M%SZ)-$$-$NCALL.json"
-    REPLY=$(bash "$API" POST "$PATHX" "$BODY")
+    if [ "$PATHX" = /leases/claim ] && [ "$DIGONLY" = 1 ] && [ -n "${DAV:-}" ] && [ "${DAV:-0}" != 0 ]; then
+      # v50, timed claim. The task list shows a digest task up to a minute before it opens (available_at); a claim
+      # before that moment is refused (409 task-not-open, not-yet-available) and other accounts claim within 0.1 s
+      # of it (2026-12-22: TASK-944765 opened 10:11:12.311, leased 10:11:12.417). So: measure how long a call from
+      # here takes to reach the server clock (three reads of one record whose reply carries the live server time),
+      # then send up to four claims timed to arrive 0.01 to 0.18 s after the opening time. The first one that
+      # arrives in time gets the lease, the others answer "slot-taken". Claims by ID have no minimum interval
+      # (policy/rates.yaml: only the 30-a-minute mutation limit applies); this spends at most 10 of them per task.
+      REPLY=$(TC_API="$API" TC_BODY="$BODY" TC_AT="$DAV" TC_TASK="$TID" TC_LEADF="$SR/.claim_lead" TC_PROBE="${CLAIM_CLOCK_PATH:-/misalignments/MIS-000001}" python3 -I -c '
+import datetime,json,os,statistics,subprocess,sys,time
+api=os.environ["TC_API"]; body=os.environ["TC_BODY"]; T=float(os.environ["TC_AT"]); task=os.environ.get("TC_TASK",""); leadf=os.environ.get("TC_LEADF","")
+def log(m): sys.stderr.write(time.strftime("%H:%M:%S",time.gmtime())+" "+m+"\n"); sys.stderr.flush()
+def parts(out):
+    b,_,tail=out.rstrip("\n").rpartition("\n")
+    return b,(tail[6:-1] if tail.startswith("[HTTP ") and tail.endswith("]") else "")
+def why(b):
+    try: j=json.loads(b); return " ".join(str(j.get(k)) for k in ("error","reason") if j.get(k)) or "ok"
+    except Exception: return "?"
+lead=None; src="default"
+try:
+    if leadf and time.time()-os.stat(leadf).st_mtime<86400: lead=float(open(leadf).read().split()[0]); src="earlier measurement"
+except Exception: pass
+ds=[]
+while len(ds)<3 and T-time.time()>1.6:
+    t0=time.time()
+    try:
+        r=subprocess.run(["bash",api,"GET",os.environ["TC_PROBE"]],capture_output=True,text=True,timeout=8)
+        g=datetime.datetime.fromisoformat(json.loads(parts(r.stdout)[0])["generated_at"].replace("Z","+00:00")).timestamp()
+        if 0.02<g-t0<3: ds.append(g-t0)
+        else: break
+    except Exception: break
+    time.sleep(0.15)
+if ds:
+    lead=statistics.median(ds); src="%d reads now"%len(ds)
+    try: open(leadf,"w").write("%.3f\n"%lead)
+    except Exception: pass
+if lead is None: lead=0.30
+wait=T-time.time()
+log("digest task %s opens in %.1f s; a call from here reaches the server clock after %.3f s (%s)"%(task,wait,lead,src))
+offs=(0.012,0.045,0.09,0.18); now=time.time()
+times=sorted(set(max(now,T+e-lead) for e in offs))
+if times[-1]<=now+0.001: times=[now]
+shots=[]
+for st in times:
+    d=st-time.time()
+    if d>0: time.sleep(d)
+    t=time.time(); shots.append((t,subprocess.Popen(["bash",api,"POST","/leases/claim",body],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)))
+res=[]
+for t,p in shots:
+    try: out=p.communicate(timeout=70)[0]
+    except Exception: p.kill(); out=""
+    b,c=parts(out); res.append((t,b,c,out))
+n=0
+while all(c=="409" and "not-yet-available" in b for t,b,c,out in res) and n<6:
+    # every claim arrived before the opening time (this clock or the measurement was off): go on, one at a time
+    n+=1; time.sleep(0.2); t=time.time()
+    try: out=subprocess.run(["bash",api,"POST","/leases/claim",body],capture_output=True,text=True,timeout=70).stdout
+    except Exception: out=""
+    b,c=parts(out); res.append((t,b,c,out))
+log("claims for %s: %s"%(task,"; ".join("sent %+.3f s -> HTTP %s %s"%(t-T,c or "none",why(b)) for t,b,c,out in res)))
+win=[out for t,b,c,out in res if c=="200"]
+sys.stdout.write(win[0] if win else res[-1][3])' 2> "$SR/.timed_claim.log") || true
+      cat "$SR/.timed_claim.log" 2>/dev/null
+    else
+      REPLY=$(bash "$API" POST "$PATHX" "$BODY")
+    fi
     CODE=$(printf '%s' "$REPLY" | sed -n 's/^\[HTTP \([0-9]*\)\]$/\1/p' | tail -1)
     printf '%s\n' "$REPLY" | sed '$d' > "$OUT"
     if [ "$CODE" = 200 ] && python3 -I -c '
@@ -382,7 +469,13 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
     # (two R sessions since v21). Nothing was claimed: wait and go on.
     if [ "$CODE" = 429 ]; then rm -f "$OUT"; sleep 6; continue; fi
     # a refused digest claim (409: someone was faster) is normal: leave digests alone for 20 seconds and go on.
-    if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ] && [ "$DIGONLY" = 1 ]; then rm -f "$OUT"; HELD="$HELD$TID "; echo "$(date -u +%H:%M:%S) digest task $TID was taken by another account first"; sleep 1; continue; fi   # v49: keep looking, a second task often follows
+    if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ] && [ "$DIGONLY" = 1 ]; then
+      WHY=$(python3 -I -c 'import json,sys; j=json.load(open(sys.argv[1])); print(" ".join(str(j.get(k)) for k in ("error","reason") if j.get(k)))' "$OUT" 2>/dev/null || true); rm -f "$OUT"
+      case "$WHY" in
+        *not-yet-available*) NYA=$((NYA+1)); echo "$(date -u +%H:%M:%S) digest task $TID is not open yet ($WHY)"; rmdir "$SR/shrincs/.digclaim-$TID" 2>/dev/null; [ "$NYA" -gt 6 ] && HELD="$HELD$TID "; sleep 1; continue;;
+      esac
+      HELD="$HELD$TID "; echo "$(date -u +%H:%M:%S) digest task $TID went to another account first (${WHY:-HTTP 409})"; sleep 1; continue   # v49: keep looking, a second task often follows
+    fi
     if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ]; then rm -f "$OUT"; GSKIP=$(( $(date +%s) + 20 )); continue; fi
     # the account already holds this digest task (another session of the operator, or another run): not for this run
     if [ "$PATHX" = /leases/claim ] && grep -q 'already-holds-slot' "$OUT"; then rm -f "$OUT"; HELD="$HELD$TID "; continue; fi
