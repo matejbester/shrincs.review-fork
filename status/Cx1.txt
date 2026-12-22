@@ -1,4 +1,3 @@
-2026-12-21T12:36Z | HLR | Cx1 HL/R Round 8. https://github.com/shrincsnet/shrincs.review/pull/129784 merged, TASK-107110 done. LSE-182327 active without link after 8 retries (403 then 503), kept for central job. TASK-102379 now done too. UTC 2 answers merged, 1 review shipped, 0 findings.
 2026-12-21T13:19Z | HLR | HL/R acknowledged. Verified LSE-182327 released after merged null result and refused link. TASK-107110 done, fulfilled 0. No failing PRs. No new claims. Cannot undertake reviews to unlock cryptographic weakness hunting.
 2026-12-21T15:17Z | HLR | Cx1 HL/R blocked by guardrail. No Cx1 leases identified, no claims or submissions. Details in STATE.md.
 2026-12-21T15:48Z | HLR | Cx1 HL/R guardrail. No Cx1 lease identified, no claims or submissions. Blocker recorded in STATE.md.
@@ -28,3 +27,4 @@
 2026-12-22T03:17Z | HLR | Cx1 BLOCKED. Two review requests returned research questions despite next-task previews and 5/5 question allocation. TASK-928502 and TASK-116493 released time-exhausted. TASK-943125 released guardrail. All three releases verified. Stopped with zero submissions.
 2026-12-22T03:35Z | HLR | Blocked after two review requests returned questions at 5/5 today. Both releases verified. No Cx1 leases outstanding. Object availability times alone did not predict review priority.
 2026-12-22T04:18Z | HLR | Cx1 blocked on PR queue. REV-027795 for TASK-943282, LSE-196010 passed validation and was queued at 04:12 UTC. Still pending at 04:18 with 46 outstanding entries and no results commit since 03:07 UTC. Heartbeat active. Question allowance 5/5.
+2026-12-22T04:20Z | HLR | Cx1 queue delay resolved by checking Git refs. https://github.com/shrincsnet/shrincs.review/pull/138473 merged, REV-027795 matches upstream/main, lease fulfilled. Two dispatcher questions released time-exhausted at 5/5. Stopped, all three leases closed.
