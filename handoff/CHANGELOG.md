@@ -3,6 +3,18 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v49 (2026-12-22 10:10 UTC)
+- `bin/grab_slot.sh`, for every session that runs it:
+  1. A fault since v42 is fixed. A count read from the shared 5-second cache was written back to it, which renewed the
+     cache's age, so the script in practice re-read the task lists only about every two minutes. That is why open
+     slots and digests were missed (2026-12-22: a digest task was open at 09:44:08 UTC and four running scripts never
+     tried it).
+  2. Digest-only mode, when `MAX_REVIEWS=0` or the review gate is off: only the digest list is read, about every 2
+     seconds; the task the count names is claimed without a second read; and after a lost race (HTTP 409, now printed
+     with the time) the script keeps looking instead of pausing 20 seconds.
+  3. A refresh task counts only when the digest is this account's (server sessions: `$SR/shrincs/own_digests.txt`).
+- If a slot script is running in your session, stop it and start it again after `bin/update.sh`, so it runs v49.
+
 ## v48 (2026-12-22 09:30 UTC)
 - `bin/grab_slot.sh`: a session whose sandbox cannot write the shared `$SR/shrincs` folder (the Codex sessions) no longer
   prints two error lines per loop about `.slot_counts`. It reads the shared count when that is fresh and otherwise counts

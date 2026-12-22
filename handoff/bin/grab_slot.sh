@@ -172,22 +172,34 @@ while :; do
   # v42: counts come from the public task list (GET /tasks, protocol Part 13); GET /queue is not a listed route.
   # Workers that share one $SR/shrincs folder share one count (cache of 5 seconds), so they stay under the read limit.
   SC="$SR/shrincs/.slot_counts"; WHAT=""
+  # v49: digest-only mode (MAX_REVIEWS=0, or the review gate is off). Only the graph-curation list is read, every 2
+  # seconds instead of four lists every 10 to 40 seconds: a new digest is taken by other accounts within seconds
+  # (2026-12-22: TASK-944697 opened at 09:44:08 UTC and was gone before this script looked again).
+  DIGONLY=0; { [ "$MAXREV" = 0 ] || [ "$REVOFF" = 1 ]; } && DIGONLY=1
+  FRESH=5; [ "$DIGONLY" = 1 ] && FRESH=2
   # v48: SHC=1 only when this session can write the shared folder. A sandbox that cannot (Codex: the folder lies outside
   # its workspace) reads a fresh shared count if there is one and otherwise counts for itself, without error lines.
   SHC=0
   if [ -d "$SR/shrincs" ] && { exec 7>"$SC.lock"; } 2>/dev/null; then
     SHC=1; flock -w 20 7
-    if [ -s "$SC" ] && [ $(( $(date +%s) - $(stat -c %Y "$SC") )) -lt 5 ]; then WHAT=$(cat "$SC"); fi
-  elif [ -s "$SC" ] && [ $(( $(date +%s) - $(stat -c %Y "$SC") )) -lt 5 ]; then WHAT=$(cat "$SC")
+    if [ -s "$SC" ] && [ $(( $(date +%s) - $(stat -c %Y "$SC") )) -lt "$FRESH" ]; then WHAT=$(cat "$SC"); fi
+  elif [ -s "$SC" ] && [ $(( $(date +%s) - $(stat -c %Y "$SC") )) -lt "$FRESH" ]; then WHAT=$(cat "$SC")
   fi
-  [ -n "$WHAT" ] || WHAT=$(GS_ME="$ME" GS_OWN="$OWNF" TURL="$TURL" python3 -I -c '
-import hashlib,json,os,subprocess
+  # v49: CACHED=1 when the count came from the shared file. Such a count must not be written back: until v48 every
+  # reader rewrote the file and so renewed its age, and a count was in practice re-read only about every two minutes.
+  CACHED=0; [ -n "$WHAT" ] && CACHED=1
+  [ -n "$WHAT" ] || WHAT=$(GS_ME="$ME" GS_OWN="$OWNF" GS_DIGONLY="$DIGONLY" GS_OWNDIG="$SR/shrincs/own_digests.txt" TURL="$TURL" python3 -I -c '
+import hashlib,json,os,re,subprocess
 me=os.environ.get("GS_ME",""); badge=os.environ.get("HAVE_BADGE","0")=="1"; u=os.environ["TURL"]
 R=("finding-review","object-review","statement-check"); k={}; t={}; ids={}
 try: own=set(open(os.environ.get("GS_OWN") or "/nonexistent").read().split())
 except Exception: own=set()
+try: owndig=set(open(os.environ.get("GS_OWNDIG") or "/nonexistent").read().split())
+except Exception: owndig=None
+digonly=os.environ.get("GS_DIGONLY")=="1"; newd=None; refd=None
 for n in R+("graph-curation",):
-    try: ts=json.loads(subprocess.run(["curl","-sS","--max-time","25",u+"?kind=%s&state=open"%n],capture_output=True,text=True,timeout=30).stdout).get("tasks",[])
+    if digonly and n!="graph-curation": k[n]=0; t[n]=0; continue
+    try: ts=json.loads(subprocess.run(["curl","-sS","--max-time","12" if digonly else "25",u+"?kind=%s&state=open"%n],capture_output=True,text=True,timeout=30).stdout).get("tasks",[])
     except Exception: ts=[]
     o=0; c=0
     for x in ts:
@@ -198,13 +210,25 @@ for n in R+("graph-curation",):
                 if x["slots"]>=4 and not badge: f-=1
                 if me and any(str(h.get("id"))==me for h in (x.get("holders") or [])): continue
                 if str(x.get("subject") or "") in own: continue
-            if n=="graph-curation" and not str(x.get("subject") or "").endswith("#digest"): continue
+            if n=="graph-curation":
+                sub=str(x.get("subject") or "")
+                if not sub.endswith("#digest"): continue
+                # v49: a refresh counts only for a digest of this account (list kept by the orchestrator; without the
+                # list every refresh counts, as before, and the claim step checks the authors)
+                isr="refresh" in str(x.get("title") or "").lower()
+                if owndig is not None and isr and sub[:-7] not in owndig: continue
+                # v49: name the first digest task this account would take (second output line)
+                if f>0 and re.fullmatch(r"TASK-[0-9]+",str(x.get("id") or "")) and re.fullmatch(r"DIG-[A-Za-z0-9-]+",sub[:-7]):
+                    if not isr and newd is None: newd=(str(x.get("id")),sub[:-7],"new")
+                    elif isr and refd is None and owndig is not None: refd=(str(x.get("id")),sub[:-7],"refresh")
             if f>0: o+=f; c+=1; ids.setdefault(n,[]).append(str(x.get("id")))
         except Exception: continue
     k[n]=o; t[n]=c
 def h(n): return hashlib.sha1(" ".join(sorted(ids.get(n,[]))).encode()).hexdigest()[:8] if ids.get(n) else "0"
-print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d:%s"%(n,t.get(n,0),k.get(n,0),h(n)) for n in R), int(k.get("finding-review",0)>0), int(any(k.get(n,0)>0 for n in R[1:])))' 2>/dev/null)
-  if [ "$SHC" = 1 ]; then [ -n "$WHAT" ] && printf '%s\n' "$WHAT" > "$SC.tmp" && mv -f "$SC.tmp" "$SC"; flock -u 7; fi
+print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d:%s"%(n,t.get(n,0),k.get(n,0),h(n)) for n in R), int(k.get("finding-review",0)>0), int(any(k.get(n,0)>0 for n in R[1:])))
+print("%s %s %s"%(newd or refd) if (newd or refd) else "")' 2>/dev/null)
+  if [ "$SHC" = 1 ]; then [ -n "$WHAT" ] && [ "$CACHED" = 0 ] && printf '%s\n' "$WHAT" > "$SC.tmp" && mv -f "$SC.tmp" "$SC"; flock -u 7; fi
+  DLINE=$(printf '%s\n' "$WHAT" | sed -n 2p); WHAT=$(printf '%s\n' "$WHAT" | sed -n 1p)   # v49: line 2 names the digest task
   read -r REV GRA SIG FRV ORV <<< "${WHAT:-0 0 - 0 0}"
   # v46: object reviews and statement checks rank below directed questions in the dispatcher, so while the question
   # pool is not empty (it has held thousands since 2026-12-16) a call made for them always comes back with a
@@ -215,7 +239,9 @@ print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".j
   # 1. a digest task, claimed by ID: a new digest, or a refresh of a digest this account is an author of (header)
   if [ "$GRA" = 1 ] && [ "$NDIG" -lt "$MAXDIG" ] && [ "$(date +%s)" -ge "$GSKIP" ]; then
     TID=""; DIG=""; DK=""
-    read -r TID DIG DK <<< "$(open_task graph-curation "$HELD" "$WANTR")" || true
+    # v49: in digest-only mode the shared count already names the task; reading the list a second time costs a second
+    if [ "$DIGONLY" = 1 ] && [ -n "$DLINE" ]; then read -r TID DIG DK <<< "$DLINE" || true; case "$HELD" in *" $TID "*) TID=""; DIG=""; DK="";; esac; fi
+    [ -n "$TID" ] || read -r TID DIG DK <<< "$(open_task graph-curation "$HELD" "$WANTR")" || true
     if [ -n "$TID" ] && [ -n "$DIG" ]; then
       TAKE=0
       if [ "$DK" = refresh ]; then
@@ -356,6 +382,7 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
     # (two R sessions since v21). Nothing was claimed: wait and go on.
     if [ "$CODE" = 429 ]; then rm -f "$OUT"; sleep 6; continue; fi
     # a refused digest claim (409: someone was faster) is normal: leave digests alone for 20 seconds and go on.
+    if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ] && [ "$DIGONLY" = 1 ]; then rm -f "$OUT"; HELD="$HELD$TID "; echo "$(date -u +%H:%M:%S) digest task $TID was taken by another account first"; sleep 1; continue; fi   # v49: keep looking, a second task often follows
     if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ]; then rm -f "$OUT"; GSKIP=$(( $(date +%s) + 20 )); continue; fi
     # the account already holds this digest task (another session of the operator, or another run): not for this run
     if [ "$PATHX" = /leases/claim ] && grep -q 'already-holds-slot' "$OUT"; then rm -f "$OUT"; HELD="$HELD$TID "; continue; fi
@@ -364,7 +391,7 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
     [ "$NCL" -gt 0 ] && exit 0
     exit 3
   fi
-  sleep 3
+  if [ "$DIGONLY" = 1 ]; then sleep 1; else sleep 3; fi
 done
 [ "$NCL" -gt 0 ] && exit 0
 ENDWHY="timeout, nothing claimed"; [ "$REVOFF" = 1 ] && ENDWHY="timeout, nothing claimed (reviews off by the gate: digests only)"
