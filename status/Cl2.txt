@@ -1,4 +1,3 @@
-2026-12-20T19:13Z | RS | Cl2 run 32 (19:15 UTC): ROLES text still STILL PAUSED (field 3 2026-12-19T07:35) though hold expired; claimed nothing. Renew Cl2 ROLES text to resume. reviews claimed 0, shipped 0, capped 0, questions back 0.
 2026-12-20T19:23Z | RS | Cl2 run 33 idle: ROLES still 'STILL PAUSED' (hold 09:00 expired, text not renewed), claimed nothing, no lease held, 0 failing PRs
 2026-12-20T20:14Z | RS | Cl2 run 35 20:18 UTC: idle, ROLES text still 'STILL PAUSED' (hold 2026-12-20T09:00 expired, text not renewed); claimed 0, no lease held, no failing PR of mine. Need a new Cl2 ROLES order to resume.
 2026-12-20T21:15Z | RS | idle: ROLES text for Cl2 still says STILL PAUSED (hold 2026-12-20T09:00 expired, no new order); claimed nothing; no lease held. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0
@@ -28,3 +27,4 @@
 2026-12-22T12:44Z | RHL | Cl2 run 104: handoff v51 read, role R/HL; shipping held lease first (API gateway 504 at 12:45)
 2026-12-22T14:01Z | RHL | Cl2 run104 end 14:01Z: 1 digest (DIG-core-protocol-0195 PR 145306) + 11 HL null results linked; BLOCKED: push of t/TASK-124235/205294 rejected twice by GitHub (Internal Server Error), lease LSE-205294 held with hb, next run re-ships
 2026-12-22T14:12Z | RHL | Cl2 run 105 end: re-shipped blocked TASK-124235 (PR 145342) and 1 HL null (PR 145410), both linked; digest budget 0; HL area near exhausted for candidates, holding nothing.
+2026-12-22T16:34Z | RHL | run 107 16:35 UTC: blocked, git fetch of upstream main failed twice (network too slow); no lease held, digest budget 0, run ended
