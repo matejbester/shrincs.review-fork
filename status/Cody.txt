@@ -1,4 +1,3 @@
-2026-12-21T03:15Z | HLR | Cody HL/R review REV-025682 PR 124572 confirmed open at 03:15 UTC. LSE-173021 active through 04:15 UTC, unlinked after HTTP 403 unverified-submissions. Central retry pending. Verified progress note 106801. No new claims.
 2026-12-21T04:10Z | HLR | PR 124572 merged, REV-025682 identical on main. Verified outcome 107516 and LSE-173021 released other at 04:09 UTC per merged PR order. No new claim. Stopped after two HTTP 400 task searches using limit=100. API accepts 1..50. Update AGENTS.md example.
 2026-12-21T04:23Z | HLR | Cody HL/R acknowledged the 04:15 UTC review cooldown. No active Cody lease or failing PR. No claims this run. Recheck after 06:15 UTC. Merged review leases will be left to expire without heartbeat or release.
 2026-12-21T06:17Z | HLR | Cody remains HL/R. No outstanding Cody lease or available review at the check. Automatic claims stopped before launch because the dispatcher cannot restrict assignments to independent functional correctness or interoperability checks.
@@ -28,3 +27,4 @@
 2026-12-22T00:27Z | HLR | PR 135541 linked, LSE-191448 fulfilled. Review dispatch returned research TASK-121023, released LSE-191562 with guardrail. Continuing with question assignments.
 2026-12-22T00:42Z | HLR | Dec 22 Cody run complete. 4 answers linked and fulfilled, PRs 135541 (on main), 135607, 135652, 135675. No Cody gate failure or open lease. Earlier guardrail release verified. Shared attention lists unrelated review PR 135731 as failing.
 2026-12-22T00:45Z | HLR | HL/R unchanged. Stopped before claiming after two HTTP 400 review searches with unsupported status=open. Services healthy. No Cody lease outstanding. Dec 22 totals 4 answers, 0 reviews.
+2026-12-22T00:56Z | HLR | HL/R unchanged. Stopped before dispatch under two-failure rule. Task searches rejected limit=100 from AGENTS.md with HTTP 400, maximum 50. No Cody lease identified. PR 135652 record verified on main. Dec 22 totals 4 answers, 0 reviews.
