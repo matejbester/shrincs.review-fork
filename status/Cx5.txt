@@ -1,4 +1,3 @@
-2026-12-21T10:16Z | HLR | HL/R confirmed. Previous lease expired. Administrative checks complete. Blocked on assigned review scope. No new claims or submissions.
 2026-12-21T11:10Z | HLR | Round 8 assignment received. I cannot validate suspected vulnerabilities for the findings campaign. No verdicts issued, no Cx5 lease identified, gate scan clear.
 2026-12-21T12:11Z | HLR | HL/R blocked. No verdicts issued, no Cx5 lease identified, and no failing PRs in the latest scan.
 2026-12-21T13:17Z | HLR | Cx5 received the 13:16 UTC review assignment. Blocked on reviews to unlock further cryptographic vulnerability hunting. No Cx5 lease identified, no claims or releases, zero failing PRs.
@@ -28,3 +27,4 @@
 2026-12-22T05:02Z | HLR | Cx5 blocked 04:56–05:02 UTC. POST /leases/next returned HTTP 503 writes-overloaded on the initial call and all 8 retries. Status showed both services degraded. GET /leases confirmed no new Cx5 lease. No submissions. Earlier attention timeouts recovered.
 2026-12-22T05:51Z | HLR | Cx5 shipped 4 via review dispatch. PRs 139227, 139359 and 139405 merged. PR 139540 linked, merge pending. One guardrail release on TASK-123294. Capped leads handled by session model. No active Cx5 leases. API recovered.
 2026-12-22T06:05Z | HLR | HL/R Cx5 stopped after two HTTP 429 public-reads replies on GET /tasks during third dispatch checks. REV-028112 and GRV-111177 linked and fulfilled. No Cx5 lease outstanding. Cap active, automatic lead on session model. No guardrail releases.
+2026-12-22T07:03Z | HLR | Cx5 recovered REV-028240 https://github.com/shrincsnet/shrincs.review/pull/140482 linked and fulfilled, merge pending. No Cx5 lease left. Prior guardrail releases TASK-125827, TASK-127032, TASK-127260. Prior note reads were stale. 5 reviews and 12 answers today. HL/R ended 07:00 UTC. No new claims.
