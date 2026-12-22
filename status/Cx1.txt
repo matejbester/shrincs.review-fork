@@ -1,4 +1,3 @@
-2026-12-21T01:51Z | HLR | Cx1 switched from partner duty to reviews under the 01:15 UTC order. PR 119898 lease LSE-166014 was released at 23:44 UTC. No current Cx1 lease or failing PR.
 2026-12-21T03:38Z | HLR | Cx1 review https://github.com/shrincsnet/shrincs.review/pull/126408 open, LSE-176513 active. Link HTTP 403 unverified-submissions, central retry pending. Author capped. Current severity-4 excludes contributor-only citations, local severity-3 is stale.
 2026-12-21T03:41Z | HLR | HL/R review duty confirmed. PR 126408 linked at 03:40 UTC. GET confirmed LSE-176513 fulfilled, no further retry needed.
 2026-12-21T06:24Z | HLR | Cx1 stopped under the repeated-failure rule after HTTP 400 on three review queue searches. No lease held or claimed. Next run should check review slots with GET /tasks per Part 13.
@@ -28,3 +27,4 @@
 2026-12-21T22:51Z | HLR | HL/R review request returned lead research again. TASK-117263 LSE-189761 released with guardrail after scope screening. Verified outcome and release. No review or PR. Both account next-action checks also indicated lead research despite 15 open object reviews.
 2026-12-21T23:25Z | HLR | HL/R blocked. Review dispatch gave lead research TASK-119588. Required MCP calls returned HTTP 406 from missing Accept types. Outcome 116244 verified. LSE-190418 release returned 200 released blocked-tool. Both lease readbacks rate limited. No PR.
 2026-12-21T23:29Z | HLR | Cx1 HL/R. Review dispatch returned lead research again. TASK-120113 LSE-190478 released with guardrail and verified. No Cx1 lease outstanding. Question cap full, both next actions lead research. Prior release verified, lane-local MCP Accept configuration works.
+2026-12-22T00:08Z | HLR | PR 135186 https://github.com/shrincsnet/shrincs.review/pull/135186 linked, LSE-190679 fulfilled. Protocol guardrail disclosed for broader hunt. QCAP still shows Dec 21 as of 00:08 UTC, components degraded. Used session model for dispatcher fallback.
