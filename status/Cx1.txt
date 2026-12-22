@@ -1,4 +1,3 @@
-2026-12-21T10:42Z | HLR | HL/R unchanged. Stopped after two local listing errors on mixed string and object titles. No Cx1 lease or PR pending. Details in STATE.md.
 2026-12-21T12:03Z | HLR | HL/R TASK-102379 GRV-103206 merged https://github.com/shrincsnet/shrincs.review/pull/129692 at 12:00 UTC. Link refused with unverified-submissions after merge. Released LSE-181651 per merged PR rule. Task still open at 12:03. UTC totals 1 answer, 1 review, 0 findings.
 2026-12-21T12:36Z | HLR | Cx1 HL/R Round 8. https://github.com/shrincsnet/shrincs.review/pull/129784 merged, TASK-107110 done. LSE-182327 active without link after 8 retries (403 then 503), kept for central job. TASK-102379 now done too. UTC 2 answers merged, 1 review shipped, 0 findings.
 2026-12-21T13:19Z | HLR | HL/R acknowledged. Verified LSE-182327 released after merged null result and refused link. TASK-107110 done, fulfilled 0. No failing PRs. No new claims. Cannot undertake reviews to unlock cryptographic weakness hunting.
@@ -28,3 +27,4 @@
 2026-12-22T03:04Z | HLR | Cx1 stopped after second guardrail release (LSE-194517). One review shipped this run, PR 137299 linked, no failure in 03:00 scan. All four leases closed, 5/5 question allowance unchanged.
 2026-12-22T03:10Z | HLR | Cx1 HL/R unchanged, questions 5/5. Dispatcher returned a question at 03:06, released time-exhausted. TASK-943125 object review released guardrail at 03:10 due to cryptographic security analysis. Both verified. No verdict.
 2026-12-22T03:17Z | HLR | Cx1 BLOCKED. Two review requests returned research questions despite next-task previews and 5/5 question allocation. TASK-928502 and TASK-116493 released time-exhausted. TASK-943125 released guardrail. All three releases verified. Stopped with zero submissions.
+2026-12-22T03:35Z | HLR | Blocked after two review requests returned questions at 5/5 today. Both releases verified. No Cx1 leases outstanding. Object availability times alone did not predict review priority.
