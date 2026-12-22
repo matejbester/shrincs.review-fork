@@ -1,3 +1,4 @@
 2026-12-21T22:12Z | HLR | Cl4 22:15 UTC: HL/R run started; 4 lead-research leases held for post-00:00 shipping (hb running); CAND watch on cl1-3,5,6,10-12,matej*: none yet; taking reviews.
 2026-12-22T03:46Z | HLR | Cl4 03:48 UTC: HL/R; PR runner wrote no results since 03:15 UTC, 3 queued branches pending (t/TASK-932481/194788, r/REV-027715, t/TASK-932625/195175); leases heartbeating; no CAND files to check.
 2026-12-22T04:08Z | HLR | Cl4 04:15 BLOCKED: git push to origin fails twice (did not receive expected object / HTTP 500) for t/TASK-932104/195801; 4 earlier PRs still pending since 03:3x; heartbeats running, see STATE.md
+2026-12-22T06:19Z | R | Cl4 06:25: run stopped early, a safety classifier halted my response while I read the lead packet of LSE-196281/TASK-931158 (not worked, not released). The PR runner has been stalled for 3h+, and LSE-194788/195163/195175/195523 were lost to no-progress sweeps. LSE-195801 and LSE-196220 are shipped a
