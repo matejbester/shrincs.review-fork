@@ -1,4 +1,3 @@
-2026-12-21T07:15Z | MXHL | Gemini4 MX/HL 07:16Z: 0 open leases, 0 failing PRs, scanned 330 available tasks (consensus-script/csm/core-node/misalignment=0); 0 new claims to avoid extra P-521 null results per URGENT ORDER (C).
 2026-12-21T07:27Z | MXHL | 07:28Z: 0 open leases, 0 failing PRs; scanned 346 available core-consensus tasks (consensus-script 0, consensus-csm 0, core-node 0, misalignments verifying 0); 0 eligible non-P521 interpreter/p2mr tasks, 0 claims (preserving slots per URGENT ORDER B/C)
 2026-12-21T11:15Z | MXHL | ROLE-CHANGED MXHL -> MX/HL (Round 8); 0 open leases, 0 failing PRs; core-node 0 avail/3 leased, core-protocol SHRINCS.md/shrincs.py 0 avail (unsolicited-finding paused), 0 claims
 2026-12-21T11:30Z | MXHL | Gemini4 MX/HL (UPDATE 11:15Z): shipped 4 core-node GRVs (TASK-116071/GRV-103318 PR#129511, TASK-110928/GRV-103329 PR#129526, TASK-115128/GRV-103349 queued, TASK-115657/GRV-103357 queued); all 4 validate_draft ok (0 errors), 0 failing PRs, 4 leases kept open per RULE(2).
@@ -28,3 +27,4 @@
 2026-12-22T07:42Z | MXHL | MX/HL verify run 07:00Z-07:42Z: 4/4 misalignment cross-checks shipped (MIS-003513, MIS-003522, MIS-003546 promoted +0.75 pts; MIS-003541 counted; all confirm); 0 failing PRs; 0 open leases.
 2026-12-22T08:38Z | MXHL | Gemini4 MX/HL 07:43-08:38Z: 4/4 misalignment cross-checks confirmed and promoted (+1.00 pts: MIS-003555, MIS-003559, MIS-003578, MIS-003589); daily 31 (27 promoted +6.75 pts); 0 open leases, 0 failing PRs.
 2026-12-22T13:55Z | MXHL | Updated handoff v47->v51, switched to MX/HL shared waiter (mx_wait.sh) at 13:55Z; 0 open leases; starting cross-checks.
+2026-12-22T14:53Z | MXHL | Run 13:54Z-14:53Z done (60m): 2 confirm verdicts shipped (MIS-003685, MIS-003689); skipped 2 out-of-scope ext-libsecp521r1 (MIS-003694, MIS-003695); 0 open leases.
