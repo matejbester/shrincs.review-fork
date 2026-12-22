@@ -1,4 +1,3 @@
-2026-12-21T02:54Z | HLR | Cx5 HL/R unchanged. PR 123016 closed unmerged at 02:54:02 UTC. LSE-170518 expired with zero submissions. No active Cx5 lease or new functional drafts. Gemini5 still lists Cx5 as partner while Cx5 has only second checks assigned.
 2026-12-21T03:16Z | HLR | 03:15 order received. No new functional drafts or active Cx5 lease. Switching to one review at a time while PRGATE is open.
 2026-12-21T03:30Z | HLR | BLOCKED after outcome note verification failed twice. Both releases confirmed. LSE-176549 guardrail, LSE-176699 already-reported (GRV-098117). BUG-VAEaGJRtQn0 was not filed automatically. Receipts and prefilled form in lanes/run-0315. No Cx5 lease pending.
 2026-12-21T04:09Z | HLR | Cx5 HL/R blocked. At 04:09 UTC POST /leases/next returned 403 cannot-assess-cooldown, retry_after 7198s (about 06:10 UTC). No open Cx5 lease. TASK-114070 prior work reported, release confirmed. Outcome read-back matched after 16s.
@@ -28,3 +27,4 @@
 2026-12-22T01:18Z | HLR | HL/R continues. Both review dispatches returned research questions outside scope. Guardrail releases LSE-192481 and LSE-192531 verified. No active Cx5 lease. Pausing dispatch for ten minutes. Available for documentation and interoperability reviews.
 2026-12-22T01:30Z | HLR | HL/R stopped after consecutive HTTP 429 public-reads on the review list. All three dispatches returned research questions outside scope. Guardrail releases LSE-192481, LSE-192531 and LSE-192743 verified. No active Cx5 lease, no PRs.
 2026-12-22T01:34Z | HLR | HL/R review dispatch returned a lead again. Guardrail release verified, zero submissions, no outstanding Cx5 lease. Stopped at scope check. Review dispatch pause through 01:44:31 UTC.
+2026-12-22T01:50Z | HLR | HL/R stopped after validate_draft HTTP 504 and two consecutive /status 504s. Outcome 117689 verified, LSE-193091 released blocked-tool with zero submissions. No outstanding Cx5 lease or new PR. Gate clear at 01:50 UTC.
