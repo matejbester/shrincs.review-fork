@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 224 of 491 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 232 of 500 rows
 TASK-119491|core-consensus|consensus-script|COD-net-node-p2mr-checksig:1
 TASK-119751|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:1,COD-net-node-p2mr-checksignature:2
 TASK-120280|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:1,COD-net-node-p2mr-checksignature:2
@@ -131,7 +131,6 @@ TASK-940802|core-consensus|consensus-script|SPC-net-node-p2mr-spending:2
 TASK-940803|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:2
 TASK-940820|core-node|node-mempool-policy|SPC-net-node-p2mr-limits:0,COD-net-node-p2mr-policy:1
 TASK-940830|core-node|node-mempool-policy|COD-net-node-p2mr-policy:1
-TASK-941859|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-942765|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:1
 TASK-942766|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1,SPC-net-node-p2mr-standardness:2
 TASK-942807|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
@@ -217,13 +216,22 @@ TASK-944849|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0,COD-ne
 TASK-944850|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-wots-tw-chains:0
 TASK-944851|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0,COD-net-wallet-adrs:0
 TASK-944852|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-upstream-vector-tests:0
-TASK-944854|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-944855|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-wots-tw-chains:0
-TASK-944856|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-944857|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-wots-tw-chains:0
 TASK-944860|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-verify:0,SPC-shrincs-algorithms:0
-TASK-944861|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-944862|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-944864|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-944866|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-944867|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-wots-tw-chains:0
+TASK-944868|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-944869|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-wots-tw-chains:0
+TASK-944870|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-944871|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0,COD-net-wallet-wots-tw-chains:0
+TASK-944872|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0,COD-net-wallet-adrs:0
+TASK-944877|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0,COD-net-wallet-fors:1
+TASK-944878|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
+TASK-944879|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-944881|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-116447|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0,COD-bip-impl-fors-sk-gen:0
 TASK-116449|core-protocol|reference-vectors|COD-bip-impl-r1-fxmss-node:0
 TASK-116537|auxiliary-apps|aux-wallets-descriptors|SPC-wots-c:0,SPC-shrincs-algorithms:0
@@ -287,6 +295,7 @@ TASK-119739|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-119752|auxiliary-apps|aux-wallets-descriptors|COD-bip-impl-shrincs-verify:0
 TASK-119791|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-119805|auxiliary-apps|aux-wallets-descriptors|COD-bip-impl-shrincs-verify:0
+TASK-119814|core-protocol|formal-proofs|SPC-hash-and-prf-functions:0,SPC-message-digests:0
 TASK-119897|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-119941|core-protocol|reference-vectors|COD-bip-impl-shrincs-verify:0
 TASK-119945|core-protocol|formal-proofs|COD-libshrincs-vector-gen:0,COD-libshrincs-ctgrind-tests:2
