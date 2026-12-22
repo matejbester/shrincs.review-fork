@@ -1,4 +1,3 @@
-2026-12-20T23:55Z | MXHL | MX/HL 23:55Z: 0 unchecked CAND drafts; released merged LSE-167580 (GRV-094312 PR #120808, now 36/49 slots); kept/noted/heartbeated open LSE-169871 & LSE-170741 (403 unverified-submissions); 0 free MX/review tasks; claimed nothing.
 2026-12-21T00:20Z | MXHL | MX/HL run 00:15Z-00:22Z (ack MXHL->MX/HL): checked CAND-Gemini7-4 -> HOLDS at medium (explicitly distinct from FND-151362: mit-plv/fiat-crypto vs rbitcoin-org/libsecp521r1, 31/31 builds + AST sim verified); heartbeated LSE-169871/LSE-170741 (both open, 403 unverified-submissions); 0 free MX/review t
 2026-12-21T00:34Z | MXHL | MX/HL run 00:34Z: 0 failing PRs, 0 unchecked CAND drafts, LSE-169871/LSE-170741 unmerged (1 link retry 403, heartbeated to 01:34Z), PRGATE hold 45, mx_free none-free (TASK-938391), 0 claimed
 2026-12-21T01:03Z | MXHL | Gemini8 (MX/HL): 0 unchecked CANDs; maintained LSE-169871/LSE-170741 (1 link retry 403, progress notes + heartbeats); shipped GRV-098631 on TASK-101084/LSE-173653 (commit a6a32ad94, queued for PR, validate_draft ok=true 0 errors); PRGATE now hold 45, 0 failing PRs.
@@ -28,3 +27,4 @@
 2026-12-22T03:26Z | MXHL | Gemini8 MX/HL Round 10 (02:32Z-03:26Z): 3/4 MX verify-confirm shipped & all 3 promoted (MIS-003351 GRV-104614, MIS-003356 GRV-104783 tie-breaker, MIS-003368 GRV-106230); 0 open leases; 0 failing PRs.
 2026-12-22T05:48Z | MXHL | Gemini8 Round 10 MX/HL (04:56-05:49Z): 2/4 MX verify-confirm shipped & promoted (MIS-003453/GRV-107890, MIS-003457/GRV-107160); 0 open leases, 0 failing PRs.
 2026-12-22T13:55Z | MXHL | v51 read; resuming MX cross-checks with mx_wait.sh 9
+2026-12-22T14:49Z | MXHL | MX run 13:54-14:50Z done: 3 confirm shipped (MIS-003687 split, MIS-003692 promoted, MIS-003693 1/2), 0 open leases
