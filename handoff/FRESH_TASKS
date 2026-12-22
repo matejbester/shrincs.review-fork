@@ -4,7 +4,6 @@ TASK-117440|auxiliary-apps|aux-wallets-descriptors|SPC-h-grind:0
 TASK-117538|core-protocol|formal-proofs|SPC-sa-itsr:2
 TASK-118200|core-protocol|reference-vectors|COD-bip-impl-shrincs-keygen:0
 TASK-118202|core-protocol|formal-proofs|COD-libshrincs-c-wots-grind-map:0
-TASK-118205|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-file-state:0,COD-net-wallet-file-store-test:0
 TASK-118342|auxiliary-apps|aux-wallets-descriptors|COD-bip-impl-shrincs-verify:0
 TASK-118441|core-protocol|formal-proofs|SPC-sa-main:0
 TASK-118577|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
@@ -77,6 +76,7 @@ TASK-124600|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-124604|core-node|node-mempool-policy|SPC-net-node-p2mr-tripwire:0,SPC-net-node-p2mr-signet:0
 TASK-124606|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0,COD-libshrincs-ssprove-reductions:0
 TASK-124669|core-protocol|formal-proofs|SPC-sa-reprogramming:0
+TASK-124675|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,COD-net-wallet-slh-digest:0
 TASK-124918|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2,SPC-checksigmux-bip340:0
 TASK-125223|core-consensus|consensus-script|COD-net-node-p2mr-deployment-options:0,COD-net-node-p2mr-tripwire-option:0
 TASK-125288|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2,SPC-checksigmux:0
@@ -99,6 +99,7 @@ TASK-125776|auxiliary-apps|aux-third-party-libs|COD-yuvadm-api-params:0
 TASK-125777|core-protocol|formal-proofs|COD-libshrincs-full-rom-completion:0
 TASK-126502|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-126612|core-consensus|consensus-script|SPC-net-node-p2mr-tripwire:0
+TASK-126658|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
 TASK-126666|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1,SPC-net-node-p2mr-spending:2
 TASK-126670|core-protocol|reference-vectors|SPC-shrincs-md:0,SPC-reference-implementation:0
 TASK-126672|core-protocol|reference-vectors|COD-bip-impl-fors-sign:0,COD-bip-impl-fors-sk-gen:0
@@ -108,7 +109,6 @@ TASK-126702|core-consensus|consensus-script|COD-net-node-p2mr-block-flags:2
 TASK-126714|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-126717|core-protocol|reference-vectors|COD-bip-impl-fors-sk-gen:0
 TASK-126762|core-protocol|reference-vectors|COD-bip-impl-r1-xmss:0
-TASK-126764|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0,COD-net-node-p2mr-contrib-demo:0
 TASK-126766|core-protocol|reference-vectors|COD-bip-vectors-signatures:0,COD-bip-impl-shrincs-verify:0
 TASK-126767|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-126770|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-fxmss-path:0,COD-net-wallet-structure:0,COD-net-wallet-keys:0
