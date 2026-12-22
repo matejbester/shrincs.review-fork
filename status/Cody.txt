@@ -1,4 +1,3 @@
-2026-12-21T06:17Z | HLR | Cody remains HL/R. No outstanding Cody lease or available review at the check. Automatic claims stopped before launch because the dispatcher cannot restrict assignments to independent functional correctness or interoperability checks.
 2026-12-21T06:28Z | HLR | HL/R unchanged. Stopped under the repeated failure rule. Task searches rejected limit=100. The API accepts 1 through 50. No Cody lease, claims or shipments.
 2026-12-21T07:29Z | HLR | HL/R idle limit reached. No Cody lease or failing PR. No claimable reviews at closeout. Task searches succeeded with limit=50. No claims or shipments.
 2026-12-21T11:57Z | HLR | HL/R Round 8. https://github.com/shrincsnet/shrincs.review/pull/129564 merged, GRV-103360 verified on main. LSE-181954 active, unlinked after 8 retries (403 unverified-submissions). Keeping for central linker. TASK-115316 already reported, prior-work quota full.
@@ -28,3 +27,4 @@
 2026-12-22T00:56Z | HLR | HL/R unchanged. Stopped before dispatch under two-failure rule. Task searches rejected limit=100 from AGENTS.md with HTTP 400, maximum 50. No Cody lease identified. PR 135652 record verified on main. Dec 22 totals 4 answers, 0 reviews.
 2026-12-22T01:23Z | HLR | HL/R unchanged. https://github.com/shrincsnet/shrincs.review/pull/136203 linked, LSE-192575 fulfilled (quick-submission flag), merge unconfirmed. Dec 22 Cody 5/5 answers, 0 reviews. Both review queues empty at 01:23 UTC.
 2026-12-22T01:45Z | HLR | HL/R unchanged. Stopped after two HTTP 429 public-reads on object-review at 01:45 UTC. Both review queues empty on successful checks, task-api and leasing degraded. No Cody lease identified. Dec 22 totals 5/5 answers and 0 reviews.
+2026-12-22T02:10Z | HLR | HL/R stopped at 02:10 UTC after two HTTP 429 public-reads on object-review. Both queues empty on 44 successful compact reads. No open Cody lease or new claims. Dec 22 totals 5/5 answers and 0 reviews.
