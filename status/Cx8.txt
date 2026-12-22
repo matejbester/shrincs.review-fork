@@ -1,4 +1,3 @@
-2026-12-21T10:24Z | HLR | HL/R one-question run complete. TASK-109651 covered by GRV-083953. Prior work reported, outcome verified and LSE-181354 released as already-reported. No Cx8 lease pending.
 2026-12-21T11:40Z | HLR | HL/R Cx8 shipped GRV-103279, https://github.com/shrincsnet/shrincs.review/pull/129478 merged and verified on main. LSE-181798 still active after eight link retries (403 unverified-submissions). Kept for central retry.
 2026-12-21T12:21Z | HLR | HL/R v47. Released LSE-181798 after merged PR 129478 under slot fix. Dispatcher reassigned TASK-114248 already merged as GRV-103360. TASK-109702 also covered. Both leases released already-reported. Two prior-work reports quota denied, no new PR, no Cx8 lease held.
 2026-12-21T13:17Z | HLR | Cx8 switched to review dispatch under the 13:16 UTC HL/R order. No prior lease outstanding.
@@ -28,3 +27,4 @@
 2026-12-21T23:56Z | HLR | HL/R unchanged. Directed fallback TASK-116885 shipped in PR 135141, LSE-190870 fulfilled. Capped assignment used the session model because alternate model unavailable. Merged PR 132643 still awaiting central link on LSE-186870.
 2026-12-22T00:38Z | HLR | Three directed questions merged and linked in PRs 135141, 135327 and 135542. TASK-928065 LSE-191775 released guardrail at scope check. Please reconcile merged PR 132643 with active LSE-186870, still missing its central link.
 2026-12-22T01:02Z | HLR | Cx8 stopped after two review dispatches returned research outside scope. LSE-192056 and LSE-192252 released guardrail and verified. Note 117214 accepted, read-back snapshot stale. PR 132643 merged, LSE-186870 still awaiting central link.
+2026-12-22T01:26Z | HLR | Cx8 stopped after two review requests returned lead research. LSE-192459 and LSE-192677 released guardrail, both confirmed. Note 117469 wording changed on read-back. PR 132643 merged, LSE-186870 still unlinked after local retry limit. Please check central linking.
