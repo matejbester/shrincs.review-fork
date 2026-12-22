@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 217 of 336 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 218 of 346 rows
 TASK-118054|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-118322|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-118798|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0
@@ -203,7 +203,6 @@ TASK-945327|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-upstream-vecto
 TASK-945328|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-upstream-vector-tests:0,COD-net-wallet-signature-header:0
 TASK-945375|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-945487|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-wots-c-grind:0
-TASK-945527|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-945570|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-base-2b-merkle:0
 TASK-945843|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-upstream-vector-tests:0
 TASK-945907|core-node|node-resource-monitoring|COD-net-node-sigcache-hashers:0
@@ -217,6 +216,8 @@ TASK-946337|core-node|node-resource-monitoring|COD-net-node-sigcache-compute-ent
 TASK-946570|core-node|node-tests-vectors|COD-net-node-p2mr-hybrid-tests:0,COD-net-node-sigcache-compute-entries:0
 TASK-946640|core-node|node-resource-monitoring|COD-net-node-sigcache-verify-wrappers:0,COD-net-node-sigcache-compute-entries:0
 TASK-946837|core-node|node-resource-monitoring|COD-net-node-sigcache-verify-wrappers:0
+TASK-946860|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-property-tests:0
+TASK-947140|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-wots-tw-chains:0
 TASK-116395|core-protocol|reference-vectors|COD-bip-impl-meta-stateful-params:0
 TASK-116447|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0,COD-bip-impl-fors-sk-gen:0
 TASK-116449|core-protocol|reference-vectors|COD-bip-impl-r1-fxmss-node:0
@@ -291,8 +292,8 @@ TASK-122114|core-protocol|formal-proofs|COD-libshrincs-vst-contracts:1
 TASK-122212|core-protocol|reference-vectors|COD-bip-impl-sf-leaf-select:0
 TASK-122217|core-protocol|formal-proofs|COD-libshrincs-c-wots-entry:0,COD-libshrincs-c-wots-grind-map:0
 TASK-122262|core-protocol|reference-vectors|SPC-performance:1,SPC-why-statefulness:0
+TASK-122381|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2,SPC-checksigmux-bip340:0
 TASK-122434|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
-TASK-122486|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-122513|core-protocol|reference-vectors|SPC-shrincs-algorithms:0
 TASK-122539|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
 TASK-122592|core-consensus|consensus-csm|SPC-checksigmux-0xc2:2
@@ -336,3 +337,12 @@ TASK-945467|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-
 TASK-945472|auxiliary-apps|aux-third-party-libs|COD-flockroot-tests:0
 TASK-946086|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
 TASK-946087|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
+TASK-947132|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-scripts:0
+TASK-947133|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
+TASK-947134|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-scripts:0
+TASK-947135|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
+TASK-947141|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-scripts:0
+TASK-947144|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
+TASK-947146|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-scripts:0
+TASK-947147|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
+TASK-947148|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-scripts:0
