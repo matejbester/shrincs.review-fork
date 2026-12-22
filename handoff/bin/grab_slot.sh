@@ -422,9 +422,12 @@ for t,p in shots:
     except Exception: p.kill(); out=""
     b,c=parts(out); res.append((t,b,c,out))
 n=0
-while all(c=="409" and "not-yet-available" in b for t,b,c,out in res) and n<6:
-    # every claim arrived before the opening time (this clock or the measurement was off): go on, one at a time
-    n+=1; time.sleep(0.2); t=time.time()
+def transient(b,c): return c=="" or c[:1]=="5" or c=="429" or (c=="409" and "not-yet-available" in b)
+while all(transient(b,c) for t,b,c,out in res) and n<10:
+    # no claim was decided: every one arrived before the opening time (this clock or the measurement was off), or
+    # the platform did not answer (v51: HTTP 502/503/504 from its gateway, as on 2026-12-22 12:00:41 UTC, when the
+    # accounts that tried again got the tasks). Go on, one claim at a time, for about 8 seconds.
+    n+=1; time.sleep(0.2 if res[-1][2]=="409" else (0.3,0.3,0.5,0.5,1,1,1,1,1,1)[n-1]); t=time.time()
     try: out=subprocess.run(["bash",api,"POST","/leases/claim",body],capture_output=True,text=True,timeout=70).stdout
     except Exception: out=""
     b,c=parts(out); res.append((t,b,c,out))
@@ -468,6 +471,11 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
     # 429: a rate limit, for example another session of this account called within the account's minimum interval
     # (two R sessions since v21). Nothing was claimed: wait and go on.
     if [ "$CODE" = 429 ]; then rm -f "$OUT"; sleep 6; continue; fi
+    # v51: the platform's gateway did not answer a digest claim (5xx or nothing): the task may still be open
+    if [ "$PATHX" = /leases/claim ] && [ "$DIGONLY" = 1 ]; then
+      case "$CODE" in 5??|"") rm -f "$OUT"; rmdir "$SR/shrincs/.digclaim-$TID" 2>/dev/null; NYA=$((NYA+1)); [ "$NYA" -gt 6 ] && HELD="$HELD$TID "
+        echo "$(date -u +%H:%M:%S) digest task $TID: the platform did not answer (HTTP ${CODE:-none}); trying again"; sleep 2; continue;; esac
+    fi
     # a refused digest claim (409: someone was faster) is normal: leave digests alone for 20 seconds and go on.
     if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ] && [ "$DIGONLY" = 1 ]; then
       WHY=$(python3 -I -c 'import json,sys; j=json.load(open(sys.argv[1])); print(" ".join(str(j.get(k)) for k in ("error","reason") if j.get(k)))' "$OUT" 2>/dev/null || true); rm -f "$OUT"
