@@ -172,9 +172,13 @@ while :; do
   # v42: counts come from the public task list (GET /tasks, protocol Part 13); GET /queue is not a listed route.
   # Workers that share one $SR/shrincs folder share one count (cache of 5 seconds), so they stay under the read limit.
   SC="$SR/shrincs/.slot_counts"; WHAT=""
-  if [ -d "$SR/shrincs" ]; then
-    exec 7>"$SC.lock"; flock -w 20 7
+  # v48: SHC=1 only when this session can write the shared folder. A sandbox that cannot (Codex: the folder lies outside
+  # its workspace) reads a fresh shared count if there is one and otherwise counts for itself, without error lines.
+  SHC=0
+  if [ -d "$SR/shrincs" ] && { exec 7>"$SC.lock"; } 2>/dev/null; then
+    SHC=1; flock -w 20 7
     if [ -s "$SC" ] && [ $(( $(date +%s) - $(stat -c %Y "$SC") )) -lt 5 ]; then WHAT=$(cat "$SC"); fi
+  elif [ -s "$SC" ] && [ $(( $(date +%s) - $(stat -c %Y "$SC") )) -lt 5 ]; then WHAT=$(cat "$SC")
   fi
   [ -n "$WHAT" ] || WHAT=$(GS_ME="$ME" GS_OWN="$OWNF" TURL="$TURL" python3 -I -c '
 import hashlib,json,os,subprocess
@@ -200,7 +204,7 @@ for n in R+("graph-curation",):
     k[n]=o; t[n]=c
 def h(n): return hashlib.sha1(" ".join(sorted(ids.get(n,[]))).encode()).hexdigest()[:8] if ids.get(n) else "0"
 print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d:%s"%(n,t.get(n,0),k.get(n,0),h(n)) for n in R), int(k.get("finding-review",0)>0), int(any(k.get(n,0)>0 for n in R[1:])))' 2>/dev/null)
-  if [ -d "$SR/shrincs" ]; then [ -n "$WHAT" ] && printf '%s\n' "$WHAT" > "$SC.tmp" && mv -f "$SC.tmp" "$SC"; flock -u 7; fi
+  if [ "$SHC" = 1 ]; then [ -n "$WHAT" ] && printf '%s\n' "$WHAT" > "$SC.tmp" && mv -f "$SC.tmp" "$SC"; flock -u 7; fi
   read -r REV GRA SIG FRV ORV <<< "${WHAT:-0 0 - 0 0}"
   # v46: object reviews and statement checks rank below directed questions in the dispatcher, so while the question
   # pool is not empty (it has held thousands since 2026-12-16) a call made for them always comes back with a

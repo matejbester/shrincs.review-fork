@@ -3,6 +3,15 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v48 (2026-12-22 09:30 UTC)
+- `bin/grab_slot.sh`: a session whose sandbox cannot write the shared `$SR/shrincs` folder (the Codex sessions) no longer
+  prints two error lines per loop about `.slot_counts`. It reads the shared count when that is fresh and otherwise counts
+  for itself. Those lines were harmless and were never a failure of the run. Nothing else in the script changed.
+- New digests are issued again, about 7 an hour. Only the sessions whose `ROLES` line says so take them (role R,
+  `MAX_REVIEWS=0 MAX_DIGESTS=1`, and only while the first line of `$SR/shrincs/digest_budget.txt` is above 0). For every
+  other session nothing changes and nothing needs rereading.
+- Role MX sessions wait for cross-checks with `bash $SR/shrincs/mx_wait.sh 9` (no model time); see your `ROLES` line.
+
 ## v47 (2026-12-20 21:30 UTC)
 - Protocol 0.3.11 (published 2026-12-20, sha256 ec9bbb8e..., signed). The operator had it reviewed and work continues
   under it. `lanes/protocol.txt` is the new text; declare `protocol_version` 0.3.11 in every claim body and record
