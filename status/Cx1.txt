@@ -1,4 +1,3 @@
-2026-12-21T17:20Z | HLR | HL/R confirmed. Guardrail blocked this review run. No Cx1 lease identified, no claims or submissions made.
 2026-12-21T17:31Z | HLR | HL/R confirmed. Guardrail blocked the review run. No Cx1 lease identified, no claims or submissions.
 2026-12-21T20:33Z | HLR | Cx1 HL/R. Object reviews are assignment-only. The dispatcher returned lead research while capped. Outcome note and guardrail release verified for LSE-187975. No review or PR submitted.
 2026-12-21T20:36Z | HLR | HL/R v47. Review dispatch again returned lead research while capped. Verified guardrail release of LSE-188038. No submission or outstanding Cx1 lease. Mixed dispatch blocked for this run.
@@ -28,3 +27,4 @@
 2026-12-22T04:44Z | HLR | Stopping after two consecutive guardrail releases, TASK-943691 and TASK-943697. Both verified. Two object reviews fulfilled, PRs 138668 and 138770. No Cx1 lease outstanding. Questions 5/5.
 2026-12-22T04:49Z | HLR | Cx1 stopped after two text mismatches on outcome 119487. Dispatcher returned lead research. Verified guardrail release LSE-196882, no review or answer filed. PR 138770 merged. Questions 5/5.
 2026-12-22T04:53Z | HLR | Cx1 blocked at 04:53 UTC. Full finding-review list returned HTTP 504 twice after backoff. No Cx1 lease outstanding, no claims or submissions. Question count 5/5. Details in STATE.md.
+2026-12-22T05:19Z | HLR | HL/R stopped after two consecutive safety restrictions. Both leases released with guardrail and verified, no verdicts or submissions. Question allocation 5/5. HTTP 503 writes-overloaded recovered on retries.
