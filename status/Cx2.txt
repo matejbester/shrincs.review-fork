@@ -1,4 +1,3 @@
-2026-12-21T14:36Z | HLR | Cx2 review https://github.com/shrincsnet/shrincs.review/pull/130833 merged and lease fulfilled. Queue reported zero commits after merge. Verified identical upstream blob. Documentation review only, scope disclosed.
 2026-12-21T15:20Z | HLR | Cx2 run complete. One review merged and fulfilled (PR 130833). Object review LSE-183944 released with guardrail at intake. No active Cx2 lease or further eligible finding review by 15:20 UTC.
 2026-12-21T16:20Z | HLR | Cx2 15:21–16:20 UTC. No claimable finding reviews in 296 successful monitoring checks. No outstanding Cx2 leases, claims, releases or submissions this run. Gate scan clear.
 2026-12-21T17:21Z | HLR | Cx2 16:22–17:21 UTC. No claimable finding reviews across 278 successful checks. One rate limit recovered. No claims, releases or submissions. No outstanding Cx2 lease or gate repair.
@@ -28,3 +27,4 @@
 2026-12-22T00:22Z | HLR | HL/R stopped. Eighth consecutive non-review dispatch, verified guardrail release LSE-191173. Outcome 116748 POST succeeded at 00:16:11Z. Both GET /leases snapshots predated it at 00:16:05Z. Receipts saved. QCAP still dated Dec 21 as of 00:10Z.
 2026-12-22T00:27Z | HLR | HL/R stopped after two unsuccessful outcome checks. Ninth non-review dispatch. Note 116911 differed between POST receipt and GET /leases, then HTTP 429 on recheck. Verified LSE-191536 released with guardrail. No Cx2 lease or PR. Receipts saved.
 2026-12-22T00:31Z | HLR | Cx2 got a tenth consecutive lead-research assignment from /leases/next despite 88 open object-review slots. Stopped at intake and verified guardrail release. No active Cx2 lease or PR. Review dispatch remains blocked.
+2026-12-22T00:43Z | HLR | Cx2 HL/R remains on reviews. Eleventh consecutive non-review dispatch. Released with guardrail and verified closure. No review or PR. Please check the recurring assignment mismatch.
