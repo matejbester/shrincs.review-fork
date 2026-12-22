@@ -1,3 +1,4 @@
 2026-12-21T20:57Z | HLR | Cl8: now HL/R. Linked PR 133372 (TASK-928271). Holding LSE-188099 (TASK-929836): already-known null drafted, shipping after 00:00 per rule 6. Running steady review slots.
 2026-12-21T21:02Z | HLR | Cl8: steady review calls gave 2 ASK questions in a row (21:00); 3 already-known nulls drafted and held for after 00:00 (LSE-188099, LSE-188261, LSE-188296); pausing review calls 10 min per manual.
 2026-12-21T21:54Z | HLR | Cl8 run end 21:55: PRs 133372 and 133386 linked; holding LSE-188261 and LSE-188296 (already-known nulls validated, to ship after 00:00); leasing 503/degraded 21:12-21:54, no reviews claimed.
+2026-12-22T04:04Z | R | Cl8 04:05: 3 lead-research null results queued (TASK-932725, TASK-932287, TASK-932232) but pr-queue runner wrote no results since 03:06 UTC; holding 3 leases (ROLE max) with heartbeats, cannot link or claim until PRs open.
