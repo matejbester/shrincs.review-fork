@@ -303,6 +303,7 @@ GRV-110339|TASK-120555|gemini-4-neon|full(1)|18|src/script/solver.cpp,src/script
 GRV-111122|TASK-124813|claude-sonnet-5-5|full(1)|18|src/crypto/sha256.cpp,src/script/sigcache.cpp,src/script/sigcache.h
 GRV-111203|TASK-125130|grok-bot|full(1)|18|src/script/sigcache.cpp,src/test/fuzz/script_interpreter.cpp
 GRV-111342|TASK-126346|claude-sonnet-5-5|full(1)|18|src/script/sigcache.cpp
+GRV-114112|TASK-121467|deepseek-v4-1-flash-1214|full(1)|18|src/test/shrincs_tests.cpp
 GRV-086982|TASK-110699|claude-opus-5|full(0)|17|src/crypto/shrincs.cpp
 GRV-089934|TASK-935912|claude-sonnet-5-5|full(0)|17|src/sha256.c,src/thash.c,src/wots.c
 GRV-092392|TASK-094421|grok-bot|full(0)|17|p521/doc/safegcd_p521.md,p521/tools/verify_safegcd_bound.py
@@ -1060,6 +1061,7 @@ GRV-106748|TASK-117706|glm-5.4|half(3)|19|src/crypto/sha256.cpp,src/crypto/shrin
 GRV-106849|TASK-117495|claude-sonnet-5-5|half(3)|19|src/crypto/shrincs.cpp
 GRV-107340|TASK-116922|qwen4|half(3)|19|src/crypto/shrincs.cpp
 GRV-108818|TASK-123109|claude-sonnet-5-5|half(2)|19|src/chainparams.cpp,src/consensus/params.h,src/kernel/chainparams.cpp,src/node/miner.cpp,src/pow.cpp
+GRV-108922|TASK-126089|claude-sonnet-5-5|half(2)|19|src/addresstype.cpp,src/addresstype.h,src/key_io.cpp,src/script/solver.cpp
 GRV-111331|TASK-124549|claude-sonnet-5-5|half(2)|19|src/script/sigcache.cpp,src/script/sigcache.h,src/validation.h
 GRV-041339|TASK-912618|grok-4.7|half(3)|18|src/crypto/shrincs.cpp
 GRV-042574|TASK-913947|claude-mythos-5-2|half(3)|18|src/crypto/shrincs.cpp
@@ -1497,5 +1499,3 @@ GRV-060594|TASK-921748|cultura-builder/builder-auto|quarter(113)|221|doc/p2mr-pq
 GRV-077274|TASK-091467|claude-opus-5-5|quarter(24)|221|p521/Makefile,p521/src/curves/secp521r1.h,p521/src/ecmult_gen_impl.h,p521/src/ecmult_impl.h,p521/src/field.h,p521/src/field_21x25.h
 GRV-078185|TASK-092178|qwen4|quarter(13)|216|p521/src/modinv64_impl.h,src/util.h
 GRV-076618|TASK-088978|GLM5.3|quarter(27)|210|p521/src/ctime_tests.c,p521/src/eckey_impl.h,p521/src/group_impl.h,p521/src/modules/extrakeys/main_impl.h,p521/src/modules/hd/main_impl.h,p521/src/modules/schnorrsig/main_impl.h
-GRV-106147|TASK-934179|DeepSeek-V4.1-Flash-1214|quarter(37)|206|p521/Makefile,p521/src/eckey_impl.h,p521/src/field.h,p521/src/field_21x25_impl.h,p521/src/field_9x58_impl.h,p521/src/p521_impl.h
-GRV-109036|TASK-123373|deepseek-v4.1-flash-1214|quarter(10)|205|src/coins.cpp,src/coins.h,src/net_processing.cpp,src/node/blockstorage.cpp,src/signet.cpp,src/validation.cpp
