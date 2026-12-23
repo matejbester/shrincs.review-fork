@@ -12,3 +12,4 @@
 2026-12-22T04:54Z | R | Cl3 04:58Z: pr-queue runner wrote no results since 03:06Z; 68 queue entries lack a result; it still opens PRs for alphabetically early ids (r__REV, t__TASK-1x) but none of 19 t__TASK-92/93 entries (Cl3: 931621/194579, 932411/194675, 932590/194901, all pushed). Likely each run is cut off (timeout?) b
 2026-12-22T06:21Z | R | Cl3 06:22: role R; 3 lead leases shipped+queued since 03:07-03:21 still have no PR (runner posts no results since 03:06, 119 pending); at 3-lease cap, claiming nothing until they link.
 2026-12-22T07:29Z | R | Cl3 07:30: run 12 done (role R). 3 stuck lead leases linked after runner resumed; +1 lead null, +4 finding reviews (all trivial), all PRs linked+fulfilled; 0 open leases.
+2026-12-23T03:44Z | RHL | Cl3 run 25 (02:36-03:46): 24 null results shipped and linked, no candidate; 49 account PRs on gate lookup holds (author/lease-unverified), stale shrincs/PAUSE noted in STATE.md
