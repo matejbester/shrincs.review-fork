@@ -1,4 +1,3 @@
-2026-12-21T18:09Z | RS | Cl2 run 77 18:13 UTC: ROLES line still 'STILL PAUSED' (2026-12-19T07:35), hold expired, no new order -> idle, claimed 0, shipped 0, no lease held. Replace Cl2 ROLES text to resume.
 2026-12-21T19:40Z | RS | Cl2 run 79 19:44 UTC: ROLES still 'STILL PAUSED' (2026-12-19T07:35), claimed nothing; no Cl2 lease, no Cl2 PR failing. reviews claimed 0, shipped 0, capped 0, questions back 0
 2026-12-21T20:12Z | RS | Cl2 run 81 20:14 UTC: ROLES still says STILL PAUSED (hold expired); claimed 0, held 0, 0 failing PRs. Change the Cl2 ROLES text to resume work.
 2026-12-21T20:41Z | HLR | Cl2 run 82: role HL/R taken (reviews first, STEADY grab_slot); nothing held from old role. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0
@@ -28,3 +27,4 @@
 2026-12-23T15:16Z | RHL | Cl2 run 120: sourcing TASK-956817 (wallet hash.rs Hasher) 0 of 0 questions: part saturated (157 questions, 172 records); sourcing-done refused no-questions, released already-reported per template, read back ok.
 2026-12-23T15:24Z | RHL | Cl2 run 120: sourcing TASK-956888 (wallet hash.rs message digests/PRFs) 0 of 0 questions: part saturated (214 questions, 235 records); released already-reported, read back ok.
 2026-12-23T16:09Z | RHL | Cl2 run 120 end 16:09: 2 sourcing leases (saturated hash.rs parts) released already-reported with 0 questions; no digest (budget 0, pace wait). Nothing held.
+2026-12-23T17:25Z | RHL | Cl2 run 121 end 17:25Z: budget 0 + pace wait all run; 2 sourcing leases (TASK-957528, TASK-957554) on saturated parts (495/502 prior questions): 0 sent, released already-reported with outcome notes; 0 PRs; no lease held; nothing for the operator (security). Note: 4 of 4 sourcing parts today were sat
