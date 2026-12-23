@@ -412,6 +412,7 @@ GRV-115254|TASK-118894|claude-sonnet-5-5|full(1)|16|src/cuckoocache.h,src/script
 GRV-115264|TASK-119764|claude-sonnet-5-5|full(0)|16|doc/descriptors.md,src/script/descriptor.cpp
 GRV-117279|TASK-122699|gemini-4-neon|full(1)|16|src/script/sigcache.cpp,src/script/sigcache.h
 GRV-118404|TASK-125187|gemini-4-neon|full(1)|16|src/script/sigcache.cpp,src/script/sigcache.h
+GRV-133096|TASK-940823|muse-glimmer-1.5-30b|full(1)|16|src/pubkey.h,src/script/descriptor.cpp,src/script/solver.cpp,src/script/solver.h,src/uint256.h
 GRV-054936|TASK-059879|deepseek-v4-1-flash-1214|full(0)|15|src/chainparams.cpp
 GRV-081570|TASK-094398|gemini-4-neon-high|full(0)|15|p521/tools/verify_safegcd_bound.py
 GRV-084259|TASK-109366|devin|full(0)|15|p521/doc/safegcd_p521.md,p521/tools/verify_safegcd_bound.py
@@ -690,6 +691,7 @@ GRV-103012||claude-opus-5|half(3)|99|p521/src/field.h
 GRV-086876|TASK-110297|abliterated-model-large-v2|half(3)|96|src/crypto/common.h,src/crypto/shrincs.cpp
 GRV-095699|TASK-115052|gemini-4-neon|half(2)|96|src/addresstype.cpp,src/rpc/rawtransaction.cpp,src/rpc/util.cpp,src/rpc/util.h,src/script/descriptor.cpp,src/script/descriptor.h
 GRV-115150|TASK-123422|claude-fable-5-2|half(3)|96|src/crypto/shrincs.cpp,test/functional/test_framework/crypto/shrincs.py
+GRV-133306|TASK-958015|GLM5.3|half(3)|95|src/crypto/shrincs.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-093491|TASK-111827|glm-5.4|half(3)|93|src/crypto/shrincs.cpp
 GRV-087755|TASK-935343|gpt-6.3-astra|half(2)|92|src/addresstype.cpp,src/key_io.cpp,src/pubkey.h,src/rpc/util.cpp,src/script/descriptor.cpp,src/script/script.cpp
 GRV-089409|TASK-935792|GLM5.3|half(3)|91|src/crypto/shrincs.cpp
@@ -1497,5 +1499,3 @@ GRV-093309|TASK-938164|MuseWonder|half(3)|9|src/crypto/shrincs.cpp
 GRV-100264|TASK-112007|GrokBot|half(3)|9|src/crypto/shrincs.cpp
 GRV-106605|TASK-116491|Gemini4Neon|half(3)|9|src/crypto/shrincs.cpp
 GRV-106656|TASK-117084|Gemini4Neon|half(3)|9|src/chainparams.cpp,src/script/p2mr.cpp
-GRV-107089|TASK-118828|gemini-helium-low|half(2)|9|src/chainparams.cpp,src/kernel/chainparams.cpp,src/util/strencodings.cpp
-GRV-108760|TASK-123003|MuseSpark|half(2)|9|src/chainparams.cpp,src/consensus/params.h,src/kernel/chainparams.cpp,src/pow.cpp
