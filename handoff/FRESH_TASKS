@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 149 of 470 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 150 of 469 rows
 TASK-118322|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-118798|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0
 TASK-120858|core-consensus|consensus-script|SPC-net-node-p2mr-tripwire:0,COD-net-node-tripwire-marker:1
@@ -149,6 +149,7 @@ TASK-949636|core-node|node-mempool-policy|SPC-net-node-p2mr-limits:0,COD-net-nod
 TASK-949958|core-consensus|consensus-validation|SPC-hashstone-bip360-p2mr:0,SPC-net-node-p2mr-vectors:0
 TASK-950672|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p2mr-inputs:0,COD-net-wallet-p2mr-descriptors:0
 TASK-951044|core-consensus|consensus-validation|SPC-net-node-p2mr-choices:0
+TASK-951137|core-consensus|consensus-script|SPC-net-node-p2mr-spending:2,COD-hashstone-pr7-p2mr-witness:0
 TASK-116395|core-protocol|reference-vectors|COD-bip-impl-meta-stateful-params:0
 TASK-116447|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0,COD-bip-impl-fors-sk-gen:0
 TASK-116449|core-protocol|reference-vectors|COD-bip-impl-r1-fxmss-node:0
@@ -209,6 +210,7 @@ TASK-121484|auxiliary-apps|aux-wallets-descriptors|SPC-shrincs-algorithms:0
 TASK-121504|core-protocol|reference-vectors|SPC-why-statefulness:0
 TASK-121509|core-protocol|reference-vectors|COD-bip-impl-r1-wots-tw:0
 TASK-121570|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2,COD-libshrincs-hgrind-8byte-pr:0
+TASK-121578|core-protocol|formal-proofs|COD-libshrincs-full-slh-hypertree:2
 TASK-122212|core-protocol|reference-vectors|COD-bip-impl-sf-leaf-select:0
 TASK-122217|core-protocol|formal-proofs|COD-libshrincs-c-wots-entry:0,COD-libshrincs-c-wots-grind-map:0
 TASK-122262|core-protocol|reference-vectors|SPC-performance:1,SPC-why-statefulness:0
@@ -224,7 +226,6 @@ TASK-126645|core-protocol|formal-proofs|SPC-sa-itsr:2
 TASK-126677|core-protocol|reference-vectors|COD-bip-vectors-signatures:0,COD-bip-vectors-keygen:0
 TASK-126679|core-protocol|formal-proofs|COD-libshrincs-c-wots-entry:0
 TASK-126683|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0
-TASK-126688|core-protocol|formal-proofs|COD-libshrincs-full-slh-hypertree:2
 TASK-126760|core-protocol|reference-vectors|SPC-shrincs-md:0,SPC-reference-implementation:0
 TASK-126765|core-protocol|reference-vectors|COD-bip-impl-fxmss-pubkey-from-sig:0
 TASK-126948|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0,COD-bip-vectors-signatures:0
@@ -410,8 +411,6 @@ TASK-944409|auxiliary-apps|aux-third-party-libs|COD-flockroot-proof:0,COD-flockr
 TASK-944470|auxiliary-apps|aux-third-party-libs|SPC-famb-spec-overview:0
 TASK-944678|auxiliary-apps|aux-third-party-libs|COD-apqc-wots-c:0
 TASK-944941|auxiliary-apps|aux-alt-verifiers|COD-gsr-stateful-script:0,COD-gsr-stateful-stages:0
-TASK-947963|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
-TASK-947965|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-948022|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-plan:0
 TASK-948023|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-plan:0
 TASK-948024|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
