@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 146 of 450 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 147 of 451 rows
 TASK-119168|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0
 TASK-120432|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-122112|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
@@ -36,8 +36,8 @@ TASK-130298|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-extensio
 TASK-130522|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-limits:0
 TASK-130578|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
 TASK-130618|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
-TASK-130894|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
 TASK-130938|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
+TASK-130974|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
 TASK-130975|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-pqc-leaf:1,SPC-checksigmux-0xc2:2
 TASK-131018|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
 TASK-131045|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1,SPC-net-node-p2mr-limits:0
@@ -126,7 +126,6 @@ TASK-949636|core-node|node-mempool-policy|SPC-net-node-p2mr-limits:0,COD-net-nod
 TASK-951938|core-consensus|consensus-validation|SPC-net-node-p2mr-standardness:2
 TASK-952144|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,SPC-net-node-p2mr-choices:0
 TASK-952167|core-consensus|consensus-validation|SPC-net-node-p2mr-standardness:2,COD-hashstone-pr7-policy-deployment:0
-TASK-952188|core-consensus|consensus-validation|SPC-net-node-p2mr-vectors:0
 TASK-952561|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0,SPC-net-node-p2mr-spending:2
 TASK-952562|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0,SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-shared-stack:0
 TASK-952903|core-consensus|consensus-script|SPC-net-node-p2mr-limits:0,SPC-checksigmux-0xc2:2
@@ -141,11 +140,13 @@ TASK-954457|core-consensus|consensus-validation|SPC-hashstone-bip360-p2mr:0,SPC-
 TASK-954959|core-consensus|consensus-validation|SPC-net-node-p2mr-overview:2,SPC-net-node-p2mr-spending:2
 TASK-955080|core-consensus|consensus-validation|SPC-net-node-p2mr-choices:0
 TASK-955253|core-consensus|consensus-script|SPC-net-node-p2mr-choices:0,COD-net-node-p2mr-checksig:1
+TASK-955284|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0,SPC-anthropic-000011-proposal:0
 TASK-955332|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1,SPC-net-node-p2mr-standardness:2
 TASK-955353|core-consensus|consensus-script|SPC-net-node-p2mr-choices:0
 TASK-955382|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-955700|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-955701|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1
+TASK-955858|core-consensus|consensus-validation|SPC-net-node-p2mr-vectors:0
 TASK-116447|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0,COD-bip-impl-fors-sk-gen:0
 TASK-116449|core-protocol|reference-vectors|COD-bip-impl-r1-fxmss-node:0
 TASK-116508|core-protocol|reference-vectors|COD-bip-impl-meta-stateful-params:0
