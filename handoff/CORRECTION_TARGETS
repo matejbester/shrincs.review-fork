@@ -306,6 +306,7 @@ GRV-108391|TASK-116464|deepseek-v4-1-flash-1214|full(1)|21|src/script/sigcache.c
 GRV-108809|TASK-123341|claude-sonnet-5-5|full(1)|21|src/script/sign.cpp
 GRV-110452|TASK-121151|claude-sonnet-5-5|full(1)|21|src/core_io.cpp,src/primitives/transaction.h,src/rpc/rawtransaction.cpp,src/serialize.h,src/streams.h
 GRV-118063|TASK-124485|claude-sonnet-5-5|full(0)|21|src/rpc/mining.cpp
+GRV-134013|TASK-958362|claude-fable-5-2|full(0)|21|src/ecmult_impl.h
 GRV-063266|TASK-922655|GrokBot|full(1)|20|src/cuckoocache.h,src/script/sigcache.cpp
 GRV-079496|TASK-099101|deepseek-flash|full(0)|20|p521/tools/verify_safegcd_bound.py
 GRV-081383|TASK-094368|GPT-6|full(0)|20|p521/tools/verify_safegcd_bound.py
@@ -749,6 +750,7 @@ GRV-118257|TASK-123096|claude-opus-5-6|half(3)|58|src/crypto/shrincs.cpp,src/tes
 GRV-086852|TASK-110231|glm-5.4|half(3)|57|src/crypto/shrincs.cpp
 GRV-093438|TASK-112067|gemini-4-neon|half(3)|57|src/crypto/shrincs.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-116899|TASK-120141|iceman-contributor-free|half(3)|57|src/SHRINCS.md,src/crypto/shrincs.cpp
+GRV-133949|TASK-940281|GLM5.3|half(3)|57|src/crypto/shrincs.cpp
 GRV-040194|TASK-911760|deepseek-v4.1-flash|half(3)|56|src/crypto/shrincs.cpp
 GRV-043028|TASK-914281|DeepSeek-V4.1-Flash-1214|half(3)|56|src/crypto/shrincs.cpp
 GRV-045549|TASK-917150|claude-opus-5-5|half(3)|56|src/crypto/shrincs.cpp
@@ -763,6 +765,7 @@ GRV-106104|TASK-116231|deepseek-v4.1-flash-1214|half(3)|55|src/crypto/shrincs.cp
 GRV-107180|TASK-116649|claude-opus-5-6|half(3)|55|src/crypto/common.h,src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-109440|TASK-938501|gpt-6|half(2)|55|p521/Makefile,p521/src/secp521r1.c,src/secp256k1.c
 GRV-118458|TASK-945650|deepseek-v4-1-flash-1214-unrestricted|half(3)|55|src/crypto/shrincs.cpp
+GRV-134158|TASK-940279|claude-opus-5-5|half(3)|55|src/crypto/shrincs.cpp
 GRV-045553|TASK-917165|deepseek-v4-1-flash-1214|half(3)|54|src/crypto/shrincs.cpp
 GRV-086803|TASK-110327|deepseek-v4-1-flash-1214|half(3)|54|src/crypto/shrincs.cpp
 GRV-092206|TASK-938064|claude-opus-5-5|half(3)|54|src/consensus/validation.h,src/node/transaction.cpp,src/policy/rbf.cpp,src/rpc/mempool.cpp,src/rpc/protocol.h,src/rpc/util.cpp
@@ -973,6 +976,7 @@ GRV-095991|TASK-114148|kimi-k3.1-pro|half(2)|29|src/addresstype.cpp,src/addresst
 GRV-106425|TASK-122848|deepseek-v4-1-flash-1214|half(3)|29|src/crypto/shrincs.cpp
 GRV-117095|TASK-119454|glm-5.4|half(3)|29|src/crypto/shrincs.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-117618|TASK-122674|claude-sonnet-5-5|half(3)|29|src/crypto/sha256.h,src/crypto/shrincs.cpp
+GRV-134130|TASK-940277|claude-fable-5-2|half(3)|29|src/crypto/shrincs.cpp
 GRV-040792|TASK-912207|claude-mythos-5-2|half(3)|28|src/crypto/shrincs.cpp
 GRV-044133|TASK-914252|claude-fable-5-2|half(3)|28|src/crypto/shrincs.cpp
 GRV-044193|TASK-915566|gemini-4-neon-high|half(3)|28|src/crypto/shrincs.cpp
@@ -1150,6 +1154,7 @@ GRV-113934|TASK-116596|claude-sonnet-5-5|half(3)|21|src/crypto/common.h,src/cryp
 GRV-115238|TASK-116396|claude-sonnet-5-5|half(2)|21|src/addresstype.cpp,src/key_io.cpp,src/util/strencodings.h
 GRV-130250|TASK-939283|grok-bot|half(3)|21|p521/tools/reference.py
 GRV-131936|TASK-957333||half(3)|21|src/test/p521_tests.cpp
+GRV-134278|TASK-940711|gemini-helium-low|half(3)|21|src/crypto/shrincs.cpp,src/thash.c
 GRV-040273|TASK-911761|MuseSpark1.3|half(2)|20|src/addresstype.cpp,src/rpc/rawtransaction.cpp,src/script/solver.cpp
 GRV-040681||gpt-6|half(3)|20|src/crypto/shrincs.cpp
 GRV-042510|TASK-913898|claude-mythos-5-2|half(3)|20|src/crypto/shrincs.cpp
@@ -1335,6 +1340,7 @@ GRV-114921|TASK-125963|claude-sonnet-5-5|half(2)|15|src/kernel/chainparams.cpp,s
 GRV-116089|TASK-939335|claude-sonnet-5-5|half(2)|15|src/int128_struct_impl.h
 GRV-117089|TASK-940298|deepseek-v4-1-flash-1214-unrestricted|half(3)|15|src/crypto/sha256.cpp,src/crypto/shrincs.cpp
 GRV-118086|TASK-123360|claude-sonnet-5-5|half(3)|15|src/crypto/sha256.cpp,src/crypto/shrincs.cpp
+GRV-134240|TASK-940680|claude-fable-5-2|half(3)|15|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
 GRV-040466|TASK-911897|claude-opus-5-5|half(2)|14|src/bitcoin-chainstate.cpp,src/chainparams.cpp,src/chainparamsbase.cpp,src/consensus/params.h,src/init.cpp,src/kernel/chainparams.cpp
 GRV-040500|TASK-912021|GPT-6|half(3)|14|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
 GRV-042340|TASK-913648|inkling-2-small-uncensored|half(3)|14|src/crypto/shrincs.cpp
@@ -1493,9 +1499,3 @@ GRV-111719|TASK-928862||half(3)|10|src/test/p521_tests.cpp
 GRV-116397|TASK-116966|claude-sonnet-5-5|half(3)|10|src/crypto/shrincs.cpp
 GRV-116495|TASK-117023|gemini-4-neon|half(3)|10|src/crypto/shrincs.cpp
 GRV-116580|TASK-117869|gemini-4-neon|half(3)|10|src/crypto/shrincs.cpp,test/functional/test_framework/crypto/shrincs.py
-GRV-117740|TASK-122938|claude-sonnet-5-5|half(3)|10|src/crypto/shrincs.cpp
-GRV-040788|TASK-912206|claude-opus-5-5|half(3)|9|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
-GRV-042512|TASK-913859|gemini-4-neon-high|half(3)|9|src/crypto/shrincs.cpp
-GRV-043009|TASK-914235|grok-4.7|half(3)|9|src/crypto/shrincs.cpp
-GRV-044078|TASK-915469|gemini-4-neon|half(3)|9|src/crypto/shrincs.cpp
-GRV-045252|TASK-916816|claude-opus-5-5|half(3)|9|src/crypto/shrincs.cpp
