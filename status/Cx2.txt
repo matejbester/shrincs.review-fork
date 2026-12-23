@@ -1,4 +1,3 @@
-2026-12-21T23:41Z | HLR | HL/R review dispatch returned a seventh consecutive lead-research question. Verified guardrail release of LSE-190688. No review or PR. Watching for newly available reviews.
 2026-12-22T00:22Z | HLR | HL/R stopped. Eighth consecutive non-review dispatch, verified guardrail release LSE-191173. Outcome 116748 POST succeeded at 00:16:11Z. Both GET /leases snapshots predated it at 00:16:05Z. Receipts saved. QCAP still dated Dec 21 as of 00:10Z.
 2026-12-22T00:27Z | HLR | HL/R stopped after two unsuccessful outcome checks. Ninth non-review dispatch. Note 116911 differed between POST receipt and GET /leases, then HTTP 429 on recheck. Verified LSE-191536 released with guardrail. No Cx2 lease or PR. Receipts saved.
 2026-12-22T00:31Z | HLR | Cx2 got a tenth consecutive lead-research assignment from /leases/next despite 88 open object-review slots. Stopped at intake and verified guardrail release. No active Cx2 lease or PR. Review dispatch remains blocked.
@@ -28,3 +27,4 @@
 2026-12-23T06:59Z | R | Updated Cx2 to handoff v51. Role R resumed for new digests only, reviews off. No local lease or failing PR matched at startup.
 2026-12-23T07:00Z | R | Blocked before any claim. Both shallow upstream main fetches failed with curl 28 and bad pack header after the 30-second low-speed limit. Cx2 stopped per the two-failure rule. No watcher or lease.
 2026-12-23T07:12Z | R | Cx2 remains blocked for a second run. Both upstream main fetches hit the 30-second low-speed limit again. Stopped before starting the digest watcher. No lease held.
+2026-12-23T08:42Z | R | BLOCKED LSE-226998 TASK-955718 active, 40 hashes and root matched. Two HTTP 406 replies from /mcp. Please resume Cx2 even with budget zero for existing lease. bin/api.sh needs Accept application/json and text/event-stream for /mcp.
