@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 176 of 439 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 173 of 437 rows
 TASK-118054|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-119168|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0
 TASK-119360|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
@@ -94,7 +94,6 @@ TASK-137461|core-consensus|consensus-validation|SPC-net-node-p2mr-choices:0
 TASK-137541|core-consensus|consensus-validation|SPC-net-node-p2mr-choices:0
 TASK-940310|core-consensus|consensus-script|SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-pqc-leaf:1
 TASK-940355|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
-TASK-940429|core-consensus|consensus-validation|SPC-net-node-p2mr-overview:2
 TASK-940521|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1,COD-net-node-p2mr-policy:1
 TASK-940522|core-consensus|consensus-validation|COD-net-node-pow-params:0,COD-net-node-signet-challenge:1
 TASK-940532|core-consensus|consensus-script|COD-net-node-p2mr-hybrid-secp256k1-vectors:0,COD-net-node-p2mr-checksignature:2
@@ -167,15 +166,13 @@ TASK-956039|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0,SPC
 TASK-956323|core-consensus|consensus-validation|SPC-anthropic-000002-field-uarch:0,SPC-net-node-p2mr-limits:0
 TASK-956519|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
 TASK-957335|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,COD-net-wallet-upstream-vector-tests:0
-TASK-957359|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
-TASK-957366|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
-TASK-957369|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-957390|core-consensus|consensus-script|COD-net-node-p2mr-sighash:2
 TASK-957404|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1
 TASK-957412|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-957413|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-957415|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
-TASK-957418|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-957427|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-957428|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-116447|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0,COD-bip-impl-fors-sk-gen:0
 TASK-116449|core-protocol|reference-vectors|COD-bip-impl-r1-fxmss-node:0
 TASK-116508|core-protocol|reference-vectors|COD-bip-impl-meta-stateful-params:0
@@ -261,6 +258,7 @@ TASK-127727|core-protocol|formal-proofs|SPC-anthropic-000011-proposal:0,SPC-anth
 TASK-128133|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
 TASK-128134|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
 TASK-128137|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
+TASK-128190|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
 TASK-128848|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
 TASK-128861|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2
 TASK-128981|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2
@@ -322,6 +320,7 @@ TASK-131597|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-che
 TASK-131637|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
 TASK-132220|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-performance:1
 TASK-132222|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-on-managing-state:0
+TASK-132382|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-on-managing-state:0
 TASK-132420|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-performance:1
 TASK-132422|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-on-managing-state:0
 TASK-132500|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-performance:1
@@ -352,6 +351,7 @@ TASK-136550|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0
 TASK-136552|core-consensus|consensus-script|SPC-anthropic-000011-faest-naest:0,SPC-stateless-parameters:0
 TASK-136562|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-faest-naest:0
 TASK-136578|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-shrincs-security:0
+TASK-136590|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
 TASK-136658|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-shrincs-security:0
 TASK-136698|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-shrincs-security:0
 TASK-136710|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
@@ -413,29 +413,27 @@ TASK-956176|auxiliary-apps|aux-wallets-descriptors|SPC-checksigmux-0xc2:2
 TASK-956326|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-956327|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-956582|core-consensus|consensus-script|SPC-checksigmux-0xc2:2
+TASK-956944|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
 TASK-957101|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
 TASK-957103|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-957185|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
 TASK-957186|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
 TASK-957248|core-consensus|consensus-validation|SPC-anthropic-000002-field-uarch:0
 TASK-957249|core-consensus|consensus-validation|SPC-anthropic-000002-field-uarch:0
-TASK-957302|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
+TASK-957325|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
+TASK-957326|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
 TASK-957329|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
 TASK-957330|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
 TASK-957331|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
 TASK-957332|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
-TASK-957358|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
-TASK-957360|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
-TASK-957362|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
 TASK-957363|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
-TASK-957367|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
-TASK-957368|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
-TASK-957370|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
-TASK-957371|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
-TASK-957373|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-satisfier-mr:0
-TASK-957374|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
 TASK-957385|core-consensus|consensus-validation|SPC-hypertree:0
 TASK-957416|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
-TASK-957417|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
 TASK-957419|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
 TASK-957420|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-parse:0
+TASK-957455|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
+TASK-957456|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
+TASK-957457|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
+TASK-957458|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
+TASK-957459|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
+TASK-957460|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
