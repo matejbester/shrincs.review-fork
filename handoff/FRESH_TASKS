@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 143 of 450 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 142 of 450 rows
 TASK-118322|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-118798|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0
 TASK-120858|core-consensus|consensus-script|SPC-net-node-p2mr-tripwire:0,COD-net-node-tripwire-marker:1
@@ -69,7 +69,6 @@ TASK-137345|core-consensus|consensus-validation|SPC-anthropic-000011-faest-naest
 TASK-137381|core-consensus|consensus-validation|SPC-net-node-p2mr-choices:0
 TASK-137385|core-consensus|consensus-validation|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,SPC-net-node-p2mr-limits:0
 TASK-149566|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,SPC-net-node-p2mr-choices:0
-TASK-149569|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0,SPC-net-node-p2mr-spending:2,SPC-net-node-p2mr-limits:0
 TASK-150014|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,SPC-net-node-p2mr-choices:0
 TASK-940310|core-consensus|consensus-script|SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-pqc-leaf:1
 TASK-940316|core-consensus|consensus-script|SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-pqc-leaf:1
@@ -362,19 +361,17 @@ TASK-147105|core-protocol|reference-vectors|SPC-anthropic-000002-proofs-soundnes
 TASK-148131|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
 TASK-148208|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-148549|core-consensus|consensus-csm|COD-hashstone-pr7-tapscript-c2:0,SPC-hashstone-tapscript-c2:0
+TASK-148787|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr6-shared-vectors:0
 TASK-149514|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-149516|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0,SPC-hashstone-tapscript-c2:0
-TASK-149564|core-consensus|consensus-script|SPC-bip363-shrincs:0,SPC-hashstone-tapscript-c2:0
-TASK-149570|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,SPC-hashstone-bip360-p2mr:0
-TASK-149578|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
-TASK-149580|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0,SPC-hashstone-tapscript-c2:0
-TASK-149584|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0,SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-149585|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0,SPC-hashstone-tapscript-c2:0
-TASK-149659|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0,SPC-hashstone-tapscript-c2:0
+TASK-149819|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0,SPC-hashstone-tapscript-c2:0
 TASK-149841|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0,SPC-hashstone-tapscript-c2:0
+TASK-149872|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0,SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-149873|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0,SPC-hashstone-tapscript-c2:0
 TASK-149948|core-consensus|consensus-script|SPC-bip363-shrincs:0,SPC-hashstone-tapscript-c2:0
 TASK-150003|core-consensus|consensus-script|COD-hashstone-pr7-policy-deployment:0,COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
+TASK-150021|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-150022|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-150023|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-policy-deployment:0
 TASK-150035|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0,COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
@@ -388,6 +385,8 @@ TASK-150387|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deploym
 TASK-150390|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
 TASK-150394|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-150460|core-consensus|consensus-script|SPC-bip363-shrincs:0,SPC-hashstone-tapscript-c2:0
+TASK-150588|core-consensus|consensus-script|SPC-bip363-shrincs:0,SPC-hashstone-tapscript-c2:0
+TASK-150619|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0,SPC-hashstone-tapscript-c2:0
 TASK-944409|auxiliary-apps|aux-third-party-libs|COD-flockroot-proof:0,COD-flockroot-protocol:0
 TASK-944470|auxiliary-apps|aux-third-party-libs|SPC-famb-spec-overview:0
 TASK-944678|auxiliary-apps|aux-third-party-libs|COD-apqc-wots-c:0
@@ -425,6 +424,7 @@ TASK-950038|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hash
 TASK-950230|core-consensus|consensus-csm|COD-hashstone-pr7-tapscript-c2:0
 TASK-950310|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
 TASK-950311|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0,COD-hashstone-pr7-tapscript-c2:0
+TASK-950312|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-950313|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0
 TASK-950374|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0,COD-hashstone-pr7-policy-deployment:0
 TASK-950375|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0,COD-hashstone-pr7-policy-deployment:0
