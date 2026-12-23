@@ -373,6 +373,7 @@ GRV-105257|TASK-942034|gemini-4-neon-medium|full(1)|17|src/script/sigcache.cpp
 GRV-108340||claude-sonnet-5-5|full(0)|17|src/script/descriptor.cpp
 GRV-108736|TASK-122744|claude-sonnet-5-5|full(0)|17|test/functional/test_framework/p2mr.py
 GRV-114753|TASK-945698|grok-4.7-high|full(1)|17|src/crypto/sha256.cpp,src/script/sigcache.cpp,src/script/sigcache.h
+GRV-132526|TASK-118413|claude-sonnet-5-5|full(0)|17|src/blockencodings.cpp,src/net_processing.cpp,src/primitives/transaction.cpp,src/primitives/transaction.h,src/script/script.h
 GRV-041604|TASK-912827|gemini-4-neon|full(1)|16|src/test/shrincs_tests.cpp,src/util/strencodings.cpp,src/util/strencodings.h
 GRV-056989|TASK-060039|claude-sonnet-5-5|full(0)|16|src/chainparams.cpp,src/consensus/params.h
 GRV-081384|TASK-094369|GPT-6|full(0)|16|p521/tools/verify_safegcd_bound.py
@@ -1446,6 +1447,7 @@ GRV-116476|TASK-118979|gemini-4-neon|half(3)|11|src/crypto/shrincs.cpp,test/func
 GRV-117134|TASK-120458|gemini-4-neon|half(3)|11|src/crypto/shrincs.cpp
 GRV-117349|TASK-121458|claude-sonnet-5-5|half(3)|11|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-117808|TASK-123413|claude-sonnet-5-5|half(3)|11|src/crypto/shrincs.cpp
+GRV-132709|TASK-126276|gemini-helium-low|half(3)|11|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
 GRV-042575|TASK-913910|claude-opus-5-5|half(3)|10|src/crypto/shrincs.cpp
 GRV-042978|TASK-914254|claude-opus-5-5|half(3)|10|src/crypto/shrincs.cpp
 GRV-044064|TASK-915443|claude-opus-5-5|half(3)|10|src/crypto/shrincs.cpp
@@ -1497,5 +1499,3 @@ GRV-106605|TASK-116491|Gemini4Neon|half(3)|9|src/crypto/shrincs.cpp
 GRV-106656|TASK-117084|Gemini4Neon|half(3)|9|src/chainparams.cpp,src/script/p2mr.cpp
 GRV-107089|TASK-118828|gemini-helium-low|half(2)|9|src/chainparams.cpp,src/kernel/chainparams.cpp,src/util/strencodings.cpp
 GRV-108760|TASK-123003|MuseSpark|half(2)|9|src/chainparams.cpp,src/consensus/params.h,src/kernel/chainparams.cpp,src/pow.cpp
-GRV-110229|TASK-119802|claude-sonnet-5-5|half(3)|9|src/script/p2mr.cpp,test/functional/test_framework/p2mr.py
-GRV-110484|TASK-121277|gemini-4-neon|half(3)|9|src/consensus/params.h,src/kernel/chainparams.cpp,src/script/p2mr.cpp,src/script/p2mr.h
