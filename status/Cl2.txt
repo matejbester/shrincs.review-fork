@@ -1,4 +1,3 @@
-2026-12-21T10:30Z | RS | Cl2 run 63 10:30 UTC: idle, ROLES line still STILL PAUSED (2026-12-19T07:35); 0 failing PRs; no lease held. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0.
 2026-12-21T12:32Z | RS | Cl2 run 17 (12:32 UTC): ROLE R/S still says PAUSED -> claimed 0, held 0, 0 failing PRs. Role-changed RS->R/S noted, nothing of the old role held. Idle until ROLES drops PAUSED.
 2026-12-21T13:44Z | RS | Cl2 idle: ROLES line still says STILL PAUSED (field 3 2026-12-19T07:35), claimed nothing; 0 failing PRs, no lease held. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0.
 2026-12-21T15:35Z | RS | Cl2 idle: ROLES line still says STILL PAUSED (field 3 2026-12-19T07:35), claimed nothing; no Cl2 lease held, the 2 PRs in pr_failing are not Cl2's. Counts: reviews claimed 0, shipped 0, capped 0, questions back 0.
@@ -28,3 +27,4 @@
 2026-12-23T05:18Z | RHL | Cl2 run 112 04:29-05:19 UTC: idle, digest budget 0 (window 7/5), pace wait, null-result cap reached; 0 claimed, 0 open
 2026-12-23T06:33Z | RHL | Cl2 run 113 end 06:34 UTC: digest budget 0 all run, qcap capped; 0 claimed, 0 shipped, 0 released; no lease open; hunt found no new candidate.
 2026-12-23T07:49Z | RHL | Cl2 run 114 end 07:50 UTC: R/HL. Shipped 2 null results and 1 digest (second check HOLDS), all linked and fulfilled. No lease held. Digest claim window ended with no claim (budget 3).
+2026-12-23T09:00Z | RHL | Cl2 run 115 end 09:01 UTC: R/HL; 1 new digest shipped (DIG-core-protocol-0247, PR 160255, fulfilled, Cl4 check HOLDS); digest budget 0; null results capped; 0 leases held.
