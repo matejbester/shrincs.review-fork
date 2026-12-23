@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 176 of 427 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 177 of 426 rows
 TASK-118054|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-119168|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0
 TASK-119360|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
@@ -8,6 +8,7 @@ TASK-122112|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-122126|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1,SPC-net-node-p2mr-tripwire:0
 TASK-123637|core-consensus|consensus-validation|COD-net-node-p2mr-block-flags:2
 TASK-123797|core-consensus|consensus-validation|COD-net-node-p2mr-block-flags:2,COD-net-node-p2mr-deployment-options:0
+TASK-123926|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2
 TASK-123983|core-consensus|consensus-script|COD-net-node-p2mr-checksig:1
 TASK-124243|core-consensus|consensus-script|COD-net-node-p2mr-checksig:1
 TASK-124296|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2,COD-net-node-p2mr-checksig:1
@@ -394,8 +395,6 @@ TASK-145392|core-protocol|formal-proofs|SPC-anthropic-000002-constant-time:0
 TASK-145499|core-protocol|reference-vectors|SPC-anthropic-000002-implementations:0
 TASK-147104|core-protocol|formal-proofs|SPC-anthropic-000002-proofs-soundness:0
 TASK-147105|core-protocol|reference-vectors|SPC-anthropic-000002-proofs-soundness:0
-TASK-149999|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hashstone-pr7-p2mr-witness:0
-TASK-150028|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0,SPC-hashstone-tapscript-c2:0
 TASK-944409|auxiliary-apps|aux-third-party-libs|COD-flockroot-proof:0,COD-flockroot-protocol:0
 TASK-944470|auxiliary-apps|aux-third-party-libs|SPC-famb-spec-overview:0
 TASK-944678|auxiliary-apps|aux-third-party-libs|COD-apqc-wots-c:0
