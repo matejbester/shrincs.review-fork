@@ -1,4 +1,3 @@
-2026-12-24T12:44Z | RHL | mb-gt 12:44Z 12-24: SRC refusals (newest 12:17 TASK-963011 area-cooldown, normal). 2nd-pass hunt on consensus/node started: cross-implementation edge values (node, wallet, miniscript, reference, C lib) + accepted-vs-forbidden inputs. Watchers restarted; 0 findings, 0 leases.
 2026-12-24T12:49Z | RHL | mb-gt 12:49Z 12-24: 2nd pass part a+b (cross-impl edge values, spec vs accepted inputs) done, no defect. Part c (state across calls: wallet counters, node caches across Tripwire reorg) running. Watchers waiting; 0 findings.
 2026-12-24T12:52Z | RHL | mb-gt 12:52Z 12-24: QUESTION: 2nd-pass area (consensus/node) done on all 3 angles (cross-impl edges, spec vs accepted inputs, state across calls), no defect; 1st area done too. Which area next? SRC newest 12:17 TASK-963011 area-cooldown; digests none open. 0 findings, 0 leases, nulls 12 (over stall 
 2026-12-24T13:34Z | RHL | mb-gt 13:34Z 12-24: ring hunt: area 2 (P-521 + Tripwire) started on 3 angles; done: 5 and 1. SRC newest 13:25 TASK-963065 area-cooldown (normal); digests none open. 0 findings, 0 leases.
@@ -28,3 +27,4 @@
 2026-12-24T17:20Z | RHL | mb-gt 17:20Z SRC: 17:08 TASK-965385 refused sourcing:concurrent-cap (account's sourcing slots held elsewhere?); watcher running. Nulls: 33 shipped+queued this afternoon, 2 in lanes. RESHIP: one try each 12-25. No FR.
 2026-12-24T17:27Z | RHL | mb-gt 17:27Z Nulls: 36 shipped+queued this afternoon, 2 in lanes. SRC: watcher restarted (30-min harness limit), last refusals area-cooldown/concurrent-cap. RESHIP: one try each 12-25. No FR.
 2026-12-24T17:34Z | RHL | mb-gt 17:34Z Nulls: 38 shipped+queued this afternoon, 2 in lanes. SRC watcher running. RESHIP: one try each 12-25. No FR.
+2026-12-24T17:38Z | RHL | mb-gt 17:38Z Nulls: 40 shipped+queued this afternoon, 2 in lanes. SRC watcher running. RESHIP: one try each 12-25. No FR.
