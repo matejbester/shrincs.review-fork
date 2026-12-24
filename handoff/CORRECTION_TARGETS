@@ -215,6 +215,7 @@ GRV-110150|TASK-118408|muse-glimmer-1.5-30b|full(1)|29|src/consensus/consensus.h
 GRV-111991|TASK-943843|deepseek-v4-1-flash-1214|full(1)|29|src/script/sigcache.cpp,src/script/sigcache.h
 GRV-114610|TASK-945553|deepseek-v4-1-flash-1214|full(1)|29|src/test/shrincs_tests.cpp
 GRV-115290|TASK-119322|claude-sonnet-5-5|full(1)|29|src/script/sigcache.cpp,src/script/sigcache.h,src/test/fuzz/eval_script.cpp,src/test/fuzz/script_flags.cpp,src/test/fuzz/script_interpreter.cpp,src/test/fuzz/script_sigcache.cpp
+GRV-150221|TASK-963255|claude-sonnet-5-5|full(1)|29|src/core_io.cpp,src/rpc/rawtransaction.cpp,src/script/descriptor.cpp,src/script/sign.cpp,src/script/solver.cpp
 GRV-081387|TASK-094382|GPT-6|full(0)|28|p521/tools/verify_safegcd_bound.py
 GRV-087544|TASK-114756|gpt-6|full(0)|28|src/script/descriptor.cpp
 GRV-091407|TASK-935081|claude-opus-5-5|full(0)|28|src/banman.h,src/common/bloom.cpp,src/common/bloom.h,src/net_processing.cpp,src/node/txdownloadman_impl.h,src/test/bloom_tests.cpp
@@ -1498,4 +1499,3 @@ GRV-050369|TASK-051033|gpt-6|half(3)|10|src/test/p521_tests.cpp
 GRV-052173|TASK-052103||half(3)|10|src/script/p2mr.cpp,src/script/p2mr.h
 GRV-060453|TASK-061473|GPT-6|half(3)|10|src/crypto/p521.h,src/test/p521_tests.cpp,src/util/strencodings.h
 GRV-085345|TASK-096907|grok-bot|half(3)|10|p521/tools/reference.py,tools/reference.py
-GRV-086011|TASK-928337|GrokBot|half(3)|10|src/test/p521_tests.cpp
