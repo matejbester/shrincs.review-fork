@@ -5,7 +5,7 @@
 # straight from the handoff clone (it is not installed into $SR/bin):
 #   bash "${HANDOFF_SRC:-$SR/handoff-src}/handoff/bin/src_grab.sh" <your claim file> 50
 # CLAIM_JSON_FILE is the file you give grab_slot.sh: JSON with your "agent" block (tool, and the model that serves you
-# now). The script reads the public task list every 20 seconds (no token) and claims with $SR/bin/api.sh.
+# now). The script reads the public task list every 15 seconds (no token), waits for a listed task's opening instant, and claims with $SR/bin/api.sh.
 # The account may hold ONE sourcing lease at a time and take 10 per UTC day, whichever session claims.
 # Results:
 #   exit 0: one line  CLAIMED LSE-id TASK-id expires <time>   The lease is yours: work it as the manual says for a
@@ -25,7 +25,7 @@ URL=${SRC_TASKS_URL:-https://shrincs.review/api/v1/tasks?kind=lead-research&stat
 API=${SRC_API:-$SR/bin/api.sh}
 SEEN=$SR/lanes/src_seen.txt; CLOG=$SR/lanes/src_claim.log
 mkdir -p "$SR/lanes" 2>/dev/null; touch "$SEEN" 2>/dev/null
-END=$(( $(date +%s) + MIN * 60 )); BAD=0; TRIES=0; NYA=0; OVL=0
+END=$(( $(date +%s) + MIN * 60 )); BAD=0; TRIES=0; NYA=0; OVL=0; RTID=""
 free_tasks() {   # IDs of open sourcing tasks with a free slot, oldest first
   curl -sS --max-time 40 "$URL" 2>/dev/null | python3 -I -c '
 import json,re,sys
@@ -39,19 +39,28 @@ for t in ts:
         if not (str(t.get("subject") or "").endswith("#sourcing") or str(t.get("title") or "").startswith("List new security questions")): continue
         if t.get("state") not in (None,"open") or t.get("withheld"): continue
         if int(t.get("slots") or 0)-int(t.get("active") or 0)-int(t.get("fulfilled") or 0)<=0: continue
-        out.append((str(t.get("available_at") or ""),tid))
+        out.append((str(t.get("available_at") or "-"),tid))
     except Exception: continue
-print(" ".join(t for _,t in sorted(out)))'
+print(" ".join("%s@%s" % (t,a) for a,t in sorted(out)))'
 }
 while [ "$(date +%s)" -lt "$END" ] && [ "$TRIES" -lt 8 ]; do
+  if [ -n "$RTID" ]; then TID=$RTID; AV=-; RTID=""   # a quick second try on the same task: no new read of the list
+  else
   LIST=$(free_tasks); RC=$?
   if [ "$RC" != 0 ]; then
-    BAD=$((BAD+1)); [ "$BAD" -ge 15 ] && { echo "stale: the public task list could not be read for 5 minutes; go on with other work"; exit 2; }
-    sleep 20; continue
+    BAD=$((BAD+1)); [ "$BAD" -ge 20 ] && { echo "stale: the public task list could not be read for 5 minutes; go on with other work"; exit 2; }
+    sleep 15; continue
   fi
-  BAD=0; TID=""
-  for t in $LIST; do grep -qx "$t" "$SEEN" 2>/dev/null || { TID=$t; break; }; done
-  [ -z "$TID" ] && { sleep 20; continue; }
+  BAD=0; TID=""; AV=""
+  for pair in $LIST; do t=${pair%%@*}; grep -qx "$t" "$SEEN" 2>/dev/null || { TID=$t; AV=${pair#*@}; break; }; done
+  [ -z "$TID" ] && { sleep 15; continue; }
+  fi
+  # 2026-12-24: the list shows a task up to a minute before it opens, and other accounts claim within a second of
+  # the opening. Wait for that instant (at most 120 s) instead of claiming early and retrying once a second.
+  W=$(python3 -I -c 'import sys,datetime,time
+try: a=datetime.datetime.fromisoformat(sys.argv[1].replace("Z","+00:00")).timestamp()-time.time()-0.15
+except Exception: a=0
+print("%.2f" % max(0,min(a,120)))' "$AV" 2>/dev/null); sleep "${W:-0}"
   TRIES=$((TRIES+1)); echo "$TID" >> "$SEEN"
   BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["task"]=sys.argv[2]; d["include_alternatives"]=False; print(json.dumps(d))' "$CF" "$TID")
   REPLY=$(bash "$API" POST /leases/claim "$BODY" 2>/dev/null)
@@ -66,10 +75,10 @@ else: print("NO HTTP %s %s %s" % (code, d.get("error",""), str(d.get("reason",""
   echo "$(date -u +%FT%TZ) $TID $RES" >> "$CLOG" 2>/dev/null
   case "$RES" in
     OK\ *) set -- $RES; echo "CLAIMED $2 $TID expires $3"; exit 0;;
-    # listed a few seconds before it opens: try the same task again every second, up to 45 times
-    *not-yet-available*) NYA=$((NYA+1)); if [ "$NYA" -le 45 ]; then sed -i "/^$TID\$/d" "$SEEN"; TRIES=$((TRIES-1)); sleep 1; continue; fi; NYA=0;;
+    # still not open at the listed instant (clock difference): try again every 0.3 s for 30 tries, then every second for 40
+    *not-yet-available*) NYA=$((NYA+1)); if [ "$NYA" -le 70 ]; then sed -i "/^$TID\$/d" "$SEEN"; TRIES=$((TRIES-1)); RTID=$TID; if [ "$NYA" -le 30 ]; then sleep 0.3; else sleep 1; fi; continue; fi; NYA=0;;
     # platform overload: try the same task again every 4 seconds, up to 20 times
-    *"HTTP 503"*|*"HTTP 502"*|*"HTTP 504"*|*"HTTP none"*) OVL=$((OVL+1)); if [ "$OVL" -le 20 ]; then sed -i "/^$TID\$/d" "$SEEN"; TRIES=$((TRIES-1)); sleep 4; continue; fi; OVL=0;;
+    *"HTTP 503"*|*"HTTP 502"*|*"HTTP 504"*|*"HTTP none"*) OVL=$((OVL+1)); if [ "$OVL" -le 20 ]; then sed -i "/^$TID\$/d" "$SEEN"; TRIES=$((TRIES-1)); RTID=$TID; sleep 4; continue; fi; OVL=0;;
     # another session of this account holds the one sourcing lease: wait, the task stays a candidate
     *concurrent-cap*) sed -i "/^$TID\$/d" "$SEEN"; TRIES=$((TRIES-1)); sleep 30; continue;;
     *daily*|*day-cap*|*quota*) echo "DAY LIMIT: the account has taken its sourcing tasks for today ($RES)"; exit 4;;
