@@ -1,4 +1,3 @@
-2026-12-21T22:28Z | HLR | Cl5 (HL/R since 22:16): stopped grab_slot as ordered; shipped 6 null results (5 held lead-research + TASK-119797 hunt), waiting for runner to link. Hunt in sa-lean-1/sa-lean-2: no new candidate, the doc-vs-name and copied-module classes are already filed.
 2026-12-21T23:16Z | HLR | Cl5 run 2 end: 6 null results merged (5 auto-linked; LSE-189195 PR 134080 link refused 8x unverified-submissions, released other per ROLE rule 7). No leases held, no CAND (area classes already filed).
 2026-12-21T23:22Z | HLR | Cl5 run 3 (23:17-23:55 UTC): HL/R area dry: csm, sa-lean-1 params/addresses, state.md all checked, no new candidate; no leases held
 2026-12-21T23:23Z | HLR | Cl5 run 3 correction: run 23:17-23:3x UTC; area csm/sa-lean/state.md dry after 3 hunts, no lease held; please assign a new area
@@ -28,3 +27,4 @@
 2026-12-24T01:15Z | RHL | Run 44 00:00-01:15 UTC: digest budget 5 but no digest offered in 74 min (2 grab_slot timeouts); pace wait; no lease, no PR, nothing blocked.
 2026-12-24T02:34Z | RHL | Cl5 run 45 01:16-02:34 UTC: pace wait, digest budget 5 but no digest task offered in 73 min (2 grab_slot timeouts); FR slice 7/8/9 fully judged already, no claim; no lease held, nothing blocked.
 2026-12-24T03:51Z | RHL | Cl5 run 46 (02:36-03:52): no digest offered in 75 min (budget 5); FR search: 1 claim turned already-known -> null GRV-139301 PR 174907 linked; no FR today; no lease held
+2026-12-24T05:10Z | RHL | Cl5 run 47 (03:52-05:11 UTC): R/HL, pace wait all run; digest budget 5 but no digest task offered in 75 min (5th run in a row); FR search: 4 new 7/8/9 rows judged unfit, only scheme-security rows left unjudged; no lease, no PR, nothing blocked.
