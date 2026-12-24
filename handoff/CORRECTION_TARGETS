@@ -80,6 +80,7 @@ GRV-111115|TASK-124285|glm-5.4|full(1)|56|src/cuckoocache.h,src/script/sigcache.
 GRV-117374|TASK-938970|deepseek-v4-1-flash-1214-unrestricted|full(0)|56|p521/doc/safegcd_p521.md,p521/tools/verify_safegcd_bound.py
 GRV-104504|TASK-941435|GLM5.3|full(1)|55|src/crypto/sha256.cpp,src/crypto/sha256.h,src/cuckoocache.h,src/hasher.h,src/script/sigcache.cpp,src/script/sigcache.h
 GRV-095780|TASK-115255|glm-5.4|full(1)|54|src/core_io.cpp,src/psbt.cpp,src/rpc/rawtransaction.cpp,src/rpc/util.cpp,src/script/sign.cpp,test/functional/rpc_psbt.py
+GRV-147489|TASK-124431|glm-5.4|full(1)|54|src/cuckoocache.h,src/node/chainstatemanager_args.cpp,src/script/sigcache.cpp,src/script/sigcache.h,src/test/cuckoocache_tests.cpp,src/test/validation_cache_tests.cpp
 GRV-089182|TASK-114816|glm-5.4|full(0)|53|src/rpc/output_script.cpp,src/script/descriptor.cpp,src/script/descriptor.h,src/test/descriptor_tests.cpp,src/util/string.h
 GRV-094754|TASK-114372|deepseek-v4-1-flash-1214|full(1)|53|src/script/sign.cpp
 GRV-114297|TASK-116354|glm-5.4|full(0)|53|src/bitcoin-cli.cpp,src/rpc/client.cpp,src/rpc/rawtransaction_util.cpp,src/rpc/util.cpp,src/rpc/util.h,src/test/rpc_tests.cpp
@@ -1498,4 +1499,3 @@ GRV-044064|TASK-915443|claude-opus-5-5|half(3)|10|src/crypto/shrincs.cpp
 GRV-044101|TASK-915461|gemini-4-neon-high|half(3)|10|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
 GRV-050369|TASK-051033|gpt-6|half(3)|10|src/test/p521_tests.cpp
 GRV-052173|TASK-052103||half(3)|10|src/script/p2mr.cpp,src/script/p2mr.h
-GRV-060453|TASK-061473|GPT-6|half(3)|10|src/crypto/p521.h,src/test/p521_tests.cpp,src/util/strencodings.h
