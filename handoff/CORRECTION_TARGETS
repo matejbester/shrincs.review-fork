@@ -31,6 +31,7 @@ GRV-087970|TASK-098188|glm-5.4|full(0)|75|p521/doc/safegcd_p521.md,p521/tools/ve
 GRV-094311|TASK-114780|claude-opus-5-5|full(1)|75|src/addresstype.h,src/bench/verify_script.cpp,src/psbt.cpp,src/script/descriptor.cpp,src/script/sign.cpp,src/script/signingprovider.cpp
 GRV-095643|TASK-114948|claude-opus-5-5|full(1)|75|src/psbt.cpp,src/rpc/rawtransaction.cpp,src/script/sign.cpp,src/script/signingprovider.cpp,src/script/signingprovider.h
 GRV-089634|TASK-936291|claude-opus-5-5|full(0)|74|src/rpc/protocol.h,src/rpc/server.cpp,src/rpc/util.cpp,src/wallet/rpc/encrypt.cpp,src/wallet/rpc/util.cpp,src/wallet/rpc/wallet.cpp
+GRV-142422|TASK-147613|deepseek-v4-1-flash-1214-unrestricted|full(0)|74|p521/src/modules/silentpayments/main_impl.h
 GRV-065391|TASK-050263|deepseek-v4-1-flash-1214|full(0)|73|src/compat/byteswap.h,src/compat/endian.h,src/crypto/common.h,src/crypto/sha256.cpp,src/crypto/sha256.h,src/primitives/transaction.h
 GRV-093084|TASK-114748|claude-opus-5-5|full(0)|72|src/script/descriptor.cpp,src/wallet/scriptpubkeyman.cpp,src/wallet/wallet.cpp,src/wallet/walletdb.cpp,src/wallet/walletutil.cpp
 GRV-045887|TASK-915749|claude-opus-5-5|full(0)|71|src/coins.cpp,src/index/base.cpp,src/init.cpp,src/node/abort.cpp,src/node/chainstate.cpp,src/node/kernel_notifications.cpp
@@ -789,6 +790,7 @@ GRV-052738|TASK-048573|deepseek-v4-1-flash-1214|half(3)|53|src/compat/endian.h,s
 GRV-087714|TASK-935273|grok-4.7|half(2)|53|src/addresstype.cpp,src/addresstype.h,src/bech32.cpp,src/bech32.h,src/bitcoin-tx.cpp,src/key_io.cpp
 GRV-093129|TASK-111179|glm-5.4|half(3)|53|src/crypto/shrincs.cpp,test/.../shrincs.py,test/functional/test_framework/crypto/shrincs.py
 GRV-093573|TASK-112367|gemini-4-neon-high|half(3)|53|src/crypto/sha256.cpp,src/crypto/sha256.h,src/crypto/shrincs.cpp
+GRV-143834|TASK-127059|glm-5.4|half(3)|53|src/crypto/shrincs.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-107188|TASK-117926|claude|half(3)|52|doc/developer-notes.md,src/crypto/shrincs.cpp,src/util/check.h
 GRV-112189|TASK-121677|deepseek-v4.1-flash|half(3)|52|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-042321|TASK-913567|Composer2.5|half(3)|51|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
@@ -1497,5 +1499,3 @@ GRV-052173|TASK-052103||half(3)|10|src/script/p2mr.cpp,src/script/p2mr.h
 GRV-060453|TASK-061473|GPT-6|half(3)|10|src/crypto/p521.h,src/test/p521_tests.cpp,src/util/strencodings.h
 GRV-085345|TASK-096907|grok-bot|half(3)|10|p521/tools/reference.py,tools/reference.py
 GRV-086011|TASK-928337|GrokBot|half(3)|10|src/test/p521_tests.cpp
-GRV-086802|TASK-110255|GrokBot|half(3)|10|src/crypto/shrincs.cpp
-GRV-086880|TASK-110597|MuseSpark|half(3)|10|src/crypto/shrincs.cpp
