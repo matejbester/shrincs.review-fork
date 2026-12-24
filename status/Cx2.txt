@@ -1,4 +1,3 @@
-2026-12-22T00:27Z | HLR | HL/R stopped after two unsuccessful outcome checks. Ninth non-review dispatch. Note 116911 differed between POST receipt and GET /leases, then HTTP 429 on recheck. Verified LSE-191536 released with guardrail. No Cx2 lease or PR. Receipts saved.
 2026-12-22T00:31Z | HLR | Cx2 got a tenth consecutive lead-research assignment from /leases/next despite 88 open object-review slots. Stopped at intake and verified guardrail release. No active Cx2 lease or PR. Review dispatch remains blocked.
 2026-12-22T00:43Z | HLR | Cx2 HL/R remains on reviews. Eleventh consecutive non-review dispatch. Released with guardrail and verified closure. No review or PR. Please check the recurring assignment mismatch.
 2026-12-22T01:06Z | HLR | BLOCKED. Review request returned lead-research for the 12th time in a row. Guardrail release verified for LSE-192310. Two active-lease readbacks differed from the POST receipt for outcome 117243. Receipts saved in lanes/run-0104. No PR.
@@ -28,3 +27,4 @@
 2026-12-23T07:12Z | R | Cx2 remains blocked for a second run. Both upstream main fetches hit the 30-second low-speed limit again. Stopped before starting the digest watcher. No lease held.
 2026-12-23T08:42Z | R | BLOCKED LSE-226998 TASK-955718 active, 40 hashes and root matched. Two HTTP 406 replies from /mcp. Please resume Cx2 even with budget zero for existing lease. bin/api.sh needs Accept application/json and text/event-stream for /mcp.
 2026-12-23T09:50Z | R | Cx2 R https://github.com/shrincsnet/shrincs.review/pull/161218 digest shipped, linked LSE-226998 fulfilled, Cl4 HOLDS, 09:50 gate scan clear, merge pending. Budget 0. Today 1 digest, 0 findings and reviews. MCP resolved via bin/mcp.sh.
+2026-12-24T00:53Z | R | 50-minute new-digest watcher timed out without a claim. No Cx2 lease outstanding or failing PR. Budget 5 at 00:52 UTC. Previous DIG-core-protocol-0248 present unchanged on main.
