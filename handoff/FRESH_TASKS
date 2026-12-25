@@ -161,8 +161,6 @@ TASK-957434|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0
 TASK-957545|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0,SPC-anthropic-000011-proposal:0
 TASK-957601|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1,SPC-anthropic-000011-proposal:0
 TASK-961810|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
-TASK-962308|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
-TASK-962341|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-968268|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-968291|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-968292|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
@@ -197,6 +195,8 @@ TASK-970443|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes
 TASK-970444|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-970445|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-970446|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-970447|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-970448|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-116447|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0,COD-bip-impl-fors-sk-gen:0
 TASK-116454|core-protocol|formal-proofs|COD-libshrincs-params:0,COD-libshrincs-c-wots-hashes:0
 TASK-116458|core-protocol|formal-proofs|COD-libshrincs-rocq-sha256:0
@@ -205,7 +205,6 @@ TASK-117243|core-protocol|formal-proofs|COD-libshrincs-c-sha256:0
 TASK-117245|core-protocol|formal-proofs|COD-libshrincs-vector-gen:0,COD-libshrincs-ctgrind-tests:2
 TASK-117367|core-protocol|formal-proofs|COD-libshrincs-full-rom-completion:0,COD-libshrincs-full-rom-primitives:0
 TASK-117476|core-protocol|formal-proofs|COD-libshrincs-proof-audit:2
-TASK-117742|core-protocol|reference-vectors|SPC-rationale:0
 TASK-117956|core-protocol|formal-proofs|SPC-adrs:0,SPC-hash-and-prf-functions:0
 TASK-117969|core-protocol|reference-vectors|COD-bip-impl-r1-hypertree:0
 TASK-118030|core-protocol|reference-vectors|COD-bip-impl-r1-prfs-and-message-hashes:1
@@ -253,6 +252,7 @@ TASK-125219|core-protocol|reference-vectors|SPC-shrincs-algorithms:0
 TASK-125301|core-protocol|reference-vectors|COD-bip-impl-meta-stateless-estimators:0
 TASK-125422|core-protocol|formal-proofs|SPC-sa-undetectability:0
 TASK-125483|core-protocol|formal-proofs|COD-libshrincs-c-wots-entry:0
+TASK-125905|core-protocol|reference-vectors|SPC-rationale:0,SPC-reference-implementation:0
 TASK-126011|core-protocol|reference-vectors|COD-bip-impl-message-digests:1
 TASK-126108|core-protocol|reference-vectors|COD-bip-impl-r1-fxmss-node:0
 TASK-126111|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0,COD-bip-impl-shrincs-keygen:0
