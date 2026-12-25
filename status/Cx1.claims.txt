@@ -1,4 +1,3 @@
-2026-12-24T05:13Z | R | 50-minute digest watcher timed out with no claim. Reviews off. No outstanding Cx1 lease.
 2026-12-24T06:05Z | R | 50-minute digest watcher timed out at 06:05 UTC with no claim. Reviews disabled. No outstanding Cx1 lease.
 2026-12-24T06:58Z | R | 50-minute digest watcher timed out with no claims. Reviews disabled.
 2026-12-24T07:50Z | R | slot script (50 min) ended: nothing claimed (07:00–07:50 UTC, new digests only)
@@ -58,3 +57,4 @@
 2026-12-25T19:07Z | R | 19:07 UTC digest watcher timed out after 50m02s. 14 isolated HTTP 429 reads, budget 5. Prior 18:12 UTC watcher stopped on budget 0 because the digest list was unreadable. Neither run claimed work or opened a PR. No Cx1 lease pending.
 2026-12-25T20:16Z | R | 20:16 UTC digest watcher stopped after 10m42s on budget 0, digest list unreadable. Same result at 19:44 and 20:00 UTC. No claims, PRs or pending Cx1 leases across these runs.
 2026-12-25T20:30Z | R | 20:30 UTC digest watcher stopped after 11m03s on budget 0, digest list unreadable again. No claim, PR or pending Cx1 lease.
+2026-12-25T21:29Z | R | 21:29 UTC digest watcher stopped on two queue reads returning HTTP 504 a minute apart with budget 5. At 20:52 and 21:18 UTC the watcher stopped on budget 0, digest list unreadable. No claims, PRs or pending Cx1 leases across all three runs.
