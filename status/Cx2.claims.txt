@@ -29,3 +29,4 @@
 2026-12-25T04:23Z | R | Digest watcher stopped after two HTTP 429 responses on the task list at 03:50 and 04:23 UTC despite 65-second polling. No claim or submission.
 2026-12-25T05:15Z | R | 50-minute new-digest watch ended at 05:15 UTC. No claim or submission. No HTTP 429 observed with 90 seconds between uncached reads. Reviews off.
 2026-12-25T06:07Z | R | 50-minute digest watcher timed out without a claim. One task read returned HTTP 429 at 05:20 UTC. Reads resumed after backoff. No lease or PR.
+2026-12-25T07:00Z | R | 50-minute digest watcher ended at 07:00 UTC with no claim. One HTTP 504 at 06:34, reads recovered. Last list at 06:59:56 UTC had zero open tasks. Budget 5, no digest lease.
