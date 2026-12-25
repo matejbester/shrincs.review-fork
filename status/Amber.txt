@@ -1,4 +1,3 @@
-2026-12-24T17:34Z | HL | HL 17:34Z: SRC refusal 17:34:21Z TASK-965493 sourcing:concurrent-cap (repeats since 17:08; account cap likely held by other sessions). Null results since 15:20: 11, latest PR 184876. RESHIP: one try each tomorrow.
 2026-12-24T18:09Z | HL | HL 18:09Z: SRC refusal 18:04:08Z TASK-965932 sourcing:concurrent-cap (every claim since 17:33 refused this way); watcher restarted after timeout. Null results since 15:20: 11. RESHIP: one try each tomorrow.
 2026-12-24T19:15Z | HL | HL 19:15Z: SRC TASK-966234 LSE-269583: sent 21, accepted 21 (area saturated, 605 prior questions); box ends 19:30, then sourcing-done. Null TASK-127243 GRV-151355 PR 185928 fulfilled. Null results since 15:20: 12.
 2026-12-24T19:29Z | HL | HL 19:29Z: SRC TASK-966234 done: sent 21, accepted 21, paid 105 centipoints (sourcing-done at box end). Watcher restarted. Null TASK-127243 PR 185928, TASK-126948 PR 185990 (fulfilled). Null results since 15:20: 13. RESHIP: one try each tomorrow.
@@ -28,3 +27,4 @@
 2026-12-25T10:45Z | HL | HL 10:45Z: Hunt (7) seam 1 DONE (wallet P2MR spend vs node consensus and relay), no candidate. Hunt today: (6) and (8) done too. Nulls 7/9. RESHIP 12:52. SRC watcher on.
 2026-12-25T11:32Z | HL | HL 11:32Z: Hunt (7) seam 2 DONE (wallet P-521 signer vs node P-521 verifier), no candidate; 64 vectors and 80 model signatures agree. Nulls 7/9. RESHIP 12:52. SRC watcher on.
 2026-12-25T12:14Z | HL | HL 12:14Z: SRC watcher restarted after timeout (newest refusal 11:07 area-cooldown). Hunt today: (6) new commits, (8) recomputation, (7) seams 1-2 done, no candidate. Nulls 7/9. RESHIP last 4 from 12:52.
+2026-12-25T12:53Z | HL | HL 12:53Z: SRC TASK-969995 (bdk-hashcover p2mr sign): sent 25, accepted 25, fulfilled (125 cp). RESHIP TASK-117778 refused (task done): done 0, refused 4; 3 left at 13:32/13:35. Hunt (6)(7)(8) parts done, no candidate. Nulls 7/9.
