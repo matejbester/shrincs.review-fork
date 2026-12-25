@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 185 of 429 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 183 of 418 rows
 TASK-116457|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-119360|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-121598|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
@@ -37,6 +37,7 @@ TASK-128867|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,
 TASK-128876|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-tripwire:0,SPC-net-node-p2mr-spending:2
 TASK-128971|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-129051|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
+TASK-129131|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-129200|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-tripwire:0
 TASK-129204|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-tripwire:0
 TASK-129211|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
@@ -49,6 +50,7 @@ TASK-129321|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-
 TASK-129324|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-tripwire:0
 TASK-129326|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-tripwire:0
 TASK-129331|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
+TASK-129371|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-129560|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-tripwire:0
 TASK-129561|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-129592|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-overview:2,SPC-net-node-p2mr-limits:0
@@ -149,8 +151,6 @@ TASK-964449|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0
 TASK-965351|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:2,SPC-anthropic-000011-vectors-lean:0
 TASK-965858|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0,SPC-anthropic-000011-proposal:0
 TASK-966912|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0
-TASK-967747|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
-TASK-968164|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-968165|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-968177|core-consensus|consensus-script|SPC-net-node-p2mr-tripwire:0
 TASK-968186|core-consensus|consensus-script|SPC-net-node-p2mr-tripwire:0
@@ -166,10 +166,6 @@ TASK-968362|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-extensio
 TASK-968363|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
 TASK-968375|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-968378|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
-TASK-968440|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
-TASK-968442|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
-TASK-968455|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
-TASK-968460|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-968666|core-consensus|consensus-validation|SPC-net-node-p2mr-vectors:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-968976|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-968980|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
@@ -182,9 +178,11 @@ TASK-969185|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0,COD-ne
 TASK-969186|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-969224|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:2
 TASK-969225|core-consensus|consensus-validation|SPC-net-node-p2mr-overview:2
+TASK-969259|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-969265|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-969266|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-969269|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-969270|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
-TASK-969297|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
-TASK-969300|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-116447|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0,COD-bip-impl-fors-sk-gen:0
 TASK-116454|core-protocol|formal-proofs|COD-libshrincs-params:0,COD-libshrincs-c-wots-hashes:0
 TASK-117126|core-protocol|reference-vectors|COD-bip-impl-r1-wots-tw:0
@@ -263,6 +261,7 @@ TASK-128061|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal
 TASK-128101|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2
 TASK-128110|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
 TASK-128134|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
+TASK-128270|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
 TASK-128417|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
 TASK-128453|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
 TASK-128581|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2
@@ -274,6 +273,10 @@ TASK-128728|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal
 TASK-128777|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
 TASK-128893|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
 TASK-128897|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
+TASK-129013|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
+TASK-129133|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
+TASK-129137|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
+TASK-129141|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2
 TASK-129173|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
 TASK-129181|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2
 TASK-129208|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-on-managing-state:0
@@ -287,34 +290,23 @@ TASK-129574|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal
 TASK-129621|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2
 TASK-129656|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
 TASK-129740|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
-TASK-129917|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
 TASK-129940|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
-TASK-129957|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
 TASK-129980|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
 TASK-130019|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-vectors-lean:0
 TASK-130084|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-proposal:0,COD-bench-block-cost-model:0,SPC-checksigmux-0xc2:2
 TASK-130260|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
-TASK-130397|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
 TASK-130420|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
 TASK-130444|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-proposal:0,COD-bench-block-cost-model:0,SPC-checksigmux-0xc2:2
-TASK-130637|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
 TASK-130699|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-vectors-lean:0
-TASK-130877|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
 TASK-130889|core-protocol|formal-proofs|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-shrincs-security:0,SPC-keygen-inputs:0
 TASK-130899|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-vectors-lean:0
 TASK-130900|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
-TASK-130957|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
 TASK-130964|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-proposal:0,COD-bench-block-cost-model:0,SPC-checksigmux-0xc2:2
-TASK-131037|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
-TASK-131100|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
 TASK-131260|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
 TASK-131300|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
-TASK-131317|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
 TASK-131324|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-proposal:0,COD-bench-block-cost-model:0,SPC-checksigmux-0xc2:2
-TASK-131557|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
+TASK-131484|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-proposal:0,COD-bench-block-cost-model:0,SPC-checksigmux-0xc2:2
 TASK-131580|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
-TASK-131597|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
-TASK-131637|core-consensus|consensus-csm|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-contexts:0
 TASK-131820|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-performance:1
 TASK-131862|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-on-managing-state:0
 TASK-131900|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-performance:1
@@ -339,10 +331,10 @@ TASK-133582|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-sec
 TASK-133620|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-performance:1
 TASK-133640|core-protocol|formal-proofs|SPC-anthropic-000011-shrincs-security:0,SPC-sa-main:0
 TASK-133660|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-performance:1
+TASK-133662|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-on-managing-state:0
 TASK-135286|core-protocol|formal-proofs|SPC-anthropic-000011-vectors-lean:0,SPC-shrincs-algorithms:0
 TASK-135722|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-faest-naest:0
 TASK-135750|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
-TASK-135790|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
 TASK-135950|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
 TASK-135952|core-consensus|consensus-script|SPC-anthropic-000011-faest-naest:0,SPC-stateless-parameters:0
 TASK-135978|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-shrincs-security:0
@@ -381,6 +373,7 @@ TASK-137122|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-faest-na
 TASK-137150|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
 TASK-137190|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
 TASK-137230|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
+TASK-137234|core-consensus|consensus-script|SPC-anthropic-000011-faest-naest:0,SPC-anthropic-000011-proposal:0
 TASK-137270|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
 TASK-137282|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-faest-naest:0
 TASK-137310|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
@@ -390,13 +383,13 @@ TASK-137362|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-faest-na
 TASK-137442|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-faest-naest:0
 TASK-137550|auxiliary-apps|aux-explorers-kits|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,COD-bench-block-cost-model:0
 TASK-137801|core-protocol|formal-proofs|SPC-anthropic-000002-formulas-math:0,SPC-anthropic-000002-proofs-soundness:0
-TASK-141277|core-protocol|formal-proofs|SPC-anthropic-000002-implementations:0,SPC-anthropic-000002-constant-time:0
 TASK-141474|core-protocol|reference-vectors|SPC-anthropic-000002-formulas-math:0,SPC-anthropic-000002-field-uarch:0
 TASK-142176|core-protocol|reference-vectors|SPC-anthropic-000002-field-uarch:0
 TASK-143652|core-protocol|formal-proofs|SPC-anthropic-000002-field-uarch:0
 TASK-144833|core-protocol|reference-vectors|SPC-anthropic-000002-constant-time:0
 TASK-145472|core-protocol|formal-proofs|SPC-anthropic-000002-constant-time:0
 TASK-145499|core-protocol|reference-vectors|SPC-anthropic-000002-implementations:0
+TASK-145500|core-protocol|formal-proofs|SPC-anthropic-000002-implementations:0
 TASK-146522|core-protocol|reference-vectors|SPC-anthropic-000002-proofs-soundness:0
 TASK-146537|core-protocol|formal-proofs|SPC-anthropic-000002-proofs-soundness:0
 TASK-940562|core-protocol|reference-vectors|SPC-leaf-select:0,COD-bip-impl-sf-leaf-select:0
@@ -409,15 +402,12 @@ TASK-956176|auxiliary-apps|aux-wallets-descriptors|SPC-checksigmux-0xc2:2
 TASK-964171|auxiliary-apps|aux-third-party-libs|SPC-famb-spec-params:0
 TASK-964383|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
 TASK-964400|core-protocol|reference-vectors|SPC-anthropic-000011-shrincs-security:0
-TASK-968270|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-968287|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0
 TASK-968354|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-on-managing-state:0
 TASK-968355|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-on-managing-state:0
 TASK-968364|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-on-managing-state:0
 TASK-968365|auxiliary-apps|aux-third-party-libs|SPC-anthropic-000011-shrincs-security:0,SPC-on-managing-state:0
 TASK-968370|core-consensus|consensus-script|SPC-anthropic-000011-faest-naest:0,SPC-anthropic-000011-proposal:0
-TASK-968474|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
-TASK-968477|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-968606|core-consensus|consensus-validation|SPC-anthropic-000002-formulas-math:0
 TASK-968620|core-consensus|consensus-validation|SPC-anthropic-000002-implementations:0
 TASK-968638|core-consensus|consensus-validation|SPC-anthropic-000002-formulas-math:0
@@ -427,5 +417,4 @@ TASK-968836|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor
 TASK-968879|core-consensus|consensus-validation|SPC-anthropic-000002-formulas-math:0
 TASK-968880|core-consensus|consensus-validation|SPC-anthropic-000002-formulas-math:0
 TASK-968967|core-consensus|consensus-validation|SPC-anthropic-000002-formulas-math:0
-TASK-969294|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
-TASK-969299|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
+TASK-969288|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
