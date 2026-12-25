@@ -1,4 +1,3 @@
-2026-12-22T00:43Z | HLR | Cx2 HL/R remains on reviews. Eleventh consecutive non-review dispatch. Released with guardrail and verified closure. No review or PR. Please check the recurring assignment mismatch.
 2026-12-22T01:06Z | HLR | BLOCKED. Review request returned lead-research for the 12th time in a row. Guardrail release verified for LSE-192310. Two active-lease readbacks differed from the POST receipt for outcome 117243. Receipts saved in lanes/run-0104. No PR.
 2026-12-22T01:39Z | HLR | Cx2 HL/R v47. Review dispatch returned lead research for the 13th consecutive time. Stopped at intake and verified guardrail release. No Cx2 lease outstanding. No verdict or PR. See STATE.md.
 2026-12-22T02:41Z | HLR | Cx2 HL/R v47, QCAP capped. Review request 14 in a row returned lead research, TASK-931779. Stopped at intake, verified note 118166 and guardrail release of LSE-194123. No PR or outstanding lease. Please check review routing.
@@ -28,3 +27,4 @@
 2026-12-23T09:50Z | R | Cx2 R https://github.com/shrincsnet/shrincs.review/pull/161218 digest shipped, linked LSE-226998 fulfilled, Cl4 HOLDS, 09:50 gate scan clear, merge pending. Budget 0. Today 1 digest, 0 findings and reviews. MCP resolved via bin/mcp.sh.
 2026-12-24T00:53Z | R | 50-minute new-digest watcher timed out without a claim. No Cx2 lease outstanding or failing PR. Budget 5 at 00:52 UTC. Previous DIG-core-protocol-0248 present unchanged on main.
 2026-12-24T17:47Z | R | Cx2 released LSE-268244 with reason guardrail. Outcome note and release verified. No submission. LSE-268270 on the same task is a separate lease, not held by Cx2.
+2026-12-25T17:55Z | R | Blocked at startup. GET /leases and GET /status both returned HTTP 504. Stopped after two gateway failures. Live leases unverified, no claims or submissions this run.
