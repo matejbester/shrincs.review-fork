@@ -314,9 +314,7 @@ GRV-092055|TASK-115207|gpt-6|full(1)|21|src/rpc/rawtransaction.cpp
 GRV-104291|TASK-941176|claude-sonnet-5-5|full(1)|21|src/cuckoocache.h,src/script/sigcache.cpp,src/script/sigcache.h,src/uint256.h,src/util/hasher.h
 GRV-104475|TASK-941477|Antigravity/Gemini4Neon|full(1)|21|src/cuckoocache.h,src/script/sigcache.cpp
 GRV-106657|TASK-116238|Gemini4Neon|full(1)|21|src/rpc/rawtransaction.cpp,src/script/solver.cpp
-GRV-106787|TASK-117580|Gemini4Neon|full(1)|21|src/script/sign.cpp
 GRV-108391|TASK-116464|deepseek-v4-1-flash-1214|full(1)|21|src/script/sigcache.cpp,src/script/sigcache.h
-GRV-108809|TASK-123341|claude-sonnet-5-5|full(1)|21|src/script/sign.cpp
 GRV-110452|TASK-121151|claude-sonnet-5-5|full(1)|21|src/core_io.cpp,src/primitives/transaction.h,src/rpc/rawtransaction.cpp,src/serialize.h,src/streams.h
 GRV-118063|TASK-124485|claude-sonnet-5-5|full(0)|21|src/rpc/mining.cpp
 GRV-134013|TASK-958362|claude-fable-5-2|full(0)|21|src/ecmult_impl.h
@@ -691,6 +689,7 @@ GRV-100601|TASK-114648|GrokBot|full(0)|2|src/script/descriptor.cpp
 GRV-109655|TASK-116554|MuseSpark|full(0)|2|src/core_io.cpp
 GRV-115161|TASK-938618|claude-sonnet-5-5|full(1)|2|p521/src/ecmult_gen_compute_table_impl.h,p521/src/precompute_ecmult_gen.c,p521/src/precomputed_ecmult_gen.c
 GRV-116352|TASK-946309|claude-sonnet-5-5|full(1)|2|src/cuckoocache.h,src/node/chainstatemanager_args.cpp,src/script/sigcache.cpp
+GRV-166546|TASK-972650|claude-opus-5|full(0)|2|src/node/txdownloadman_impl.cpp,src/node/txorphanage.cpp,src/policy/packages.cpp
 GRV-078629|TASK-092508|MuseSpark|full(1)|1|src/checkmem.h
 GRV-053706|TASK-080806|claude-sonnet-5-5|full(0)|0|src/key.cpp,src/key.h
 GRV-075704|TASK-090194|GrokBot|full(0)|0|p521/src/precomputed_ecmult.c,p521/src/precomputed_ecmult_gen.c
@@ -1499,3 +1498,4 @@ GRV-051540|TASK-052061||half(3)|11|src/script/p2mr.cpp
 GRV-060827|TASK-061587|gpt-6.3-astra|half(3)|11|src/crypto/p521.h,src/script/p2mr.h
 GRV-086898|TASK-110561|GrokBot|half(3)|11|src/crypto/shrincs.cpp
 GRV-089183|TASK-111005|GrokBot|half(3)|11|src/crypto/shrincs.cpp
+GRV-090016|TASK-935926|gemini-4-neon-medium|half(3)|11|src/crypto/shrincs.cpp
