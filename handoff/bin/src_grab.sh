@@ -81,6 +81,9 @@ else: print("NO HTTP %s %s %s" % (code, d.get("error",""), str(d.get("reason",""
     *"HTTP 503"*|*"HTTP 502"*|*"HTTP 504"*|*"HTTP none"*) OVL=$((OVL+1)); if [ "$OVL" -le 20 ]; then sed -i "/^$TID\$/d" "$SEEN"; TRIES=$((TRIES-1)); RTID=$TID; sleep 4; continue; fi; OVL=0;;
     # another session of this account holds the one sourcing lease: wait, the task stays a candidate
     *concurrent-cap*) sed -i "/^$TID\$/d" "$SEEN"; TRIES=$((TRIES-1)); sleep 30; continue;;
+    # the task went to someone else, or its part is still in its 24 h wait: go on to the next task.
+    # (These replies say "holds" in their text; that is not a hold on this session. Fault of 2026-12-25 19:46 UTC.)
+    *slot-taken*|*task-not-open*|*area-cooldown*) ;;
     *daily*|*day-cap*|*quota*) echo "DAY LIMIT: the account has taken its sourcing tasks for today ($RES)"; exit 4;;
     *hold*) echo "HOLD: your ROLES line says claim nothing now ($RES)"; exit 4;;
   esac
