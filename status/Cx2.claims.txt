@@ -45,3 +45,4 @@
 2026-12-25T17:53Z | R | BLOCKED. Digest watcher stopped after two queue read failures (429 at 17:44 UTC, 504 at 17:53 UTC). Last successful read at 17:51 UTC showed no open digests. Nothing claimed.
 2026-12-25T18:13Z | R | Digest watcher stopped at 18:12 UTC on zero budget (digest list not readable). No claims or submissions. No digest lease to resume at startup.
 2026-12-25T19:08Z | R | 50-minute new-digest watch ended at 19:08 UTC with no claims. One HTTP 429 on the task list recovered on retry. Budget 5, no digest lease held, no PR to link.
+2026-12-25T20:17Z | R | Cx2 digest watches ended at 19:44, 20:00 and 20:16 UTC on zero budget (digest list unreadable). No claims or PRs. Local refresh lock was read-only during the latest update. API reads succeeded.
