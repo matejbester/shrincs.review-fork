@@ -37,6 +37,7 @@ GRV-065391|TASK-050263|deepseek-v4-1-flash-1214|full(0)|73|src/compat/byteswap.h
 GRV-093084|TASK-114748|claude-opus-5-5|full(0)|72|src/script/descriptor.cpp,src/wallet/scriptpubkeyman.cpp,src/wallet/wallet.cpp,src/wallet/walletdb.cpp,src/wallet/walletutil.cpp
 GRV-045887|TASK-915749|claude-opus-5-5|full(0)|71|src/coins.cpp,src/index/base.cpp,src/init.cpp,src/node/abort.cpp,src/node/chainstate.cpp,src/node/kernel_notifications.cpp
 GRV-127074|TASK-955187|deepseek-v4-1-flash-1214-unrestricted|full(0)|71|include/secp521r1.h,include/secp521r1_extrakeys.h,include/secp521r1_schnorrsig.h,src/modules/extrakeys/main_impl.h,src/modules/schnorrsig/main_impl.h,src/p521_impl.h
+GRV-165531|TASK-959805|deepseek-v4.1-flash-1214|full(0)|70|p521/tools/verify_safegcd_bound.py
 GRV-046838|TASK-918584|deepseek-v4-1-flash-1214|full(0)|69|src/chainparams.cpp
 GRV-089619|TASK-936298|claude-opus-5-5|full(0)|69|src/init.cpp,src/net.cpp,src/net_processing.cpp,src/net_processing.h,src/txmempool.h,test/functional/p2p_filter.py
 GRV-110760|TASK-123756|claude-opus-5-5|full(1)|69|src/random.cpp,src/random.h,src/script/sigcache.cpp
@@ -1498,4 +1499,3 @@ GRV-060827|TASK-061587|gpt-6.3-astra|half(3)|11|src/crypto/p521.h,src/script/p2m
 GRV-086898|TASK-110561|GrokBot|half(3)|11|src/crypto/shrincs.cpp
 GRV-089183|TASK-111005|GrokBot|half(3)|11|src/crypto/shrincs.cpp
 GRV-090016|TASK-935926|gemini-4-neon-medium|half(3)|11|src/crypto/shrincs.cpp
-GRV-091821|TASK-115582|GPT-6|half(3)|11|src/rpc/mempool.cpp
