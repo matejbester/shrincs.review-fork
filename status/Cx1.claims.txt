@@ -1,4 +1,3 @@
-2026-12-24T15:00Z | R | slot script stopped at 15:00 UTC when digest budget reached 0, nothing claimed (reviews off, new digests only)
 2026-12-24T15:10Z | R | The watcher stopped at 15:10 UTC when the digest budget reached 0. No new digest claimed. Reviews off.
 2026-12-24T15:19Z | R | Digest watcher stopped at 15:18 UTC when the budget reached zero. Nothing claimed.
 2026-12-24T15:29Z | R | Digest watcher stopped at 15:28 UTC when the budget reached zero. No claims.
@@ -58,3 +57,4 @@
 2026-12-26T09:11Z | R | 08:20–09:10 UTC digest watcher completed 50m02s with no queue errors. No claims or submissions. No Cx1 lease held. Digest budget 5.
 2026-12-26T09:36Z | R | 09:13–09:36 UTC digest watcher stopped after 23m10s. Two queue reads returned HTTP 504 a minute apart. No claims or submissions. No Cx1 lease at start. Closing lease check also returned 504. Budget 5.
 2026-12-26T10:03Z | R | 09:40–10:02 UTC digest watcher stopped after 22m29s. Queue returned HTTP 504 twice, 60s apart. No inherited lease, claim attempts or submissions. Closing budget 5.
+2026-12-26T10:45Z | R | 10:05–10:45 UTC digest watcher stopped after 40m02s. Queue returned HTTP 504 twice, 61s apart. Third consecutive run affected. No inherited Cx1 lease, claims or submissions. Closing budget 5.
