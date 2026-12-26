@@ -1,6 +1,7 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 143 of 327 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 139 of 323 rows
 TASK-116457|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
+TASK-117213|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-117246|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-117265|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1,SPC-net-node-p2mr-tripwire:0
 TASK-119576|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
@@ -45,6 +46,7 @@ TASK-130910|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-
 TASK-130911|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-anthropic-000011-vectors-lean:0,SPC-net-node-p2mr-limits:0
 TASK-130950|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-limits:0
 TASK-130961|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-overview:2
+TASK-130963|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-limits:0,SPC-stateful-parameters:1
 TASK-130990|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-limits:0
 TASK-131070|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-checksigmux-0xc2:2,SPC-net-node-p2mr-limits:0
 TASK-131083|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-limits:0,SPC-stateful-parameters:1
@@ -76,6 +78,7 @@ TASK-137425|core-consensus|consensus-validation|SPC-anthropic-000011-faest-naest
 TASK-137625|core-consensus|consensus-validation|SPC-anthropic-000011-faest-naest:0,SPC-performance:1,SPC-net-node-p2mr-limits:0
 TASK-942972|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-950999|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-limits:0
+TASK-955272|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
 TASK-955283|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-tripwire:0
 TASK-968268|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-968291|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
@@ -99,19 +102,12 @@ TASK-975555|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-
 TASK-975659|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-975660|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-975663|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
+TASK-975984|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-tripwire:0
 TASK-976072|core-consensus|consensus-validation|SPC-anthropic-000002-field-uarch:0,SPC-net-node-p2mr-limits:0
 TASK-976212|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
 TASK-976417|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-976469|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-signer:0,COD-net-wallet-state:1
 TASK-976536|core-consensus|consensus-script|SPC-net-node-p2mr-pqc-leaf:1,COD-net-node-p2mr-checksignature:2,SPC-anthropic-000011-proposal:0
-TASK-976547|core-consensus|consensus-validation|SPC-net-node-p2mr-vectors:0
-TASK-976552|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0,SPC-anthropic-000011-proposal:0
-TASK-976565|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0,SPC-net-node-p2mr-limits:0
-TASK-976566|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0,SPC-net-node-p2mr-limits:0
-TASK-976572|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0,SPC-anthropic-000011-proposal:0
-TASK-976578|core-consensus|consensus-validation|SPC-net-node-p2mr-vectors:0
-TASK-976580|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:2,SPC-anthropic-000011-proposal:0
-TASK-976581|core-consensus|consensus-validation|SPC-net-node-p2mr-tripwire:0,SPC-anthropic-000011-proposal:0
 TASK-976627|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-976628|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
 TASK-976633|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
@@ -273,6 +269,7 @@ TASK-972416|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor
 TASK-972773|core-consensus|consensus-validation|SPC-anthropic-000002-field-uarch:0
 TASK-972905|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-p2mr-sign:0
 TASK-973484|core-consensus|consensus-validation|SPC-anthropic-000002-field-uarch:0
+TASK-973516|core-consensus|consensus-validation|SPC-anthropic-000002-formulas-math:0
 TASK-974235|core-consensus|consensus-validation|SPC-anthropic-000002-implementations:0
 TASK-974355|core-consensus|consensus-validation|SPC-anthropic-000002-field-uarch:0
 TASK-974378|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0
@@ -293,6 +290,7 @@ TASK-975602|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal
 TASK-975666|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
 TASK-975667|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
 TASK-975875|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
+TASK-976024|core-consensus|consensus-validation|SPC-anthropic-000002-implementations:0
 TASK-976026|core-consensus|consensus-validation|SPC-anthropic-000002-implementations:0
 TASK-976097|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0
 TASK-976099|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0
@@ -309,9 +307,7 @@ TASK-976407|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor
 TASK-976411|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-976413|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-976415|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
-TASK-976454|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
 TASK-976538|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
-TASK-976592|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-976606|core-consensus|consensus-validation|SPC-anthropic-000002-implementations:0
 TASK-976626|core-consensus|consensus-validation|SPC-anthropic-000002-implementations:0
 TASK-976632|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-proposal:0
