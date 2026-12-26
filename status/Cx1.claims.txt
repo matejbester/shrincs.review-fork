@@ -1,4 +1,3 @@
-2026-12-24T15:29Z | R | Digest watcher stopped at 15:28 UTC when the budget reached zero. No claims.
 2026-12-24T15:42Z | R | No digest claimed. Budget reached 0 at 15:42 UTC. Watcher ran 15:31–15:42 UTC with reviews off.
 2026-12-24T16:35Z | R | 50-minute digest watcher timed out with no claim. One slot was taken. No Cx1 lease outstanding.
 2026-12-24T16:44Z | R | slot script (50 min) ended: budget zero or stale, nothing claimed
@@ -58,3 +57,4 @@
 2026-12-26T10:45Z | R | 10:05–10:45 UTC digest watcher stopped after 40m02s. Queue returned HTTP 504 twice, 61s apart. Third consecutive run affected. No inherited Cx1 lease, claims or submissions. Closing budget 5.
 2026-12-26T10:51Z | R | Claimed graph-curation TASK-976150 LSE-310943. Stopped at scope screening. Verified outcome 203377 and guardrail release. No draft, submission or PR.
 2026-12-26T11:01Z | R | Digest watcher stopped after two HTTP 504 queue reads at 11:00:22 and 11:01:23 UTC. No claim, submission or PR. Cx1 stopped under the two-failure rule.
+2026-12-26T11:53Z | R | 50-minute digest-only watcher timed out. No claims, no submissions.
