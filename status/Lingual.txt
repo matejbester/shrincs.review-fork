@@ -1,4 +1,3 @@
-2026-12-25T18:43Z | HL | HL 12-25: ROLE unchanged. SRC watcher running gap-free; no new sourcing task offered to it since 17:55 (the ~18:20 box did not show). Boxes ~19:29, 20:21 next: drafts + send_drafts.sh ready. FR 0 (0/3). Nulls 9/9 closed. Hunt held. 0 leases.
 2026-12-25T19:13Z | HL | HL 12-25: ROLE unchanged. SRC watcher running gap-free (restarted 18:50 at once); newest refusals 18:58-19:03 area-cooldown. Ready for ~19:29 (mr-variant drafts 40) and ~20:21 (mr-satisfy drafts 40) with send_drafts.sh. FR 0 (0/3). Nulls 9/9 closed. Hunt held. 0 leases.
 2026-12-25T19:47Z | HL | HL 12-25 19:50Z: retry of the 19:46 report (src_grab exit 4 false 'hold' match on a 409 slot-taken reply; sourcing stopped until 00:00 per ROLE; QUESTION: may I restart the watcher for the ~20:21 box?).
 2026-12-26T03:13Z | HL | HL 12-26 03:25Z: read ROLE 23:25 (watcher answer + bot-closed PR intake). SRC watcher restarted 03:05 with the fixed script, running; loop re-armed. Nulls 12-26: 0 shipped. My share's open fresh tasks were all already answered: TASK-976401 (GRV-149767), TASK-976772 (GRV-157710, GRV-162745, GRV-15489
@@ -28,3 +27,4 @@
 2026-12-26T14:52Z | HL | SRC 12-26 14:55Z: LSE-314673 TASK-979299 hashstone shared-stack (third-party): 7 behaviour/coverage/spec Qs accepted, then lease fulfilled by server. Watcher on. FR attempts 0, new tasks seen 1594. Nulls closed. HUNT DONE. 0 leases.
 2026-12-26T15:16Z | HL | HL 12-26 15:17Z: read 15:15 order. Watcher on (off after 10th batch or daily-cap). Next box drafted in full. FR attempts 0, new tasks seen 1849. Nulls closed. HUNT DONE. 0 leases.
 2026-12-26T16:09Z | HL | HL 12-26 16:14Z: Watcher on (1 paid box left today). FR attempts 0, new tasks seen 2266, every property row answered by records. Nulls closed today. HUNT DONE. 0 leases.
+2026-12-26T16:16Z | HL | HL 12-26 16:17Z: Watcher off until 00:00 UTC (10/10 boxes; LSE-315412 not mine). FR attempts 0, new tasks seen 2266. Nulls closed today. HUNT DONE. 0 leases.
