@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 90 of 235 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 84 of 233 rows
 TASK-122387|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1,COD-net-node-tripwire-eviction:1
 TASK-122550|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1
 TASK-123549|core-consensus|consensus-validation|COD-net-node-tripwire-marker:1,COD-net-node-tripwire-eviction:1
@@ -21,6 +21,7 @@ TASK-974430|core-consensus|consensus-validation|SPC-anthropic-000011-vectors-lea
 TASK-974431|core-consensus|consensus-validation|SPC-anthropic-000011-vectors-lean:0,SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
 TASK-975062|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-ecc-leaf:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-975224|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
+TASK-975320|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-spending:2
 TASK-975491|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1
 TASK-975555|core-consensus|consensus-script|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-tripwire:0
 TASK-975663|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-thash:0
@@ -35,6 +36,7 @@ TASK-978806|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes
 TASK-980228|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1,SPC-net-node-p2mr-limits:0
 TASK-980408|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,SPC-prfs:0
 TASK-981086|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
+TASK-981237|core-consensus|consensus-validation|COD-net-node-p2mr-buried-deployment:0
 TASK-981282|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-981283|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-981285|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
@@ -48,7 +50,9 @@ TASK-981544|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes
 TASK-981546|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-981550|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
 TASK-981564|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-981568|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
 TASK-981569|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
+TASK-981572|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
 TASK-981580|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-981593|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
 TASK-981622|core-consensus|consensus-validation|COD-net-node-signet-blocktime-option:0
@@ -67,29 +71,19 @@ TASK-981719|core-consensus|consensus-script|COD-net-node-p2mr-test-tree-sighash:
 TASK-981786|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
 TASK-981788|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
 TASK-981792|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
+TASK-981797|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
 TASK-981803|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
 TASK-981806|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
 TASK-981808|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
-TASK-981844|core-consensus|consensus-validation|COD-net-node-p2mr-buried-deployment:0
-TASK-981862|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
-TASK-981870|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
-TASK-981874|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
-TASK-981875|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
-TASK-981879|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
-TASK-981880|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
-TASK-981886|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
-TASK-981893|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
-TASK-981898|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
-TASK-981904|core-consensus|consensus-script|COD-net-node-p2mr-test-tree-sighash:0
+TASK-981818|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
+TASK-981825|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
+TASK-981830|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
+TASK-981843|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
+TASK-981847|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
+TASK-981895|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
 TASK-981907|core-consensus|consensus-script|COD-net-node-p2mr-test-tree-sighash:0
-TASK-981910|core-consensus|consensus-script|COD-net-node-p2mr-test-tree-sighash:0
-TASK-981925|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
-TASK-981930|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
-TASK-981941|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
-TASK-981944|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
-TASK-981947|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
-TASK-981950|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
-TASK-981957|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
+TASK-981913|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
+TASK-981986|core-consensus|consensus-validation|COD-net-node-p2mr-tripwire-option:0
 TASK-116510|core-protocol|formal-proofs|COD-libshrincs-params:0,COD-libshrincs-c-wots-hashes:0
 TASK-116681|core-protocol|formal-proofs|COD-libshrincs-vector-gen:0,COD-libshrincs-ctgrind-tests:2
 TASK-116914|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
@@ -159,7 +153,6 @@ TASK-940746|core-protocol|reference-vectors|SPC-hypertree:0,SPC-slh-dsa:0
 TASK-942836|core-protocol|reference-vectors|SPC-shrincs-algorithms:0
 TASK-943112|core-protocol|reference-vectors|SPC-signing-fallibility:0,COD-bip-impl-shrincs-sign:0
 TASK-953994|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-vectors-lean:0
-TASK-955356|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-shrincs-security:0
 TASK-964171|auxiliary-apps|aux-third-party-libs|SPC-famb-spec-params:0
 TASK-968350|core-protocol|formal-proofs|SPC-anthropic-000002-proofs-soundness:0
 TASK-968361|core-protocol|formal-proofs|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-vectors-lean:0
@@ -191,6 +184,7 @@ TASK-981259|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deploym
 TASK-981322|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-981325|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-981328|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
+TASK-981370|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
 TASK-981389|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981391|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
 TASK-981428|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
@@ -199,6 +193,7 @@ TASK-981484|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors
 TASK-981589|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981630|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-981639|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
+TASK-981683|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-981688|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-981694|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-981696|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
@@ -218,6 +213,8 @@ TASK-981770|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981771|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981773|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981776|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
+TASK-981809|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
+TASK-981815|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0,SPC-on-managing-state:0
 TASK-981821|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
 TASK-981824|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0,COD-net-miniscript-mr-leaf:0
 TASK-981852|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
@@ -225,6 +222,7 @@ TASK-981867|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981871|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981876|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981896|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
+TASK-981897|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-981906|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981912|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-981915|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
