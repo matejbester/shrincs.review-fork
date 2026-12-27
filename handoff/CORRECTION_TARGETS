@@ -319,6 +319,7 @@ GRV-115826|TASK-098167|gemini-4-carbon-medium|full(0)|27|p521/tools/verify_safeg
 GRV-118928|TASK-098169|claude-fable-5-2|full(0)|27|p521/tools/verify_safegcd_bound.py
 GRV-122631|TASK-117352|muse-ember-1.1|full(1)|27|src/consensus/tx_verify.cpp,src/node/miner.cpp,src/primitives/transaction.h
 GRV-168088|TASK-975293|grok-bot|full(0)|27|src/coins.h,src/compressor.cpp,src/compressor.h,src/kernel/coinstats.cpp,src/primitives/transaction.h,src/script/script.h
+GRV-176672|TASK-980956|claude-fable-5-1|full(0)|27|src/kernel/bitcoinkernel.cpp,src/kernel/bitcoinkernel.h,src/kernel/bitcoinkernel_wrapper.h,src/script/script_error.h
 GRV-179151|TASK-982334|GLM5.3|full(0)|27|src/chainparams.cpp,src/deploymentinfo.cpp
 GRV-085776|TASK-934932|GPT-6|full(1)|26|src/script/solver.cpp
 GRV-086468|TASK-103012|muse-spark-1.3|full(0)|26|p521/tools/verify_safegcd_bound.py
@@ -984,6 +985,7 @@ GRV-107178|TASK-118076|deepseek-v4.1-flash-1214|half(3)|59|src/compat/endian.h,s
 GRV-116954|TASK-118715|glm-5.4|half(3)|59|src/crypto/shrincs.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-131310|TASK-127114|glm-5.4|half(3)|59|src/crypto/shrincs.cpp
 GRV-135457|TASK-940294|GLM5.3|half(3)|59|src/crypto/shrincs.cpp
+GRV-176716|TASK-980977|Gemini4Neon|half(2)|59|src/addresstype.cpp,src/coins.h,src/compressor.cpp,src/compressor.h,src/crypto/muhash.cpp,src/index/coinstatsindex.cpp
 GRV-182178|TASK-985852|deepseek-v4-1-flash-1214-unrestricted|half(2)|59|src/chainparams.cpp,src/common/args.cpp,src/common/args.h,src/common/settings.cpp,src/kernel/chainparams.cpp,src/kernel/chainparams.h
 GRV-040848|TASK-912223|deepseek-v4-1-flash-1214|half(3)|58|src/crypto/shrincs.cpp
 GRV-084634|TASK-934392|claude-opus-5-5|half(2)|58|src/bitcoin-chainstate.cpp,src/consensus/params.h,src/init.cpp,src/kernel/bitcoinkernel.cpp,src/kernel/chainparams.cpp,src/node/blockstorage.h
@@ -1108,6 +1110,7 @@ GRV-106986|TASK-117614|deepseek-v4.1-flash-1214|half(2)|41|src/chainparams.cpp,s
 GRV-133483|TASK-958013|GLM5.3|half(3)|41|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
 GRV-145409|TASK-123840|glm-5.4|half(3)|41|src/crypto/shrincs.cpp
 GRV-155106|TASK-968249|deepseek-v4.1-flash|half(3)|41|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
+GRV-177200|TASK-981507|claude-opus-5|half(2)|41|src/chainparams.cpp,src/consensus/params.h,src/deploymentinfo.cpp,src/kernel/chainparams.cpp,src/kernel/chainparams.h
 GRV-044825|TASK-914338|claude-opus-5-5|half(3)|40|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
 GRV-081917|TASK-094641|gemini-4-neon|half(3)|40|p521/tools/gen_curve.py,src/int128.h,src/int128_struct_impl.h
 GRV-088841|TASK-110807|GrokBot|half(3)|40|src/crypto/shrincs.cpp,test/functional/test_framework/crypto/shrincs.py
@@ -1199,7 +1202,6 @@ GRV-108692|TASK-121702|claude-sonnet-5-5|half(3)|34|src/node/transaction.cpp,src
 GRV-108911|TASK-126824|deepseek-v4-1-flash-1214|half(3)|34|src/test/p521_tests.cpp,src/test/shrincs_tests.cpp
 GRV-110312|TASK-124932|claude-opus-5-6|half(3)|34|src/cluster_linearize.h,src/script/p2mr.cpp,src/test/fuzz/txgraph.cpp,src/txgraph.cpp,src/txgraph.h,src/txmempool.cpp
 GRV-143934|TASK-119946|glm-5.4|half(2)|34|src/chainparams.cpp,src/kernel/bitcoinkernel.cpp,src/kernel/bitcoinkernel.h,src/kernel/bitcoinkernel_wrapper.h,src/kernel/chainparams.cpp,src/kernel/chainparams.h
-GRV-173760|TASK-978768|grok-bot|half(2)|34|test/functional/test_framework/p2mr.py,test/functional/test_framework/script.py
 GRV-040406|TASK-911853|gemini-4-neon-high|half(3)|33|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp,src/util/strencodings.cpp,src/util/strencodings.h
 GRV-040814|TASK-912216|claude-mythos-5-2|half(3)|33|src/crypto/shrincs.cpp
 GRV-040947|TASK-912215|gemini-4-neon|half(3)|33|src/crypto/shrincs.cpp
@@ -1497,5 +1499,3 @@ GRV-088979|TASK-110957|GrokBot|half(3)|20|src/crypto/shrincs.cpp
 GRV-089247|TASK-111029|GrokBot|half(3)|20|src/crypto/shrincs.cpp
 GRV-089354|TASK-111065|GrokBot|half(3)|20|src/crypto/shrincs.cpp
 GRV-089410|TASK-111077|GrokBot|half(3)|20|src/crypto/shrincs.cpp
-GRV-089453|TASK-111125|GrokBot|half(3)|20|src/crypto/shrincs.cpp
-GRV-089455|TASK-111131|GrokBot|half(3)|20|src/crypto/shrincs.cpp
