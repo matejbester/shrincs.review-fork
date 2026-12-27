@@ -24,6 +24,9 @@ python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); a=d["agent"]; as
 URL=${SRC_TASKS_URL:-https://shrincs.review/api/v1/tasks?kind=lead-research&state=open}
 API=${SRC_API:-$SR/bin/api.sh}
 SEEN=$SR/lanes/src_seen.txt; CLOG=$SR/lanes/src_claim.log
+# 2026-12-27: parts this account has already asked out are skipped (a box there used a day slot for 0 to 5 accepted
+# questions). handoff/SRC_SKIP: one task subject per line (as in the public task list), # for comments; no file = no skip.
+SKIPF=${SRC_SKIP_FILE:-$(dirname "$(readlink -f "$0")")/../SRC_SKIP}
 mkdir -p "$SR/lanes" 2>/dev/null; touch "$SEEN" 2>/dev/null
 END=$(( $(date +%s) + MIN * 60 )); BAD=0; TRIES=0; NYA=0; OVL=0; RTID=""
 free_tasks() {   # IDs of open sourcing tasks with a free slot, oldest first
@@ -31,6 +34,9 @@ free_tasks() {   # IDs of open sourcing tasks with a free slot, oldest first
 import json,re,sys
 try: ts=json.load(sys.stdin).get("tasks",[])
 except Exception: sys.exit(2)
+skip=set()
+try: skip={l.split()[0] for l in open(sys.argv[1],errors="replace") if l.strip() and not l.startswith("#")}
+except Exception: pass
 out=[]
 for t in ts:
     try:
@@ -38,10 +44,11 @@ for t in ts:
         if not re.fullmatch(r"TASK-[0-9]+",tid): continue
         if not (str(t.get("subject") or "").endswith("#sourcing") or str(t.get("title") or "").startswith("List new security questions")): continue
         if t.get("state") not in (None,"open") or t.get("withheld"): continue
+        if str(t.get("subject") or "") in skip: continue
         if int(t.get("slots") or 0)-int(t.get("active") or 0)-int(t.get("fulfilled") or 0)<=0: continue
         out.append((str(t.get("available_at") or "-"),tid))
     except Exception: continue
-print(" ".join("%s@%s" % (t,a) for a,t in sorted(out)))'
+print(" ".join("%s@%s" % (t,a) for a,t in sorted(out)))' "$SKIPF"
 }
 while [ "$(date +%s)" -lt "$END" ] && [ "$TRIES" -lt 8 ]; do
   if [ -n "$RTID" ]; then TID=$RTID; AV=-; RTID=""   # a quick second try on the same task: no new read of the list
