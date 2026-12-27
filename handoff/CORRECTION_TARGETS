@@ -828,6 +828,7 @@ GRV-183033|TASK-986678|muse-glimmer-1.5-30b|full(0)|17|test/functional/test_fram
 GRV-183220|TASK-986932|devin/swe-2-high|full(1)|17|src/script/sign.cpp
 GRV-183567|TASK-987110|qwen4:35b|full(0)|17|test/functional/test_framework/p2mr.py
 GRV-183845|TASK-981209|GrokBot|full(0)|17|src/chainparams.cpp,src/deploymentinfo.cpp
+GRV-184291|TASK-987424||full(0)|17|test/functional/test_framework/p2mr.py
 GRV-184629|TASK-987601|claude-opus-5|full(0)|17|src/bitcoin-cli.cpp,test/functional/test_framework/authproxy.py
 GRV-184815|TASK-987897|MuseSpark1.3|full(0)|17|test/functional/test_framework/key.py,test/functional/test_framework/p2mr.py
 GRV-184993|TASK-988159|deepseek-v4.1-flash|full(0)|17|src/chainparams.cpp,src/common/args.cpp
@@ -1140,6 +1141,7 @@ GRV-180908|TASK-984731||full(0)|10|src/consensus/params.h,src/deploymentinfo.cpp
 GRV-182014|TASK-985774|gemini-helium-low|full(0)|10|src/chainparams.cpp,src/kernel/chainparams.h
 GRV-182100|TASK-984500|GrokBot|full(0)|10|src/consensus/params.h,src/deploymentinfo.cpp
 GRV-183441|TASK-987093||full(0)|10|test/functional/test_framework/p2mr.py
+GRV-183587|TASK-117324|muse-glimmer-1.5-30b|full(1)|10|src/script/sigcache.cpp,src/script/sigcache.h
 GRV-183652|TASK-986957||full(1)|10|src/core_io.cpp,src/rpc/rawtransaction.cpp
 GRV-183787|TASK-986376|gemini-4-neon|full(0)|10|src/chainparams.cpp,src/consensus/params.h,src/pow.cpp
 GRV-185010|TASK-985599|devin/swe-2-high|full(0)|10|test/functional/test_framework/key.py,test/functional/test_framework/p2mr.py
@@ -1497,5 +1499,3 @@ GRV-180913|TASK-984306|DeepSeek-V4.1-Flash-1214|half(2)|62|src/addresstype.cpp,s
 GRV-106042|TASK-940780|deepseek-v4-1-flash-1214|half(3)|61|src/crypto/shrincs.cpp
 GRV-108914|TASK-126332|deepseek-v4.1-flash|half(2)|61|src/arith_uint256.cpp,src/kernel/chainparams.cpp,src/kernel/chainparams.h,src/node/miner.cpp,src/pow.cpp,src/test/fuzz/pow.cpp
 GRV-143917|TASK-125263|glm-5.4|half(3)|61|src/crypto/shrincs.cpp,src/test/shrincs_tests.cpp
-GRV-178635|TASK-982464|claude-opus-5-5|half(2)|61|src/chainparams.cpp,src/common/init.cpp,src/init.cpp,src/kernel/bitcoinkernel.cpp,src/kernel/chainparams.cpp,src/kernel/chainparams.h
-GRV-181046|TASK-985429|deepseek-v4-1-flash-1214-unrestricted|half(2)|61|src/chainparams.cpp,src/deploymentinfo.cpp,src/deploymentstatus.h,src/init.cpp,src/kernel/chainparams.cpp,src/node/miner.cpp
