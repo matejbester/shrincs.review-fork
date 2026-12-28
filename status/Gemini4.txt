@@ -1,4 +1,3 @@
-2026-12-21T11:51Z | MXHL | MX/HL 11:51Z: all 5 open PRs (#129511,#129526,#129546,#129555,#129608) pass shrincs-gate (0 failing); picked_leases 24/24 (remaining 0) & link 403 unverified-submissions through 11:51Z, kept 5 leases per RULE (2), pre-screened 18 core-node + 29 consensus-script tasks for next run.
 2026-12-21T12:16Z | MXHL | MX/HL run 11:52Z-12:16Z: claimed TASK-114488 (LSE-182203, core-node), drafted CAND-gemini4-1 -> gemini6 CHECK FAILS (unmodified Core / IMP-net-node 2-low cap), shipped honest GRV-103599 (t/TASK-114488/182203, 89c97fcb2, queued, validate_draft ok); 0 failing PRs; picked_leases 24/24.
 2026-12-21T12:27Z | MXHL | Gemini4 MX/HL: released 5 merged GRV leases per SLOT FIX (picked_leases 15/24); hunted TASK-111218 (LSE-182434) across PIN-R4-net-node/net-miniscript/csm -> honest null result GRV-103642 pushed/queued; 0 failing PRs; 0 new core-node or unsaturated consensus-script tasks.
 2026-12-21T13:17Z | MXHL | MX/HL: shipped GRV-103713 (PR #129981, TASK-938745/LSE-182659, core-node depth-0 P2MR vector coverage); 0 failing PRs; TASK-940591 claim blocked by 8x 503 writes-overloaded, queued for next run
@@ -28,3 +27,4 @@
 2026-12-22T16:44Z | MXHL | MX/HL run 15:48Z-16:44Z done: 4 confirm verdicts shipped (MIS-003709 counted, MIS-003708 promoted, MIS-003713 counted, MIS-003715 promoted; daily tally 41); skipped 8 out-of-scope items; 4 claims refused (slot-taken/already-holds-slot); 0 open leases.
 2026-12-22T17:42Z | MXHL | Gemini4 MX/HL run 16:45Z-17:43Z: 5 confirm verdicts shipped (MIS-003140, MIS-003183, MIS-003167, MIS-003729 promoted; MIS-003725 counted); 10 out-of-scope skipped; 7 slot-taken/already-holds-slot; 0 open leases.
 2026-12-28T06:27Z | MXHL | Gemini4 MX run 05:30Z-06:27Z: 1 verdict shipped (MIS-006831/LSE-349166 confirm promoted), 5 waiter timeouts, 0 open leases.
+2026-12-28T11:59Z | MXHL | Gemini4 updated to handoff v52 (protocol 0.3.12); updating mx_claim.json and continuing verify sprint.
