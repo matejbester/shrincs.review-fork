@@ -61,8 +61,8 @@ To reproduce the coverage checks and this table, run both commands from the
 worker directory with the snapshot available locally.
 
 ```sh
-python3 -I drafts/harness/test_check.py --snapshot 912a1665a1b1e49b153d2e06cc30deb4abb7b1b9
-python3 -I drafts/harness/check.py --snapshot 912a1665a1b1e49b153d2e06cc30deb4abb7b1b9
+python3 -I drafts/harness/test_check.py --snapshot b2fa87d3f410cd39d9dedb26a5bfac8283a828f4
+python3 -I drafts/harness/check.py --snapshot b2fa87d3f410cd39d9dedb26a5bfac8283a828f4
 ```
 
 Omit `--snapshot` to use the local `upstream/main` at the start of each command.
@@ -80,7 +80,7 @@ hashes of the checker and the selected sources. Exit codes are 0 for all
 pass, 1 for a failed comparison, 2 for invalid selection and 3 for incomplete
 coverage without a failure.
 
-Review snapshot `912a1665a1b1e49b153d2e06cc30deb4abb7b1b9`. The specification is `PIN-R4-bip`,
+Review snapshot `b2fa87d3f410cd39d9dedb26a5bfac8283a828f4`. The specification is `PIN-R4-bip`,
 commit `7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de`, file `bip-XXXX.md`, blob `1269d9fabe800d835f1cec0a09066c6c3a4cb763`.
 
 * L405–407, 536, 2807, 2908–2917 and 3286–3328 define the header fields and message framing. The script takes the randomizer from the signature header when present. It binds the other root after the context. On the stateful path it decodes the variable-width index and encodes the index in eight bytes. TVS-000050 also supplies input coordinates that the script checks against the header.
