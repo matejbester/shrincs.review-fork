@@ -106,6 +106,7 @@ TASK-991287|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
 TASK-991366|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-992487|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-992503|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
+TASK-992537|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-992913|core-consensus|consensus-validation|COD-net-node-p2mr-buried-deployment:0
 TASK-992973|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:0,SPC-net-node-p2mr-limits:0
 TASK-993031|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:2,SPC-net-node-p2mr-overview:2
@@ -140,7 +141,6 @@ TASK-993706|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
 TASK-993707|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
 TASK-993710|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-993731|core-consensus|consensus-validation|COD-net-node-signet-blocktime-option:0
-TASK-994028|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-994029|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-121581|core-protocol|formal-proofs|SPC-sa-main:0,SPC-sa-undetectability:0
 TASK-123151|core-protocol|formal-proofs|SPC-sa-undetectability:0
@@ -188,9 +188,6 @@ TASK-155518|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-has
 TASK-155532|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
 TASK-155583|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
 TASK-155722|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
-TASK-155754|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
-TASK-155765|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
-TASK-155774|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
 TASK-155778|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
 TASK-155784|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
 TASK-155785|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
@@ -201,8 +198,10 @@ TASK-155823|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
 TASK-155834|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
 TASK-155835|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
 TASK-155836|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-shared-stack:0
+TASK-155888|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
 TASK-156202|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
 TASK-156203|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
+TASK-156313|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
 TASK-156316|core-consensus|consensus-validation|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-shared-stack:0
 TASK-156317|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
 TASK-156320|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
@@ -219,6 +218,7 @@ TASK-157433|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-has
 TASK-157482|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-157483|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-157492|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
+TASK-157493|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-159204|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-159205|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159207|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
@@ -237,7 +237,7 @@ TASK-161926|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161957|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161958|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161959|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
-TASK-161966|core-protocol|reference-vectors|SPC-golditree-schnorr448:0,SPC-hashstone-tapscript-c2:0
+TASK-161967|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161970|core-protocol|reference-vectors|SPC-hashstone-tapscript-c2:0,SPC-golditree-schnorr448:0
 TASK-161996|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161997|core-protocol|reference-vectors|SPC-anthropic-000011-faest-naest:0,SPC-golditree-schnorr448:0
