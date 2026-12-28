@@ -1,16 +1,17 @@
 # Conformance harness: plan (mb-gt, lead)
 
-Draft 5, 2026-12-28 06:30 UTC (drafts 1-4: 02:45, 03:40, 04:30, 05:35). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
+**Final**, 2026-12-28 07:35 UTC (drafts 1-5: 02:45, 03:40, 04:30, 05:35, 06:30). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
 anyone. Inputs: `BRIEF.md`, `inventory.md` (Cx1), `prototype.md` (Cx2), and upstream `shrincsnet/shrincs.review`
 main at `38c7d2390c0dd59bd74c723a3cbecf7d256b0acc` (2026-12-28 02:10 UTC), read as data. Draft 2 added the
 refreshed inventory and prototype (both 03:16 UTC) and the phase assignments the operator made in ROLES at 03:16.
 Draft 3 added the progress section below; draft 4 updated it with the phase-2 checker, the cross-read and the
 05:16 assignments, and corrected the pay figures in section 4 to points-13. Draft 5 adds the node fixtures and the
-receipt guide (06:15), and replaces sections 6 to 8 with the work after scoping.
+receipt guide (06:15), and replaces sections 6 to 8 with the work after scoping. The final version adds Cx1's
+summary and Cx2's checker README (07:17), closes scoping, and lists the operator's decisions in section 8.
 
 ## 0. Progress
 
-| Phase | State at 06:16 UTC | Output |
+| Phase | State at 07:17 UTC (scoping closed) | Output |
 |---|---|---|
 | 1. Hash layer | **Done.** 2,085 checks pass, 0 fail, 0 not checkable (2,069 distinct TVS rows, 4 KAT records, 8 P2MR rows). | `prototype.md` (Cx2) |
 | 2. Verify path, mapping | **Draft done.** 375 rows named for the eight lower-level functions, 1 SLH-DSA verify row, 921 outer verify rows, of which 847 distinct inputs can be assembled from published data; 70 incomplete references, 4 signing-error rows. | `phase2.md` (Cx1) |
@@ -18,7 +19,7 @@ receipt guide (06:15), and replaces sections 6 to 8 with the work after scoping.
 | Cross-read | **Done.** Cx1 read the 1,201-line checker as text against the BIP at `PIN-R4-bip` and found no difference in how it reads the verification clauses on the stated input domains; row selection and totals checked independently. | `crossread.md` (Cx1) |
 | Node fixtures | **Done.** The node's 41 `shrincs_verify` cases added; total now 3,822 checks: 3,509 pass, 0 fail, 313 not checkable. | `prototype.md` (Cx2) |
 | Receipts | **Done.** `check.py --rows` checks named rows and prints file SHA-256s; Cx1's guide gives a worked example on `TVS-000025/433-case00` with the pins fragment. | `receipts.md` (Cx1) |
-| Last scoping step | **Assigned 06:16:** Cx1 writes a one-page summary for the operator; Cx2 packages the checker with a README and a clean test run. Both then stop until this plan. | `drafts/HARNESS-summary.md`, `drafts/harness/README.md` |
+| Last scoping step | **Done.** Cx1's one-page summary reconciles the counts by area: hashes, addresses and encoding 2,077 of 2,077; verification helpers 536 pass, 239 not checkable; `shrincs_verify` 888 pass, 74 not checkable; P2MR serialization 8 of 8. The 313 not checkable break down as 224 helper inputs outside declared types or entry conditions, 70 references missing a key or base signature, 15 WOTS+C cases, and 4 signing-error rows. Cx2's README gives the commands, the expected summary line, the pins and file hashes, and `--rows`. Both are on hold until 2026-12-29 12:00 UTC. | `summary.md` (Cx1), `checker-README.md` (Cx2) |
 | 3. Sign path | Not started; only with a task (section 3). | |
 
 Phases 1 and 2 took about three hours of Cx1 and Cx2 runs together, under the 18 to 24 worker-hours estimated in
@@ -122,8 +123,8 @@ Scoping ends with Cx1's summary and Cx2's packaged checker. From 12-29, if the o
   run the session really made. This is the part that pays now (section 4).
 - **Cx2: phase 3 only with a task** (section 3). Until then, keep the checker current: re-run it when
   `crosstest/vectors/` changes on upstream main, and record the new totals. A new fail goes to drafts only.
-- **Cx1: reduce the 313 not-checkable rows.** Group them by reason (missing input, reference to a file outside the
-  set, signing-error rows) and list which could become checkable from published data alone. No new data invented.
+- **Cx1: reduce the 313 not-checkable rows.** Starting from the four reason groups in `summary.md`, list which could
+  become checkable from published data alone (the 70 missing-reference rows first). No new data invented.
 - **mb-gt:** keep this plan current, review both outputs, and use the checker where a task's question is decided by
   vector rows.
 - **Any fail or harness candidate:** drafts only and a status line `QUESTION: harness candidate, see drafts`. Never
@@ -142,4 +143,9 @@ example a `proposal` record). Nothing is sent from here.
    running Cx2's packaged `check.py` (our own code, written from the BIP text, never project code) count, or must
    each session keep using its own scripts? The checker is ready either way.
 2. **Next orders for Cx1 and Cx2** after scoping: section 6 as proposed, or other work.
-3. **Crosstest ask:** decide after Cx1 has grouped the not-checkable rows (section 7).
+3. **Crosstest ask:** decide after Cx1 has assessed the not-checkable rows (section 7).
+4. **A private classification question** raised by the team sits in their drafts (`drafts/HARNESS-candidates.md`);
+   it needs the operator's answer and is deliberately not described on this branch.
+
+No maintainer has been contacted and nothing has been claimed or filed for the harness. Cx1 and Cx2 hold until
+2026-12-29 12:00 UTC; their next orders follow from the answers above.
