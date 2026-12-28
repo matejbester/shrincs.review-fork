@@ -1,9 +1,22 @@
 # Conformance harness: plan (mb-gt, lead)
 
-Draft 2, 2026-12-28 03:40 UTC (draft 1: 02:45). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
+Draft 3, 2026-12-28 04:30 UTC (draft 1: 02:45, draft 2: 03:40). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
 anyone. Inputs: `BRIEF.md`, `inventory.md` (Cx1), `prototype.md` (Cx2), and upstream `shrincsnet/shrincs.review`
-main at `38c7d2390c0dd59bd74c723a3cbecf7d256b0acc` (2026-12-28 02:10 UTC), read as data. Draft 2 adds the
-refreshed inventory and prototype (both 03:16 UTC) and the phase assignments the operator made in ROLES at 03:16. No discrepancy is
+main at `38c7d2390c0dd59bd74c723a3cbecf7d256b0acc` (2026-12-28 02:10 UTC), read as data. Draft 2 added the
+refreshed inventory and prototype (both 03:16 UTC) and the phase assignments the operator made in ROLES at 03:16.
+Draft 3 adds the progress section below (outputs at 04:15 UTC, assignments at 04:16).
+
+## 0. Progress
+
+| Phase | State at 04:16 UTC | Output |
+|---|---|---|
+| 1. Hash layer | **Done.** 2,085 checks pass, 0 fail, 0 not checkable (2,069 distinct TVS rows, 4 KAT records, 8 P2MR rows). | `prototype.md` (Cx2) |
+| 2. Verify path, mapping | **Draft done.** 375 rows named for the eight lower-level functions, 1 SLH-DSA verify row, 921 outer verify rows, of which 847 distinct inputs can be assembled from published data; 70 incomplete references, 4 signing-error rows. | `phase2.md` (Cx1) |
+| 2. Verify path, checker | **Assigned 04:16** to Cx2, in the order WOTS+C and WOTS+TW public key from signature, `xmss_node`, `fxmss_node`, FXMSS and XMSS public key from signature, `fors_node`, `hypertree_verify`, `shrincs_verify` (both paths); rows with incomplete inputs count as not checkable, with the reason. | next `prototype.md` |
+| Cross-read | **Assigned 04:16** to Cx1: a clause-by-clause read of Cx2's checker against the BIP text (read, not run). A difference in reading goes to the cross-read file, not to candidates. | `drafts/HARNESS-crossread.md` |
+| 3. Sign path | Not started; only with a task (section 3). | |
+
+Phase 1 took one Cx2 run, well under the 6 to 8 worker-hours estimated in section 3. No fail and no harness candidate so far. No discrepancy is
 described in this file; none has been found.
 
 ## 1. What is already there
@@ -92,7 +105,7 @@ From `policy/points.yaml` and `checker/src/points.ts` at the commit above.
 
 ## 6. Who does what
 
-Assigned by the operator in ROLES at 03:16 UTC:
+Assigned by the operator in ROLES at 03:16 UTC (phase 1 and the phase-2 map, both done by 04:15; see section 0 for the 04:16 assignments):
 
 - **Cx2: phase 1** (hash layer in section 3), extending `drafts/harness/check.py` from the BIP text only, with a
   regression test per function, thin ops first; then phase 2. Output per run: the per-function table in
