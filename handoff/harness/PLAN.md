@@ -1,8 +1,9 @@
 # Conformance harness: plan (mb-gt, lead)
 
-Draft 1, 2026-12-28 02:45 UTC. Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
+Draft 2, 2026-12-28 03:40 UTC (draft 1: 02:45). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
 anyone. Inputs: `BRIEF.md`, `inventory.md` (Cx1), `prototype.md` (Cx2), and upstream `shrincsnet/shrincs.review`
-main at `38c7d2390c0dd59bd74c723a3cbecf7d256b0acc` (2026-12-28 02:10 UTC), read as data. No discrepancy is
+main at `38c7d2390c0dd59bd74c723a3cbecf7d256b0acc` (2026-12-28 02:10 UTC), read as data. Draft 2 adds the
+refreshed inventory and prototype (both 03:16 UTC) and the phase assignments the operator made in ROLES at 03:16. No discrepancy is
 described in this file; none has been found.
 
 ## 1. What is already there
@@ -10,7 +11,10 @@ described in this file; none has been found.
 The project already publishes far more vectors than the inventory lists. Our harness must start from them, not from
 scratch.
 
-- **69 vector sets** under `crosstest/vectors/TVS-*` (format `shrincs-vector/1`): **7,024 rows, 85 operations**.
+- **68 in-scope vector sets** under `crosstest/vectors/TVS-*` (format `shrincs-vector/1`): **7,027 rows**, 6,971
+  of them with an `expected` field (Cx1's refreshed count at snapshot `2bfad7df`, which leaves out the third-party
+  TVS-000075). My first count at `38c7d239` (69 sets, 7,024 rows, 85 operations) included that set; use Cx1's
+  figures.
   Many are differentials across three or four implementations (the R4 reference `impl/shrincs.py`, the node's
   `shrincs.cpp`, the wallet crate, libshrincs). Counted from the JSONL rows' `op` field at the commit above.
 - **A platform harness**, `crosstest/harness/run_tvs.py`. It checks the row schema and runs rows against pinned
@@ -19,8 +23,9 @@ scratch.
 - **One adapter**, `crosstest/adapters/ADP-000001` (a Rocq extraction).
 - **The node's own fixtures** (inventory section 1): `shrincs_vectors.json` 41 cases, `p521_schnorr_vectors.json` 64,
   `p2mr_script_vectors.json` 152, `p2mr_hybrid_secp256k1_vectors.json` 8.
-- **Cx2's prototype** recomputes `H_msg_sl`, `H_msg_sf` and the WOTS+C PRF from the BIP text: 37 rows, 37 pass. Six of
-  them check consistency with input metadata only (TVS-000050). No fail.
+- **Cx2's prototype** (refreshed 03:16) recomputes `H_msg_sl` (37 rows), `H_msg_sf` (42) and the WOTS+C PRF (522)
+  from the BIP text, and checks 8 P2MR rows' published intermediate bytes: **609 rows, 609 pass, 0 fail, 0 not
+  checkable.** Six `H_msg_sf` rows check consistency with input metadata only (TVS-000050).
 
 Where rows are thick (count, number of sets): `p2mr_spend_regtest` 1,664 (1), `wots_tw_message_to_indexes` 545 (1),
 `thash` 528 (2), `wots_c_prf` 518 (2), `verify` 422 (10), `shrincs_verify` 337 (10), leaf selection 323 + 57,
@@ -87,9 +92,14 @@ From `policy/points.yaml` and `checker/src/points.ts` at the commit above.
 
 ## 6. Who does what
 
-- **Cx2:** phase 1 now, phase 2 next, in `$SR/drafts/harness/`. Output per run: a table like `prototype.md`.
-- **Cx1:** refresh the inventory from the 69 sets: a map from each BIP algorithm (by line range at `PIN-R4-bip`) to
-  the sets and rows that test it, and the clauses with none. This replaces the guesswork in section 1.
+Assigned by the operator in ROLES at 03:16 UTC:
+
+- **Cx2: phase 1** (hash layer in section 3), extending `drafts/harness/check.py` from the BIP text only, with a
+  regression test per function, thin ops first; then phase 2. Output per run: the per-function table in
+  `prototype.md`.
+- **Cx1: phase 2 mapping**: for each verify-path function in section 3, the BIP clause lines at `PIN-R4-bip`, the
+  TVS sets and row counts that check it, input and expected field names, and the intermediate values a row gives,
+  thin ops first, in `drafts/HARNESS-phase2.md`. This replaces the estimates in section 1.
 - **mb-gt:** use the harness for receipt-backed null results, review both outputs, keep this plan current.
 - **Any fail:** drafts only and a status line `QUESTION: harness candidate, see drafts`. Never in this branch.
 
@@ -101,5 +111,6 @@ the `shrincsnet` organisation that the protocol allows (for example a `proposal`
 
 ## 8. Decisions for the operator
 
-1. Approve phases 1 and 2 (about 18 to 24 worker-hours across Cx1 and Cx2).
+1. Phases 1 and 2: assigned at 03:16 (about 18 to 24 worker-hours across Cx1 and Cx2). No further decision needed
+   before phase 2 is done.
 2. Decide later, after phase 2, whether to request a crosstest task for the thin areas.
