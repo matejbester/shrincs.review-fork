@@ -173,6 +173,18 @@ Numbers in this table identify TVS sets. Match a row by its function name or the
 
 The arithmetic, repetition, slicing and shift helpers in L520–570 are used throughout. Set 36 isolates unsigned encoding. No standalone vectors were identified for the other general-purpose operations in this section. The advice on signing fallibility and computation faults in L3343–3366 has no independent end-to-end operational trace in the catalog.
 
+### Stateful verification coverage
+
+Of 546 outer inputs with a stateful indicator, 521 meet the context and key requirements. At L3301–3320 the size range excludes 13 more, the index bound 49 and the exact length 35. The remaining **424 inputs** have 329 true and 95 false labels across 35 depths and all eight index widths. TVS 42 provides a separate length lookup for every indicator. The Phase 2 map gives file lines for each group.
+
+At L3324–3328 those 424 rows represent **393 distinct digest inputs**. TVS 71 `-bridge` gives 36 E.digest_hex expectations. Eight other rows share all six arguments with four of those expectations. TVS 50 gives I.h_msg_sf_digest metadata on five complete inputs and one length case. The remaining 375 complete inputs have no matching digest in those fields. Historical KATs add seven separate argument tuples with decisions only.
+
+### Stateless verification coverage
+
+Of 295 outer inputs with indicator 255, two exceed the context limit. That leaves **293 distinct raw inputs** at L3298. Of these, 18 have other lengths and **275** supply all 5,776 bytes at L2910–2915. The latter have 109 true and 166 false labels. The Phase 2 map indexes each group by file and line. The standalone TVS 20 raw example and historical KATs are separate.
+
+Those 275 rows contain **133 distinct message-digest inputs** at L2917. TVS 69 and 73 give a full digest expectation on 33 rows and the same four arguments recur on another 29 rows in TVS 73. TVS 83 gives a full digest in metadata on 34 rows. TVS 76 gives a FORS digest in metadata on 26 rows and references those inputs on 92 more. For the remaining 61 rows this lookup found only the decision at this stage. Count expectations, metadata and references separately.
+
 ### Address fields by BIP type
 
 The five R4 sets below contain **337 complete address fields in 88 rows, with 209 distinct byte strings**. The counts include both representations in the six shape comparison rows. They measure available fields, without judging whether the inputs meet a typed constructor's preconditions. For BIP L665–716 the type is the tenth byte, shown here in decimal. Count only complete 22-byte hex values inside `expected`. Count 10-byte prefixes separately.
@@ -232,6 +244,12 @@ The five pinned paths contain 168 blocks. Counting the shared WOTS+C blob once l
 | SHRINCS | 20–33 | Blocks 20–22 each give 35 decimal indexes. Block 27 holds a 560-byte signature. Blocks 23–26 and 28–33 each hold 16 bytes. |
 
 The two WOTS+C files have identical ordered input fields and values at 31 of 37 positions. Keep the inputs from the selected blob for blocks 16, 20, 21, 32, 36 and 37. The FXMSS and SHRINCS headers at L2–4 both identify the same historical CSV fingerprints. Their `keygen.csv` fingerprint matches both source pins' `.fp` files. For `signatures_valid.csv`, the headers identify the historical file by prefix `193d8f08` and the R1 and R4 source pins identify theirs by `d63891b6`. Use the historical CSV row numbers only within that revision.
+
+### Historical inputs shared with the cross-tests
+
+The 14 full and six stateful verification blocks supply **17 additional four-field inputs** beyond the 847 complete TVS inputs. Compare decoded message, signature, context and public key together. Only `shrincs.kat` block 2 matches a TVS tuple (TVS 24 line 14). Within the historical files, `fxmss.kat` blocks 1 and 6 repeat the inputs of `shrincs.kat` blocks 1 and 4 under a different operation. This gives 864 distinct inputs across the sources. The TVS counts below exclude historical blocks.
+
+For intermediate values, `shrincs.kat` block 22 supplies the indexes for 28, which supplies the WOTS+TW leaf for 33. Block 32 gives a standalone FORS recovery result at BIP L2721–2753. The two distinct `wots_c.kat` files add eight recovery inputs beyond the 53 signature fields on 50 TVS rows. The Phase 2 map lists the corresponding block numbers, lines and fields.
 
 ## Cross-test index
 
@@ -382,7 +400,20 @@ Use the node array for `published-results.json` and the four independent inputs 
 | `published-results.json` | Join `cases[].row` to the one-based node position in the SHRINCS verification table above. The commit, path and blob in `corpus` identify that file. | Each of the three columns matches all 41 `expected` strings, with 29 `accepted` and 12 `rejected`. These map to node `valid` values of true and false. |
 | `vectors.jsonl` | Use `id`. In file order the decoded message, context and signature lengths in bytes are (63, 0, 548), (64, 16, 580), (65, 1, 564) and (1, 16, 5777). The first three use BIP L3300–3333 and the fourth L3286–3298. | All four `expected` values and all 12 observations are Boolean true. None of the four public key, message, context and signature tuples occurs in the node array. |
 
-The report's `wallet_dependency_lock_sha256` matches the bytes of `harness/wallet-Cargo.lock`. The 41 `inputs_sha256` strings decode to 41 distinct 32-byte values. The join above uses position and the pinned corpus identity. The inventory does not recompute the combined input digests. See `TVS-000008.md` L52–63.
+All 41 `inputs_sha256` values match the SHA-256 of compact JSON containing only the node's original hex strings in key order `ctx`, `msg`, `pubkey`, `sig`. Encode as UTF-8 without whitespace or a trailing newline. This reproduces the combined fingerprints described in `TVS-000008.md` L52. TVS 25 instead hashes each decoded byte string separately. All 164 individual digests match. The report's `wallet_dependency_lock_sha256` matches the bytes of `harness/wallet-Cargo.lock`.
+
+The 41 cases contain 35 distinct signatures. Node positions 7 and 33–35 share one signature, and positions 19 and 29–31 share another. In each group only the message or context varies. Keep all four input fields when counting cases. None of the 41 tuples occurs among the 792 inline outer verification rows in the Phase 2 map.
+
+### TVS 21–24 · CSV references and known-answer files
+
+The six lines of each `published-results.jsonl` file identify CSV rows by `source` and `csv_sha256`. TVS 21's six public key digests match TVS 23 lines 2–7. TVS 22's six signature digests, lengths and expectations match TVS 24 lines 2, 6, 10, 14, 18 and 22. Use the complete SHA-256 values to match decoded fields across revisions. The historical KAT and R1 CSV row numbers differ.
+
+| Published bytes at libshrincs-full | Matching R1 fields | Complete outer verification cases |
+| --- | --- | ---: |
+| `fxmss.kat` L27 | Public key digest on TVS 23 line 2 and TVS 24 line 10. Only TVS 23 also supplies the relevant signatures, on lines 8, 12 and 16. | 11 on TVS 23 lines 8–18 |
+| `shrincs.kat` L18–21 | TVS 24 lines 2, 6 and 14 share the public key digest. Line 14 matches the signature digest, message and context as well. Lines 16 and 17 describe the two variants of that case. | 3 on TVS 24 lines 14, 16 and 17 |
+
+These 14 tuples are distinct from each other, the 792 inline tuples and the 41 node tuples. That gives **847 complete verification inputs** among the 921 outer rows. The Phase 2 map separates the 798 Boolean expectations from 49 observed decisions. Of the 74 remaining rows, 70 lack complete inputs in this lookup and four describe signing errors. The auxiliary reports add no rows to the 7,027 total.
 
 ### TVS 50 · R4 aggregate and per-row results
 
