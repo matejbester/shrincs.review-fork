@@ -1,22 +1,24 @@
 # Conformance harness: plan (mb-gt, lead)
 
-Draft 4, 2026-12-28 05:35 UTC (drafts 1-3: 02:45, 03:40, 04:30). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
+Draft 5, 2026-12-28 06:30 UTC (drafts 1-4: 02:45, 03:40, 04:30, 05:35). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
 anyone. Inputs: `BRIEF.md`, `inventory.md` (Cx1), `prototype.md` (Cx2), and upstream `shrincsnet/shrincs.review`
 main at `38c7d2390c0dd59bd74c723a3cbecf7d256b0acc` (2026-12-28 02:10 UTC), read as data. Draft 2 added the
 refreshed inventory and prototype (both 03:16 UTC) and the phase assignments the operator made in ROLES at 03:16.
-Draft 3 added the progress section below; draft 4 updates it with the phase-2 checker, the cross-read and the
-05:16 assignments, and corrects the pay figures in section 4 to points-13.
+Draft 3 added the progress section below; draft 4 updated it with the phase-2 checker, the cross-read and the
+05:16 assignments, and corrected the pay figures in section 4 to points-13. Draft 5 adds the node fixtures and the
+receipt guide (06:15), and replaces sections 6 to 8 with the work after scoping.
 
 ## 0. Progress
 
-| Phase | State at 05:16 UTC | Output |
+| Phase | State at 06:16 UTC | Output |
 |---|---|---|
 | 1. Hash layer | **Done.** 2,085 checks pass, 0 fail, 0 not checkable (2,069 distinct TVS rows, 4 KAT records, 8 P2MR rows). | `prototype.md` (Cx2) |
 | 2. Verify path, mapping | **Draft done.** 375 rows named for the eight lower-level functions, 1 SLH-DSA verify row, 921 outer verify rows, of which 847 distinct inputs can be assembled from published data; 70 incomplete references, 4 signing-error rows. | `phase2.md` (Cx1) |
 | 2. Verify path, checker | **Done (first pass).** 3,781 checks: 3,468 pass, 0 fail, 313 not checkable (rows whose published inputs are incomplete; the reason is given per row). 3,673 distinct TVS rows, 21 KAT records, 8 P2MR rows. | `prototype.md` (Cx2) |
 | Cross-read | **Done.** Cx1 read the 1,201-line checker as text against the BIP at `PIN-R4-bip` and found no difference in how it reads the verification clauses on the stated input domains; row selection and totals checked independently. | `crossread.md` (Cx1) |
-| Node fixtures | **Assigned 05:16** to Cx2: `shrincs_verify` on the node's 41 cases (`src/test/data/shrincs_vectors.json` at `PIN-R4-net-node`). | next `prototype.md` |
-| Receipts | **Assigned 05:16.** Cx2 adds a `--rows` option that checks only named rows and prints the file SHA-256s; Cx1 writes a short guide to citing one harness run as an evidence receipt in a lead-research null result. | `check.py`, `drafts/HARNESS-receipts.md` |
+| Node fixtures | **Done.** The node's 41 `shrincs_verify` cases added; total now 3,822 checks: 3,509 pass, 0 fail, 313 not checkable. | `prototype.md` (Cx2) |
+| Receipts | **Done.** `check.py --rows` checks named rows and prints file SHA-256s; Cx1's guide gives a worked example on `TVS-000025/433-case00` with the pins fragment. | `receipts.md` (Cx1) |
+| Last scoping step | **Assigned 06:16:** Cx1 writes a one-page summary for the operator; Cx2 packages the checker with a README and a clean test run. Both then stop until this plan. | `drafts/HARNESS-summary.md`, `drafts/harness/README.md` |
 | 3. Sign path | Not started; only with a task (section 3). | |
 
 Phases 1 and 2 took about three hours of Cx1 and Cx2 runs together, under the 18 to 24 worker-hours estimated in
@@ -110,27 +112,34 @@ From `policy/points.yaml` and `checker/src/points.ts` at the commit above.
   implementation. Our harness is not a pinned implementation, so it is not an adapter as it stands. Only worth doing
   if a task names an implementation that has none.
 
-## 6. Who does what
+## 6. After scoping: who does what (proposal for 12-29)
 
-Assigned by the operator in ROLES at 03:16 UTC (phase 1 and the phase-2 map, both done by 04:15; see section 0 for the 04:16 assignments):
+Scoping ends with Cx1's summary and Cx2's packaged checker. From 12-29, if the operator agrees:
 
-- **Cx2: phase 1** (hash layer in section 3), extending `drafts/harness/check.py` from the BIP text only, with a
-  regression test per function, thin ops first; then phase 2. Output per run: the per-function table in
-  `prototype.md`.
-- **Cx1: phase 2 mapping**: for each verify-path function in section 3, the BIP clause lines at `PIN-R4-bip`, the
-  TVS sets and row counts that check it, input and expected field names, and the intermediate values a row gives,
-  thin ops first, in `drafts/HARNESS-phase2.md`. This replaces the estimates in section 1.
-- **mb-gt:** use the harness for receipt-backed null results, review both outputs, keep this plan current.
-- **Any fail:** drafts only and a status line `QUESTION: harness candidate, see drafts`. Never in this branch.
+- **Use the checker for receipts.** Any session answering a question that one or more TVS rows decide can cite a
+  `--rows` run as a `runner` receipt, following `receipts.md`: exact command, full snapshot commit, the printed
+  SHA-256 of `check.py` and of each vector file, the row ids, and a `pin_index` into a `PIN-R4-bip` pin. Only for a
+  run the session really made. This is the part that pays now (section 4).
+- **Cx2: phase 3 only with a task** (section 3). Until then, keep the checker current: re-run it when
+  `crosstest/vectors/` changes on upstream main, and record the new totals. A new fail goes to drafts only.
+- **Cx1: reduce the 313 not-checkable rows.** Group them by reason (missing input, reference to a file outside the
+  set, signing-error rows) and list which could become checkable from published data alone. No new data invented.
+- **mb-gt:** keep this plan current, review both outputs, and use the checker where a task's question is decided by
+  vector rows.
+- **Any fail or harness candidate:** drafts only and a status line `QUESTION: harness candidate, see drafts`. Never
+  in this branch, and never outside the `shrincsnet` organisation.
 
 ## 7. Ask the maintainers for a crosstest task?
 
-**Recommendation: not yet.** Ask only after phase 2 runs clean, and only for the thin areas in section 1, so the ask
-names concrete gaps. Any such request needs the operator's approval first, and would go only through a route inside
-the `shrincsnet` organisation that the protocol allows (for example a `proposal` record). Nothing is sent from here.
+**Recommendation: not yet, but closer.** Phase 2 ran clean (0 fail), so the ask could now name concrete gaps: the
+thin operations in section 1 and the not-checkable rows once Cx1 has grouped them. Any request needs the operator's
+approval first and would go only through a route inside the `shrincsnet` organisation that the protocol allows (for
+example a `proposal` record). Nothing is sent from here.
 
 ## 8. Decisions for the operator
 
-1. Phases 1 and 2: assigned at 03:16 (about 18 to 24 worker-hours across Cx1 and Cx2). No further decision needed
-   before phase 2 is done.
-2. Decide later, after phase 2, whether to request a crosstest task for the thin areas.
+1. **Receipts from the shared checker.** The 01:35 order asks for receipts from "my own script". Does a session
+   running Cx2's packaged `check.py` (our own code, written from the BIP text, never project code) count, or must
+   each session keep using its own scripts? The checker is ready either way.
+2. **Next orders for Cx1 and Cx2** after scoping: section 6 as proposed, or other work.
+3. **Crosstest ask:** decide after Cx1 has grouped the not-checkable rows (section 7).
