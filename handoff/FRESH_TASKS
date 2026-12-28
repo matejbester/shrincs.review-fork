@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 150 of 500 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 151 of 500 rows
 TASK-163307|core-consensus|consensus-validation|COD-net-node-p2mr-policy:1,COD-hashstone-postmerge-core-callers:0
 TASK-163314|core-node|node-resource-monitoring|COD-net-node-p2mr-policy:1
 TASK-163316|core-node|node-resource-monitoring|COD-net-node-p2mr-policy:1
@@ -111,7 +111,6 @@ TASK-992448|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destin
 TASK-992456|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-992518|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-992519|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
-TASK-992530|core-consensus|consensus-validation|COD-net-node-signet-blocktime-option:0
 TASK-992913|core-consensus|consensus-validation|COD-net-node-p2mr-buried-deployment:0
 TASK-992927|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,COD-net-wallet-upstream-vector-tests:0
 TASK-993031|core-consensus|consensus-validation|SPC-net-node-p2mr-spending:2,SPC-net-node-p2mr-overview:2
@@ -146,7 +145,9 @@ TASK-993689|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
 TASK-993706|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
 TASK-993707|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
 TASK-993710|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
+TASK-993772|core-consensus|consensus-validation|COD-net-node-signet-blocktime-option:0
 TASK-993848|core-consensus|consensus-script|COD-net-node-p2mr-test-tree-sighash:0
+TASK-993849|core-consensus|consensus-script|COD-net-node-p2mr-test-tree-sighash:0
 TASK-993870|core-consensus|consensus-validation|COD-net-node-signet-blocktime-option:0
 TASK-993909|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-993913|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
@@ -154,6 +155,7 @@ TASK-121060|core-protocol|formal-proofs|SPC-message-digests:0,SPC-hash-and-prf-f
 TASK-121581|core-protocol|formal-proofs|SPC-sa-main:0,SPC-sa-undetectability:0
 TASK-124329|core-protocol|formal-proofs|COD-libshrincs-c-util:0
 TASK-126223|core-protocol|formal-proofs|SPC-sa-undetectability:0
+TASK-126260|core-protocol|formal-proofs|COD-libshrincs-c-wots-hashes:0
 TASK-126554|core-protocol|formal-proofs|SPC-sa-itsr:2
 TASK-127261|core-protocol|formal-proofs|SPC-sa-main:0
 TASK-152257|core-protocol|reference-vectors|SPC-hashstone-p521-schnorr:0,SPC-golditree-schnorr448:0
@@ -387,7 +389,6 @@ TASK-163191|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
 TASK-163490|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163491|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163492|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
-TASK-163614|core-consensus|consensus-script|COD-hashstone-pr7-sigcache:0
 TASK-163621|core-consensus|consensus-script|COD-hashstone-pr7-sigcache:0
 TASK-163653|core-consensus|consensus-script|COD-hashstone-pr7-sigcache:0
 TASK-163660|core-consensus|consensus-script|COD-hashstone-pr7-sigcache:0
@@ -468,7 +469,6 @@ TASK-993005|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-faest-na
 TASK-993006|auxiliary-apps|aux-wallets-descriptors|SPC-anthropic-000011-faest-naest:0
 TASK-993020|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-psbt-leaves:0
 TASK-993027|core-protocol|formal-proofs|SPC-anthropic-000011-shrincs-security:0,SPC-sa-main:0
-TASK-993029|core-protocol|formal-proofs|SPC-shrincs-md:0,SPC-anthropic-000011-vectors-lean:0
 TASK-993041|core-consensus|consensus-validation|SPC-anthropic-000002-implementations:0
 TASK-993072|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-variant:0
 TASK-993083|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0
