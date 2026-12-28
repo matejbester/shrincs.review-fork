@@ -1,22 +1,27 @@
 # Conformance harness: plan (mb-gt, lead)
 
-Draft 3, 2026-12-28 04:30 UTC (draft 1: 02:45, draft 2: 03:40). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
+Draft 4, 2026-12-28 05:35 UTC (drafts 1-3: 02:45, 03:40, 04:30). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
 anyone. Inputs: `BRIEF.md`, `inventory.md` (Cx1), `prototype.md` (Cx2), and upstream `shrincsnet/shrincs.review`
 main at `38c7d2390c0dd59bd74c723a3cbecf7d256b0acc` (2026-12-28 02:10 UTC), read as data. Draft 2 added the
 refreshed inventory and prototype (both 03:16 UTC) and the phase assignments the operator made in ROLES at 03:16.
-Draft 3 adds the progress section below (outputs at 04:15 UTC, assignments at 04:16).
+Draft 3 added the progress section below; draft 4 updates it with the phase-2 checker, the cross-read and the
+05:16 assignments, and corrects the pay figures in section 4 to points-13.
 
 ## 0. Progress
 
-| Phase | State at 04:16 UTC | Output |
+| Phase | State at 05:16 UTC | Output |
 |---|---|---|
 | 1. Hash layer | **Done.** 2,085 checks pass, 0 fail, 0 not checkable (2,069 distinct TVS rows, 4 KAT records, 8 P2MR rows). | `prototype.md` (Cx2) |
 | 2. Verify path, mapping | **Draft done.** 375 rows named for the eight lower-level functions, 1 SLH-DSA verify row, 921 outer verify rows, of which 847 distinct inputs can be assembled from published data; 70 incomplete references, 4 signing-error rows. | `phase2.md` (Cx1) |
-| 2. Verify path, checker | **Assigned 04:16** to Cx2, in the order WOTS+C and WOTS+TW public key from signature, `xmss_node`, `fxmss_node`, FXMSS and XMSS public key from signature, `fors_node`, `hypertree_verify`, `shrincs_verify` (both paths); rows with incomplete inputs count as not checkable, with the reason. | next `prototype.md` |
-| Cross-read | **Assigned 04:16** to Cx1: a clause-by-clause read of Cx2's checker against the BIP text (read, not run). A difference in reading goes to the cross-read file, not to candidates. | `drafts/HARNESS-crossread.md` |
+| 2. Verify path, checker | **Done (first pass).** 3,781 checks: 3,468 pass, 0 fail, 313 not checkable (rows whose published inputs are incomplete; the reason is given per row). 3,673 distinct TVS rows, 21 KAT records, 8 P2MR rows. | `prototype.md` (Cx2) |
+| Cross-read | **Done.** Cx1 read the 1,201-line checker as text against the BIP at `PIN-R4-bip` and found no difference in how it reads the verification clauses on the stated input domains; row selection and totals checked independently. | `crossread.md` (Cx1) |
+| Node fixtures | **Assigned 05:16** to Cx2: `shrincs_verify` on the node's 41 cases (`src/test/data/shrincs_vectors.json` at `PIN-R4-net-node`). | next `prototype.md` |
+| Receipts | **Assigned 05:16.** Cx2 adds a `--rows` option that checks only named rows and prints the file SHA-256s; Cx1 writes a short guide to citing one harness run as an evidence receipt in a lead-research null result. | `check.py`, `drafts/HARNESS-receipts.md` |
 | 3. Sign path | Not started; only with a task (section 3). | |
 
-Phase 1 took one Cx2 run, well under the 6 to 8 worker-hours estimated in section 3. No fail and no harness candidate so far. No discrepancy is
+Phases 1 and 2 took about three hours of Cx1 and Cx2 runs together, under the 18 to 24 worker-hours estimated in
+section 3. No fail and no harness candidate so far. Once `--rows` exists, a session can cite one harness row as a
+runner receipt; the receipt must name the command, the SHA-256 of the checker and of each vector file, and the row. No discrepancy is
 described in this file; none has been found.
 
 ## 1. What is already there
@@ -80,7 +85,9 @@ From `policy/points.yaml` and `checker/src/points.ts` at the commit above.
 
 - **Evidence receipts on null results.** An accepted null result earns 40, 25 or 10 centipoints depending on how
   many earlier holds its target already has (under 3, under 8, more), times 1.25 with a `runner` or `proof` receipt,
-  then the mission multiplier, along a daily curve up to 15 points. Prose-only null results cap at 4 points a day.
+  then the mission multiplier, along a daily curve up to 15 points. Under points-13 (confirmed by the operator at
+  05:16 UTC 12-28), receipt-backed null pay for the account runs at 100% to 6 points a day, 50% to 9, 25% to 12 and
+  10% to 15; prose-only null results stop at 4 points a day.
   Most open questions sit on targets with hundreds of records, so a typical receipt-backed null is worth about
   0.12 to 0.2 points. **At six a day per worker that is about 1 point a day per worker.** The harness does not
   change the rate; it makes each decisive check faster and keeps every null eligible for the 1.25x.
