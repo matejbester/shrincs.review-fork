@@ -58,7 +58,9 @@ All six rows have a 560-byte signature, a 16-byte message, a 16-byte public seed
 
 ### WOTS+C recovery
 
-At L1820–1826 the inputs are a 514-byte signature, 32-byte digest, 16-byte seed, 8-bit height and 64-bit index. Read I.node_index as a JSON integer for TVS 50 and 62, a hex string with a `0x` prefix for TVS 54 and a decimal string for TVS 60. Preserve the full integer precision. The 50 rows carry 53 signature fields because TVS 62 lines 8–10 each contain two. Count rows and signature fields separately.
+At L1820–1826 the inputs are a 514-byte signature, 32-byte digest, 16-byte seed, 8-bit height and 64-bit index. Read I.node_index as a JSON integer for TVS 50 and 62, a hex string with a `0x` prefix for TVS 54 and a decimal string for TVS 60. Preserve the full integer precision.
+
+**46 of the 50 named rows supply complete signature bytes.** I decoded all 53 signature fields. There are 49 full signatures because TVS 62 lines 8–10 each contain two. The other four fields on TVS 62 lines 11–14 contain 34 bytes each. Their published index arrays sum to 239, 241, 239 and 241 in line order, matching E.digit_sum. The flags describe rejection. Under L488 and L1821 these four inputs cannot establish a recovery result. The field inventory below includes them.
 
 All four named sets supply I.pk_seed, I.node_height and I.node_index. I.message_digest is called I.digest in TVS 54. The 16-byte recovered value, an absent result and equality to a comparison key are distinct checks. A row can supply more than one signature.
 
@@ -414,6 +416,33 @@ Let d be 255 minus the first byte and w be the ceiling of min(d, 64) divided by 
 | **Total** | | **119** | 64, 16, 2, 2, 6, 1, 1, 27 | **103** |
 
 The decoded height and index matched the published fields in all 119 rows. The counter matched in all 67 rows that supply it, and all 36 E.r_hex values matched the randomizer bytes. E true counts E.verify in TVS 67 and E.valid elsewhere. The table includes negative fixtures. Decoding the supplied fields does not establish that the index and length checks passed.
+
+### From the 424 stateful headers to the two recovery calls
+
+**49 rows have all five arguments in published bytes for both calls.** The 36 original bridge rows and eight rows sharing a digest use an expected value. Five TVS 50 rows use input metadata. The other 375 rows need a digest computed at L3326 before recovery. No row in the 424 gives a separate recovered WOTS+C key or recovered FXMSS root in its input, expectation or observation. The final public key field is the target at L3333.
+
+| Argument | FXMSS at L3329 and L2477–2489 | WOTS+C at L2491–2493 and L1820–1828 |
+| --- | --- | --- |
+| Position | `leaf_index` and `leaf_height` decoded above | Same integers as `node_index` and `node_height` |
+| Signature | `signature` is the full suffix starting at 17 + w | First 514 bytes of that suffix, including the two counter bytes |
+| Digest | `message_digest` from the six-argument lookup above | Same 32 bytes, unchanged |
+| Seed | `pk_seed` is the first 16 bytes of the public key | Same 16 bytes |
+
+| Digest source | Rows | True | False | Distinct FXMSS suffixes | Distinct WOTS+C prefixes | Sibling slots |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TVS 71 `-bridge` 1–36 | 36 | 36 | 0 | 36 | 36 | 620 |
+| TVS 71 `-bridge` 49–56 | 8 | 0 | 8 | 8 | 8 | 42 |
+| TVS 50 lines 31–35 | 5 | 3 | 2 | 5 | 5 | 448 |
+| No digest in either lookup | 375 | 290 | 85 | 325 | 311 | 13,439 |
+| **All rows, deduplicating each byte field across groups** | **424** | **329** | **95** | **370** | **352** | **14,549** |
+
+The 49 rows give 49 distinct FXMSS argument tuples and 45 distinct WOTS+C tuples. TVS 71 `-bridge` lines 49–52 share the entire WOTS+C call with lines 3, 9, 27 and 33, respectively. Their authentication paths differ. Lines 53–56 share a digest with an earlier row but use different WOTS+C bytes. Keep all eight outer labels. Without a stored digest, identical signature bytes alone cannot identify a call.
+
+**Counting from the bytes.** For each line in the L3324 table, split the suffix at offset 514. The 390 inline rows supply 13,945 sibling slots, the 26 node cases supply 564 and the eight TVS 23 references supply 40. The 450,720 suffix bytes equal 424 × 514 + 14,549 × 16. The paths have 337 distinct byte strings. Each slot is a supplied sibling at L2500. A missing WOTS+C result ends recovery at L2494–2495, so slot counts do not measure executed hashes. The 11 historical KAT blocks above are separate.
+
+**Checking for published intermediate results.** I compared whole decoded hex fields, including fields inside arrays, in the 96 vector files. None of the 654 fields of length 514 equals one of the 352 prefixes. The only whole fields equal to a full suffix are TVS 20 lines 35 and 37, both matching line 1. Line 35 also matches the seed, index and height, and O.hex equals the target root. Line 37 differs in height. Line 1 carries no independent digest, so I did not transfer either standalone result. This comparison excludes substrings, prose and external fixtures.
+
+TVS 67 supplies an additional check below the digest. For complete rows 1–18, 33 and 34, `meta.nibble_sum` gives 240, 239 and 241 respectively, with 240 on every row of the first range. This is a scalar check for L1659–1661. Lines 35–39 lack that field. A false outer decision alone does not distinguish an absent key at L2494 from a different root at L3333.
 
 ### Intermediate values along the stateless path
 

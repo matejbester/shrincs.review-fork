@@ -1,16 +1,16 @@
 # SHRINCS and P2MR conformance prototype
 
-**2085 pass, 0 fail, 0 not checkable** across 2085 checks.
+**3468 pass, 0 fail, 313 not checkable** across 3781 checks.
 
-2069 distinct TVS rows, 4 KAT records and 8 P2MR rows. TVS-000069 lines 14–17 each have two checks, one for the full message hash and one for the digest split and layer addresses.
+3673 distinct TVS JSONL rows, 21 KAT records and 8 P2MR rows. Some JSONL rows supply both intermediate values and final decisions.
 
-Of 2077 SHRINCS checks, 2061 use published expectations, 10 use recorded reference outputs and 6 check input metadata. The P2MR checks compare intermediate bytes for one two-leaf tree.
+Of 3460 comparable SHRINCS checks, 3303 use published expectations, 151 use recorded reference outputs and 6 check input metadata. The P2MR checks compare intermediate bytes for one two-leaf tree.
 
 ## SHRINCS
 
 The table counts each function once per selected row, even when it returns
 several fields. The expected column includes precondition and range checks.
-The two KAT files repeat the same PRF cases.
+Both WOTS+C KAT files repeat the same PRF cases.
 
 The bridge file adds 36 stateful expected digests. Its signatures use one-, two-
 and eight-byte leaf indexes. The PRF sweep covers each depth byte from 0 to 255
@@ -32,14 +32,25 @@ A passing row makes no claim about whether a signer can use that configuration.
 | `adrs_wots_c_prf` | 10 | 10 | 0 | 0 | 10 | 0 | 0 |
 | `adrs_wots_tw_hash` | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | `base_2b` | 35 | 25 | 10 | 0 | 35 | 0 | 0 |
+| `fors_node` | 59 | 2 | 18 | 0 | 20 | 0 | 39 |
+| `fors_pubkey_from_sig` | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
+| `fxmss_node` | 87 | 2 | 30 | 0 | 32 | 0 | 55 |
+| `fxmss_pubkey_from_sig` | 50 | 0 | 17 | 0 | 17 | 0 | 33 |
 | `h_grind` | 23 | 23 | 0 | 0 | 23 | 0 | 0 |
+| `hypertree_verify` | 46 | 0 | 8 | 0 | 8 | 0 | 38 |
 | `sha256` | 22 | 22 | 0 | 0 | 22 | 0 | 0 |
+| `shrincs_verify` | 921 | 798 | 49 | 0 | 847 | 0 | 74 |
 | `slh_dsa_digest_message` | 4 | 4 | 0 | 0 | 4 | 0 | 0 |
 | `slh_dsa_digest_reduce` | 12 | 12 | 0 | 0 | 12 | 0 | 0 |
+| `slh_dsa_verify` | 9 | 8 | 0 | 0 | 8 | 0 | 1 |
 | `thash` | 528 | 528 | 0 | 0 | 528 | 0 | 0 |
 | `uint_be` | 20 | 20 | 0 | 0 | 20 | 0 | 0 |
 | `wots_c_f` | 262 | 262 | 0 | 0 | 262 | 0 | 0 |
+| `wots_c_pubkey_from_sig` | 436 | 421 | 0 | 0 | 421 | 0 | 15 |
 | `wots_tw_message_to_indexes` | 545 | 545 | 0 | 0 | 545 | 0 | 0 |
+| `wots_tw_pubkey_from_sig` | 7 | 3 | 4 | 0 | 7 | 0 | 0 |
+| `xmss_node` | 40 | 6 | 4 | 0 | 10 | 0 | 30 |
+| `xmss_pubkey_from_sig` | 40 | 1 | 11 | 0 | 12 | 0 | 28 |
 
 The byte comparisons produced 33 distinct stateless digests,
 42 distinct stateful digests and 520 distinct PRF outputs.
@@ -50,8 +61,8 @@ To reproduce the coverage checks and this table, run both commands from the
 worker directory with the snapshot available locally.
 
 ```sh
-python3 -I drafts/harness/test_check.py --snapshot 62b82cd0a3f1a8490bc9dfc8722689b1edac4279
-python3 -I drafts/harness/check.py --snapshot 62b82cd0a3f1a8490bc9dfc8722689b1edac4279
+python3 -I drafts/harness/test_check.py --snapshot b06e9caabf9261704420f962f289e2004d59db57
+python3 -I drafts/harness/check.py --snapshot b06e9caabf9261704420f962f289e2004d59db57
 ```
 
 Omit `--snapshot` to use the local `upstream/main` at the start of each command.
@@ -59,7 +70,7 @@ The script reads local Git objects as data, checks the R4 pins and verifies
 each input blob ID. It stops on changed inputs. It uses Python's standard
 library for byte packing and SHA-256. No project implementation runs.
 
-Review snapshot `62b82cd0a3f1a8490bc9dfc8722689b1edac4279`. The specification is `PIN-R4-bip`,
+Review snapshot `b06e9caabf9261704420f962f289e2004d59db57`. The specification is `PIN-R4-bip`,
 commit `7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de`, file `bip-XXXX.md`, blob `1269d9fabe800d835f1cec0a09066c6c3a4cb763`.
 
 * L405–407, 536, 2807, 2908–2917 and 3286–3328 define the header fields and message framing. The script takes the randomizer from the signature header when present. It binds the other root after the context. On the stateful path it decodes the variable-width index and encodes the index in eight bytes. TVS-000050 also supplies input coordinates that the script checks against the header.
@@ -73,9 +84,29 @@ commit `7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de`, file `bip-XXXX.md`, blob `126
 * L665–835 define the address layouts. The six typed operations compare all 22 bytes. The generic TVS-000074 cases check the published address, type and hash fields, including the ten-byte prefix for type 22. Line 51 compares both published outputs and their inequality for that input only.
 * L852–870 and 900–989 give the SHA-256 and tweaked hash framing. The `thash` rows test the common byte layout for arbitrary supplied messages. They make no claim about admissible caller lengths or library limits. TVS-000060.md L101 defines the affine message encoding (blob `b909f65a4a29ec468a5beeda9d0c7983a3a0d44e`). The sweep includes every length from 0 to 512. The `wots_c_f` cases include all 256 height bytes.
 * L433, 994–1014 and 1659–1660 define the eight-byte padding and digit mapping used for `h_grind`. The comparisons omit historical four-byte variants. L416 and 445–448, 1397–1422 define the 32 message digits and three checksum digits for WOTS-TW. All 35 digits are compared in order.
-* L417–418, 452–460 and 2783–2819 define the digest split. The checks include the 17-byte FORS digest, raw and reduced tree and leaf indexes, discarded bits and trailing bytes. L769–779, 2053–2054 and 2159–2163 give the five layers of address metadata. Neither tree nodes nor signatures are evaluated.
+* L417–418, 452–460 and 2783–2819 define the digest split. The checks include the 17-byte FORS digest, raw and reduced tree and leaf indexes, discarded bits and trailing bytes. L769–779, 2053–2054 and 2159–2163 give the five layers of address metadata. Phase 2 checks the signature decisions separately.
 
-JSONL paths are relative to `crosstest/vectors/`. KAT paths are
+### Phase 2 coverage
+
+The verifier reads public inputs and returns a decision. A correctly rejected
+signature passes its check. A missing input or an out-of-domain helper call
+is **not checkable**. The last column before the result gives the reason in
+those cases. Counts of expected, observed and metadata comparisons exclude them.
+
+* L1323–1327, 1364–1368, 1579–1595, 1652–1664 and 1820–1841 specify chain completion and compression. WOTS+C uses the two-byte counter in the signature. A null result differs from a recovered key that fails a comparison. TVS 62 lines 8–10 each compare two recoveries in one row. Lines 11–14 supply 34 of the required 514 bytes, so a digest sum alone does not count as a key recovery.
+* The WOTS+C total includes 50 named JSONL rows and 382 related rows in TVS 50, 54, 60, 62, 71 and 74. These include recorded signatures from round trips and rows labelled by their original signing operation. Only the R4 verification side is checked. Eight legacy verifier rows and three rows with no signature are outside the comparison, in addition to the four short inputs. The four R4-compatible WOTS+C KAT blocks are separate.
+* L1505–1512, 1735–1745, 1944–1966, 2346–2381, 2586 and 2619–2648 specify independent node computations from published fixture seeds. L2038–2061, 2477–2507 and 2721–2753 reconstruct roots using the supplied siblings. L2148–2165 and 2901–2922 define hypertree and SLH-DSA verification. The eleven TVS 69 verification rows also compare the FORS key and all five layer roots per row. TVS 73 supplies 22 additional FORS keys. The first 36 TVS 71 bridge rows also compare the two-byte WOTS+C counter.
+* L482–518 and the individual entry conditions govern helper inputs. Of 324 historical standalone rows, 100 admit a comparison. For the other 224 the table gives the first failed type or entry condition. Historical exceptions, recursion outcomes and observations with assertions disabled are not verification outputs.
+* L3277–3338 govern both outer paths. Of 921 rows, 792 carry complete inline data, 41 use TVS 25 node references and 14 use TVS 23–24 references. The 847 complete tuples include 798 expected decisions and 49 historical observations. By first byte, 546 are stateful (329 accepted), 295 stateless (109 accepted) and six have empty signatures (all rejected). The other 74 comprise 55 missing public keys, 15 missing base signatures and four signing errors. No signing operation runs. The 41 node decisions are counted once through TVS 25.
+* TVS 23 lines 8–18 use the public key at `fxmss.kat` L27 after checking the SHA-256 on line 2 of TVS 23. Linked rows use the named signature and published key edit. TVS 24 lines 14, 16 and 17 use `shrincs.kat` L18–21 after matching the key and signature fingerprints, context and message. TVS 25 uses the indexed node case and checks all four input lengths and hashes plus the decision.
+* Supplementary blocks use the eight-byte WOTS+C pin, the stateless helpers and raw SLH-DSA cases in `shrincs.kat`, and the three raw SLH-DSA cases in TVS 80. Historical stateful decisions use another specification revision. For TVS 80 the outer checks use the R4 JSONL expectations, without counting duplicate replay inputs.
+
+The review vector tree is `d17b96f159c5e6651e35d202234d0911fad90f21`. The checker reads the blob IDs for
+Phase 2 JSONL files from this fixed tree. The following table lists the Phase 1
+sources and additional pins. The two full KAT files are read at commit `8d3798fe60f03e12ad71669e55e1e993d7737029`
+under `test/spec/vectors/` and checked by blob ID independently of the manifest.
+
+JSONL paths are relative to `crosstest/vectors/`. The PRF cases use
 `test/spec/vectors/wots_c.kat` at the named R4 pins. Lines are one-based.
 
 | Source | Commit or snapshot | Blob |
@@ -98,10 +129,14 @@ JSONL paths are relative to `crosstest/vectors/`. KAT paths are
 | `TVS-000080/vectors.jsonl` | review snapshot | `0bb4c0b551d3657a03fdd1444a56887756cd7f22` |
 | PIN-R4-libshrincs | `e33b4a62a686330f68b043e1c75ff70deeb8db71` | `b082d3a07d192cf5344adde03c5fe049c37ab0ed` |
 | PIN-R4-libshrincs-hgrind | `db679c5747bb63d21c9f4e6859b92b4729a0b672` | `3c579fbde5bbab5c4477b827ad0aeea3805ef18b` |
+| `fxmss.kat` | `8d3798fe60f03e12ad71669e55e1e993d7737029` | `f5331fef8a95ad7a7d7aae534e55892aa1315f56` |
+| `shrincs.kat` | `8d3798fe60f03e12ad71669e55e1e993d7737029` | `2806c3ffb9defb77ea43a3f8112da75e649baad4` |
+| `TVS-000080/r4_replay-part1.kat` | review snapshot | `cfd8afa50dd6c64cfe80b2579c27047d9eb85b00` |
+| `src/test/data/shrincs_vectors.json` | `d8b78453361927175ce9c3c4465bd9294659f26a` | `29175c1f53f024838b0aced093c51f31e63813f2` |
 
 ## SHRINCS per-vector results
 
-Selection uses the exact operation names in the table, with `PRF` covering
+Phase 1 uses the operation names in the table, with `PRF` covering
 `wots_c_prf` and the KAT records. The message hashes use the named fields above.
 `expected` alone means the entire expected object or array was compared.
 A negative signature case can pass its digest check. No generator was run.
@@ -114,18 +149,44 @@ Related operations with other names, such as
 `thash_h2` and `thash_over_cap`, are outside the selection.
 
 
-### `test/spec/vectors/wots_c.kat` (4/4 passed)
+### `TVS-000001/vectors.jsonl` (30 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
-| `libshrincs` | 52 | `PRF` | `output` | pass |
-| `libshrincs-hgrind` | 52 | `PRF` | `output` | pass |
-| `libshrincs` | 190 | `PRF` | `output` | pass |
-| `libshrincs-hgrind` | 190 | `PRF` | `output` | pass |
+| `TVS-000001/451-ctx-255-sf` | 9 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-ctx-256-sf` | 10 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-ctx-255-sl` | 13 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-ctx-256-sl` | 14 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-msg-0-ctx-0` | 15 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafidx-15-depth4` | 16 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafidx-16-depth4` | 17 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafidx-255-depth4` | 18 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafidx-1-depth1` | 19 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafidx-2-depth1` | 20 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-64-valid` | 21 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-64-idx-max` | 22 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-65-valid` | 23 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-65-idx-max` | 24 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-9-valid` | 25 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-9-idx-2p9` | 26 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-9-idx-2p9m1` | 27 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-17-valid` | 28 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-17-idx-2p17` | 29 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-17-idx-2p17m1` | 30 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-63-valid` | 31 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-63-idx-2p63` | 32 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-63-idx-2p63m1` | 33 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-255-valid` | 34 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-leafdepth-255-idx-max` | 35 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-pk-47` | 36 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-pk-49` | 37 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-siglen-minus1` | 38 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-siglen-plus1` | 39 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000001/451-sig-empty` | 40 | `shrincs_verify` | `expected (Boolean)` | pass |
 
-### `TVS-000002/vectors.jsonl` (13/13 passed)
+### `TVS-000002/vectors.jsonl` (13 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000002/434-b0` | 1 | `base_2b` | `expected (precondition)` | pass |
 | `TVS-000002/434-outlen0` | 2 | `base_2b` | `expected (precondition)` | pass |
@@ -141,9 +202,498 @@ Related operations with other names, such as
 | `TVS-000002/434-b33` | 12 | `base_2b` | `observed.r1_reference.result` | pass |
 | `TVS-000002/434-b57` | 13 | `base_2b` | `observed.r1_reference.result` | pass |
 
-### `TVS-000027/vectors.jsonl` (22/22 passed)
+### `TVS-000003/vectors.jsonl` (2 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000003/435-verify-ff` | 14 | `wots_tw_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000003/435-verify-00` | 15 | `wots_tw_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+
+### `TVS-000006/vectors.jsonl` (4 pass, 0 fail, 10 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000006/438-h10-i0` | 1 | `xmss_node` | `node height exceeds 9` | not checkable |
+| `TVS-000006/438-h9-i1` | 2 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000006/438-h8-i2` | 3 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000006/438-h1-i256` | 4 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000006/438-h0-i512` | 5 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000006/438-h0-i2p32` | 6 | `xmss_node` | `node_index outside UInt32` | not checkable |
+| `TVS-000006/438-h0-ineg1` | 7 | `xmss_node` | `node_index outside UInt32` | not checkable |
+| `TVS-000006/438-hneg1` | 8 | `xmss_node` | `node_height outside UInt32` | not checkable |
+| `TVS-000006/438-layer256` | 9 | `xmss_node` | `layer outside UInt8` | not checkable |
+| `TVS-000006/438-tree2p64` | 10 | `xmss_node` | `tree_address outside UInt64` | not checkable |
+| `TVS-000006/438-h0-i511` | 11 | `xmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000006/438-h8-i1` | 12 | `xmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000006/438-h9-i0` | 13 | `xmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000006/438-h9-i0-lmax` | 14 | `xmss_node` | `observed.r1_reference.hex` | pass |
+
+### `TVS-000007/vectors.jsonl` (61 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000007/305-pos-d1-i0` | 43 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d1-i1` | 44 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d8-i2p8m1` | 45 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d9-i2p8` | 46 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d9-i2p9m1` | 47 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d16-i2p16m1` | 48 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d17-i2p16` | 49 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d24-i2p24m1` | 50 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d25-i2p24` | 51 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d32-i2p32m1` | 52 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d33-i2p32` | 53 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d33-i2p33m1` | 54 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d40-i2p40m1` | 55 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d41-i2p40` | 56 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d48-i2p48m1` | 57 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d49-i2p48` | 58 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d56-i2p56m1` | 59 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d57-i2p56` | 60 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d63-i2p63m1` | 61 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d64-i2p63` | 62 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d64-i2p64m1` | 63 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d65-i2p64m1` | 64 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d100-i5` | 65 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d255-i2p64m1` | 66 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d40-i2p32p1-ctx255` | 67 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-pos-d64-i2p32-msg228` | 68 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d1-i2` | 69 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d1-i2p8m1` | 70 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d7-i128` | 71 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d7-i2p8m1` | 72 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d9-i2p9` | 73 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d9-i2p16m1` | 74 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d17-i2p17` | 75 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d25-i2p25` | 76 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d33-i2p33` | 77 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d41-i2p41` | 78 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d49-i2p49` | 79 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d57-i2p57` | 80 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d63-i2p63` | 81 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-range-d63-i2p64m1` | 82 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-i5-valid` | 83 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-index-4-bytes` | 84 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-index-6-bytes` | 85 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-plus-1` | 86 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-minus-1` | 87 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-minus-node` | 88 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-plus-node` | 89 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-as-d34` | 90 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-as-d32` | 91 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-len-d33-as-stateless` | 92 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-size-d255-plus-1` | 93 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-size-d1-minus-1` | 94 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-ctr-lowest` | 95 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-ctr-second` | 96 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-ctr-highest` | 97 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-ctr-invalid` | 98 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-ctr-swapped` | 99 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-move-d9-i256-to-257` | 100 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-move-d9-i256-to-1` | 101 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-move-d64-i2p64m1-to-2p32m1` | 102 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000007/305-move-d33-i2p32-to-0` | 103 | `shrincs_verify` | `expected (Boolean)` | pass |
+
+### `TVS-000008/vectors.jsonl` (4 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `stateful-msg63-empty-ctx` | 1 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `stateful-msg64-binary-ctx` | 2 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `stateful-msg65-one-byte-ctx` | 3 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `stateless-msg1-binary-ctx` | 4 | `shrincs_verify` | `expected (Boolean)` | pass |
+
+### `TVS-000010/vectors.jsonl` (4 pass, 0 fail, 12 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000010/440-kp511-valid` | 1 | `xmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000010/440-kp0-valid` | 2 | `xmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000010/440-kp510-wrong-leaf` | 3 | `xmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000010/440-kp512` | 4 | `xmss_pubkey_from_sig` | `XMSS leaf index exceeds 511` | not checkable |
+| `TVS-000010/440-kp-u32max` | 5 | `xmss_pubkey_from_sig` | `XMSS leaf index exceeds 511` | not checkable |
+| `TVS-000010/440-kp-2p32` | 6 | `xmss_pubkey_from_sig` | `keypair_index outside UInt32` | not checkable |
+| `TVS-000010/440-kp-neg1` | 7 | `xmss_pubkey_from_sig` | `keypair_index outside UInt32` | not checkable |
+| `TVS-000010/440-layer256` | 8 | `xmss_pubkey_from_sig` | `layer outside UInt8` | not checkable |
+| `TVS-000010/440-tree2p64` | 9 | `xmss_pubkey_from_sig` | `tree_address outside UInt64` | not checkable |
+| `TVS-000010/440-lmax-tmax-valid` | 10 | `xmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000010/440-sig703` | 11 | `xmss_pubkey_from_sig` | `XMSS signature has 703 bytes, needs 704` | not checkable |
+| `TVS-000010/440-sig705` | 12 | `xmss_pubkey_from_sig` | `XMSS signature has 705 bytes, needs 704` | not checkable |
+| `TVS-000010/440-sig0` | 13 | `xmss_pubkey_from_sig` | `XMSS signature has 0 bytes, needs 704` | not checkable |
+| `TVS-000010/440-msg15` | 14 | `xmss_pubkey_from_sig` | `message has 15 bytes, needs 16` | not checkable |
+| `TVS-000010/440-msg17` | 15 | `xmss_pubkey_from_sig` | `message has 17 bytes, needs 16` | not checkable |
+| `TVS-000010/440-pkseed15` | 16 | `xmss_pubkey_from_sig` | `pk_seed has 15 bytes, needs 16` | not checkable |
+
+### `TVS-000012/vectors.jsonl` (4 pass, 0 fail, 18 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000012/442-ti0-li0-valid` | 1 | `hypertree_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000012/442-timax-limax-valid` | 2 | `hypertree_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000012/442-ti-2p36` | 3 | `hypertree_verify` | `tree index exceeds 36 bits` | not checkable |
+| `TVS-000012/442-ti-2p37m1` | 4 | `hypertree_verify` | `tree index exceeds 36 bits` | not checkable |
+| `TVS-000012/442-ti-u64max` | 5 | `hypertree_verify` | `tree index exceeds 36 bits` | not checkable |
+| `TVS-000012/442-ti-2p64` | 6 | `hypertree_verify` | `tree_index outside UInt64` | not checkable |
+| `TVS-000012/442-li-512` | 7 | `hypertree_verify` | `leaf index exceeds 511` | not checkable |
+| `TVS-000012/442-li-u32max` | 8 | `hypertree_verify` | `leaf index exceeds 511` | not checkable |
+| `TVS-000012/442-li-2p32` | 9 | `hypertree_verify` | `leaf_index outside UInt32` | not checkable |
+| `TVS-000012/442-both-out` | 10 | `hypertree_verify` | `tree index exceeds 36 bits` | not checkable |
+| `TVS-000012/442-ti-neg1` | 11 | `hypertree_verify` | `tree_index outside UInt64` | not checkable |
+| `TVS-000012/442-li-neg1` | 12 | `hypertree_verify` | `leaf_index outside UInt32` | not checkable |
+| `TVS-000012/442-wrong-ti` | 13 | `hypertree_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000012/442-wrong-li` | 14 | `hypertree_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000012/442-sig3521` | 15 | `hypertree_verify` | `hypertree signature has 3521 bytes, needs 3520` | not checkable |
+| `TVS-000012/442-sig3519` | 16 | `hypertree_verify` | `hypertree signature has 3519 bytes, needs 3520` | not checkable |
+| `TVS-000012/442-sig7040` | 17 | `hypertree_verify` | `hypertree signature has 7040 bytes, needs 3520` | not checkable |
+| `TVS-000012/442-sig0-msg-is-root` | 18 | `hypertree_verify` | `hypertree signature has 0 bytes, needs 3520` | not checkable |
+| `TVS-000012/442-msg15` | 19 | `hypertree_verify` | `message has 15 bytes, needs 16` | not checkable |
+| `TVS-000012/442-msg17` | 20 | `hypertree_verify` | `message has 17 bytes, needs 16` | not checkable |
+| `TVS-000012/442-root15` | 21 | `hypertree_verify` | `sl_root has 15 bytes, needs 16` | not checkable |
+| `TVS-000012/442-root17` | 22 | `hypertree_verify` | `sl_root has 17 bytes, needs 16` | not checkable |
+
+### `TVS-000013/vectors.jsonl` (16 pass, 0 fail, 23 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000013/443-shape2` | 1 | `fxmss_node` | `undefined tree shape` | not checkable |
+| `TVS-000013/443-shape255` | 2 | `fxmss_node` | `undefined tree shape` | not checkable |
+| `TVS-000013/443-shape256` | 3 | `fxmss_node` | `tree_shape outside UInt8` | not checkable |
+| `TVS-000013/443-u3-h251-i0` | 4 | `fxmss_node` | `node below tree depth` | not checkable |
+| `TVS-000013/443-b3-h251-i0` | 5 | `fxmss_node` | `node below tree depth` | not checkable |
+| `TVS-000013/443-u3-h252-i0` | 6 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-u255-h0-i0` | 7 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-u255-hneg1` | 8 | `fxmss_node` | `node_height outside UInt8` | not checkable |
+| `TVS-000013/443-d0-u` | 9 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-d0-b` | 10 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-u3-h255-i1` | 11 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000013/443-b3-h255-i1` | 12 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000013/443-b3-h252-i8` | 13 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000013/443-b3-h252-i7` | 14 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-u3-h254-i2` | 15 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000013/443-u3-h254-i1` | 16 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-b64-h191-i2p64` | 17 | `fxmss_node` | `node_index outside UInt64` | not checkable |
+| `TVS-000013/443-b64-h191-imax` | 18 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-b64-h192-ilast` | 19 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-b65-h190-i0` | 20 | `fxmss_node` | `balanced depth exceeds 64` | not checkable |
+| `TVS-000013/443-b65-root` | 21 | `fxmss_node` | `balanced depth exceeds 64` | not checkable |
+| `TVS-000013/443-b255-root` | 22 | `fxmss_node` | `balanced depth exceeds 64` | not checkable |
+| `TVS-000013/443-u65-h190-i1` | 23 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-u3-h253-i2` | 24 | `fxmss_node` | `index outside unbalanced tree` | not checkable |
+| `TVS-000013/443-u3-h253-i3` | 25 | `fxmss_node` | `index outside unbalanced tree` | not checkable |
+| `TVS-000013/443-u3-h253-i1` | 26 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-u3-h253-i0` | 27 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-u255-h190-i2p64` | 28 | `fxmss_node` | `node_index outside UInt64` | not checkable |
+| `TVS-000013/443-u255-h190-i1` | 29 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-u3-h253-ineg1` | 30 | `fxmss_node` | `node_index outside UInt64` | not checkable |
+| `TVS-000013/443-u3-root` | 31 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-b1-root` | 32 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-b3-root` | 33 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-u255-root` | 34 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000013/443-h256` | 35 | `fxmss_node` | `node_height outside UInt8` | not checkable |
+| `TVS-000013/443-depth256-h0-i0` | 36 | `fxmss_node` | `tree_depth outside UInt8` | not checkable |
+| `TVS-000013/443-depth256-h0-i1` | 37 | `fxmss_node` | `tree_depth outside UInt8` | not checkable |
+| `TVS-000013/443-b3-h252-ineg1` | 38 | `fxmss_node` | `node_index outside UInt64` | not checkable |
+| `TVS-000013/443-pkseed-15` | 39 | `fxmss_node` | `pk_seed has 15 bytes, needs 16` | not checkable |
+
+### `TVS-000015/vectors.jsonl` (10 pass, 0 fail, 16 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000015/445-u3-l254-i1` | 1 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000015/445-u3-l253-i1` | 2 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000015/445-u3-l252-i0` | 3 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000015/445-b1-l254-i0` | 4 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000015/445-b3-l252-i7` | 5 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000015/445-u255-l0-i0` | 6 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000015/445-l255-514` | 7 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+| `TVS-000015/445-l254-i2` | 8 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000015/445-l254-imax` | 9 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000015/445-u3-counter0` | 10 | `fxmss_pubkey_from_sig` | `observed.r1_reference.result` | pass |
+| `TVS-000015/445-u3-badsib` | 11 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000015/445-digest-31` | 12 | `fxmss_pubkey_from_sig` | `digest has 31 bytes, needs 32` | not checkable |
+| `TVS-000015/445-len-529` | 13 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+| `TVS-000015/445-len-531` | 14 | `fxmss_pubkey_from_sig` | `FXMSS signature at given height has 531 bytes, needs 530` | not checkable |
+| `TVS-000015/445-len-546` | 15 | `fxmss_pubkey_from_sig` | `FXMSS signature at given height has 546 bytes, needs 530` | not checkable |
+| `TVS-000015/445-len-514-h254` | 16 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+| `TVS-000015/445-empty` | 17 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+| `TVS-000015/445-s253-at-h254` | 18 | `fxmss_pubkey_from_sig` | `FXMSS signature at given height has 546 bytes, needs 530` | not checkable |
+| `TVS-000015/445-len-4593-h0` | 19 | `fxmss_pubkey_from_sig` | `FXMSS signature at given height has 4593 bytes, needs 4594` | not checkable |
+| `TVS-000015/445-len-4595-h0` | 20 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+| `TVS-000015/445-s0-at-h1` | 21 | `fxmss_pubkey_from_sig` | `FXMSS signature at given height has 4594 bytes, needs 4578` | not checkable |
+| `TVS-000015/445-h256-498` | 22 | `fxmss_pubkey_from_sig` | `leaf_height outside UInt8` | not checkable |
+| `TVS-000015/445-h256-514` | 23 | `fxmss_pubkey_from_sig` | `leaf_height outside UInt8` | not checkable |
+| `TVS-000015/445-hneg1-4610` | 24 | `fxmss_pubkey_from_sig` | `leaf_height outside UInt8` | not checkable |
+| `TVS-000015/445-ineg1` | 25 | `fxmss_pubkey_from_sig` | `leaf_index outside UInt64` | not checkable |
+| `TVS-000015/445-i2p64` | 26 | `fxmss_pubkey_from_sig` | `leaf_index outside UInt64` | not checkable |
+
+### `TVS-000016/vectors.jsonl` (9 pass, 0 fail, 16 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000016/446-h14-i0` | 1 | `fors_node` | `node height exceeds 13` | not checkable |
+| `TVS-000016/446-h2p32m1-i0` | 2 | `fors_node` | `node height exceeds 13` | not checkable |
+| `TVS-000016/446-h2p32-i0` | 3 | `fors_node` | `node_height outside UInt32` | not checkable |
+| `TVS-000016/446-h13-i10` | 4 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000016/446-h12-i20` | 5 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000016/446-h1-i40960` | 6 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000016/446-h0-i81920` | 7 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000016/446-h13-i2p32m1` | 8 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000016/446-h0-i2p32` | 9 | `fors_node` | `node_index outside UInt32` | not checkable |
+| `TVS-000016/446-h0-i0` | 10 | `fors_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000016/446-h0-i81919` | 11 | `fors_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000016/446-h0-i8192` | 12 | `fors_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000016/446-h1-i40959` | 13 | `fors_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000016/446-h12-i19` | 14 | `fors_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000016/446-h13-i0` | 15 | `fors_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000016/446-h13-i9` | 16 | `fors_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000016/446-h13-i9-callermax` | 17 | `fors_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000016/446-h0-i0-typemax` | 18 | `fors_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000016/446-h0-ineg1` | 19 | `fors_node` | `node_index outside UInt32` | not checkable |
+| `TVS-000016/446-hneg1` | 20 | `fors_node` | `node_height outside UInt32` | not checkable |
+| `TVS-000016/446-layer256` | 21 | `fors_node` | `layer outside UInt8` | not checkable |
+| `TVS-000016/446-tree2p64` | 22 | `fors_node` | `tree_address outside UInt64` | not checkable |
+| `TVS-000016/446-kp2p32` | 23 | `fors_node` | `keypair_index outside UInt32` | not checkable |
+| `TVS-000016/446-kpneg1` | 24 | `fors_node` | `keypair_index outside UInt32` | not checkable |
+| `TVS-000016/446-skseed-15` | 25 | `fors_node` | `sk_seed has 15 bytes, needs 16` | not checkable |
+
+### `TVS-000017/vectors.jsonl` (1 pass, 0 fail, 2 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000017/447-h-fxmss-shape2` | 19 | `fxmss_node` | `undefined tree shape` | not checkable |
+| `TVS-000017/447-h-fxmss-b65` | 20 | `fxmss_node` | `balanced depth exceeds 64` | not checkable |
+| `TVS-000017/447-h-fxmss-d0` | 21 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+
+### `TVS-000020/vectors.jsonl` (36 pass, 0 fail, 5 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000020/450-sf-min` | 1 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sf-max` | 2 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sl` | 3 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-ctx-255` | 4 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-empty-msg-ctx` | 5 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-u3-last-leaf` | 6 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-b8-idx255` | 7 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-u255-d9` | 8 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-u255-d65` | 9 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-ctx-256` | 10 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-ctx-256-pk-47` | 11 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-pk-0` | 12 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-pk-47` | 13 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-pk-49` | 14 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-pk-82-seckey` | 15 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sig-empty` | 16 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sig-1-00` | 17 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sig-1-ff` | 18 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sf-547` | 19 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sf-549` | 20 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sf-4618` | 21 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sf-4620` | 22 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sl-5776` | 23 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sl-5778` | 24 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-ind-254-to-253` | 25 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-ind-254-to-255` | 26 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-ind-0-to-1` | 27 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sl-ind-255-to-0` | 28 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-idx-2-depth1` | 29 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-idx-8-depth3` | 30 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-idx-7-depth3` | 31 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-counter-none` | 32 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-auth-flip` | 33 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-sl-other-sfroot` | 34 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000020/450-h-fxmsspk-530` | 35 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000020/450-h-fxmsspk-531` | 36 | `fxmss_pubkey_from_sig` | `FXMSS signature at given height has 531 bytes, needs 530` | not checkable |
+| `TVS-000020/450-h-fxmsspk-h253` | 37 | `fxmss_pubkey_from_sig` | `FXMSS signature at given height has 530 bytes, needs 546` | not checkable |
+| `TVS-000020/450-h-slhverify-ctx256` | 38 | `slh_dsa_verify` | `SLH-DSA context exceeds 255 bytes` | not checkable |
+| `TVS-000020/450-h-htverify-tree2p36` | 39 | `hypertree_verify` | `tree index exceeds 36 bits` | not checkable |
+| `TVS-000020/450-h-htverify-leaf512` | 40 | `hypertree_verify` | `leaf index exceeds 511` | not checkable |
+| `TVS-000020/450-h-htverify-max-inside` | 41 | `hypertree_verify` | `observed.r1_reference.result` | pass |
+
+### `TVS-000022/vectors.jsonl` (19 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000022/compact-depth-8` | 1 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-9` | 2 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-16` | 3 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-17` | 4 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-24` | 5 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-25` | 6 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-32` | 7 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-33` | 8 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-40` | 9 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-41` | 10 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-48` | 11 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-49` | 12 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-56` | 13 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-57` | 14 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-64` | 15 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/compact-depth-65` | 16 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/balanced-index-255` | 17 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/balanced-index-256` | 18 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000022/stateless` | 19 | `shrincs_verify` | `expected (Boolean)` | pass |
+
+### `TVS-000023/vectors.jsonl` (11 pass, 0 fail, 55 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000023/431-bxmss-5-sf-first` | 8 | `shrincs_verify` | `observed.r1_reference.verify` | pass |
+| `TVS-000023/431-bxmss-5-sf-first-bad-pk-seed` | 9 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000023/431-bxmss-5-sf-first-bad-sl-root` | 10 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000023/431-bxmss-5-sf-first-bad-sf-root` | 11 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000023/431-bxmss-5-sf-last` | 12 | `shrincs_verify` | `observed.r1_reference.verify` | pass |
+| `TVS-000023/431-bxmss-5-sf-last-bad-pk-seed` | 13 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000023/431-bxmss-5-sf-last-bad-sl-root` | 14 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000023/431-bxmss-5-sf-last-bad-sf-root` | 15 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000023/431-bxmss-5-sl` | 16 | `shrincs_verify` | `observed.r1_reference.verify` | pass |
+| `TVS-000023/431-bxmss-5-sl-bad-sl-root` | 17 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000023/431-bxmss-5-sl-bad-sf-root` | 18 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000023/431-bxmss-8-sf-first` | 19 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sf-first-bad-pk-seed` | 20 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sf-first-bad-sl-root` | 21 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sf-first-bad-sf-root` | 22 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sf-last` | 23 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sf-last-bad-pk-seed` | 24 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sf-last-bad-sl-root` | 25 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sf-last-bad-sf-root` | 26 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sl` | 27 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sl-bad-sl-root` | 28 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-bxmss-8-sl-bad-sf-root` | 29 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sf-first` | 30 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sf-first-bad-pk-seed` | 31 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sf-first-bad-sl-root` | 32 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sf-first-bad-sf-root` | 33 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sf-last` | 34 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sf-last-bad-pk-seed` | 35 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sf-last-bad-sl-root` | 36 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sf-last-bad-sf-root` | 37 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sl` | 38 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sl-bad-sl-root` | 39 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-5-sl-bad-sf-root` | 40 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sf-first` | 41 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sf-first-bad-pk-seed` | 42 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sf-first-bad-sl-root` | 43 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sf-first-bad-sf-root` | 44 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sf-last` | 45 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sf-last-bad-pk-seed` | 46 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sf-last-bad-sl-root` | 47 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sf-last-bad-sf-root` | 48 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sl` | 49 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sl-bad-sl-root` | 50 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-6-sl-bad-sf-root` | 51 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sf-first` | 52 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sf-first-bad-pk-seed` | 53 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sf-first-bad-sl-root` | 54 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sf-first-bad-sf-root` | 55 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sf-last` | 56 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sf-last-bad-pk-seed` | 57 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sf-last-bad-sl-root` | 58 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sf-last-bad-sf-root` | 59 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sl` | 60 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sl-bad-sl-root` | 61 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-8-sl-bad-sf-root` | 62 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sf-first` | 63 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sf-first-bad-pk-seed` | 64 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sf-first-bad-sl-root` | 65 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sf-first-bad-sf-root` | 66 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sf-last` | 67 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sf-last-bad-pk-seed` | 68 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sf-last-bad-sl-root` | 69 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sf-last-bad-sf-root` | 70 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sl` | 71 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sl-bad-sl-root` | 72 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+| `TVS-000023/431-uxmss-255-sl-bad-sf-root` | 73 | `shrincs_verify` | `CSV public key unavailable` | not checkable |
+
+### `TVS-000024/vectors.jsonl` (3 pass, 0 fail, 15 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000024/432-row1-verify` | 2 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row1-msg` | 4 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row1-idx` | 5 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row2-verify` | 6 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row2-msg` | 8 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row2-idx` | 9 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row3-verify` | 10 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row3-msg` | 12 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row3-idx` | 13 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row4-verify` | 14 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000024/432-row4-msg` | 16 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000024/432-row4-r` | 17 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000024/432-row5-verify` | 18 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row5-msg` | 20 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row5-idx` | 21 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row6-verify` | 22 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row6-msg` | 24 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+| `TVS-000024/432-row6-idx` | 25 | `shrincs_verify` | `CSV base signature unavailable` | not checkable |
+
+### `TVS-000025/vectors.jsonl` (41 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000025/433-case00` | 2 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case01` | 3 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case02` | 4 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case03` | 5 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case04` | 6 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case05` | 7 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case06` | 8 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case07` | 9 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case08` | 10 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case09` | 11 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case10` | 12 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case11` | 13 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case12` | 14 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case13` | 15 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case14` | 16 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case15` | 17 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case16` | 18 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case17` | 19 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case18` | 20 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case19` | 21 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case20` | 22 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case21` | 23 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case22` | 24 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case23` | 25 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case24` | 26 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case25` | 27 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case26` | 28 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case27` | 29 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case28` | 30 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case29` | 31 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case30` | 32 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case31` | 33 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case32` | 34 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case33` | 35 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case34` | 36 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case35` | 37 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case36` | 38 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case37` | 39 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case38` | 40 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case39` | 41 | `shrincs_verify` | `expected (Boolean)` | pass |
+| `TVS-000025/433-case40` | 42 | `shrincs_verify` | `expected (Boolean)` | pass |
+
+### `TVS-000026/vectors.jsonl` (12 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000026/305-sl-leaf511-l0l1-verify` | 12 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-sl-leaf511-l2-verify` | 13 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-sl-leaf511-l3l4-verify` | 14 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-sf-b1-c0-verify` | 15 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-sf-b1-c1-verify` | 16 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-sf-u255-c254-verify` | 17 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-sf-b8-c255-ctx255-verify` | 18 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-vf-ctr65535` | 19 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-vf-d255-imax-ctr65535` | 20 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-neg-optrand-15-verify` | 22 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-neg-optrand-17-verify` | 24 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000026/305-neg-optrand-0-verify` | 26 | `shrincs_verify` | `observed.r1_reference.result` | pass |
+
+### `TVS-000027/vectors.jsonl` (22 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000027/neg-b0` | 1 | `base_2b` | `expected (precondition)` | pass |
 | `TVS-000027/neg-b-minus1` | 2 | `base_2b` | `expected (precondition)` | pass |
@@ -168,9 +718,101 @@ Related operations with other names, such as
 | `TVS-000027/wide-b57-u64-boundary` | 21 | `base_2b` | `expected` | pass |
 | `TVS-000027/wide-b65-u64-shift-loss` | 22 | `base_2b` | `expected` | pass |
 
-### `TVS-000036/vectors.jsonl` (20/20 passed)
+### `TVS-000028/vectors.jsonl` (2 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000028/pos-caller-verify-roundtrip` | 25 | `wots_tw_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000028/pos-caller-verify-all-ff` | 26 | `wots_tw_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+
+### `TVS-000031/vectors.jsonl` (6 pass, 0 fail, 20 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000031/neg-height-10` | 1 | `xmss_node` | `node height exceeds 9` | not checkable |
+| `TVS-000031/neg-height-u32max` | 2 | `xmss_node` | `node height exceeds 9` | not checkable |
+| `TVS-000031/neg-height-2p32` | 3 | `xmss_node` | `node_height outside UInt32` | not checkable |
+| `TVS-000031/neg-h0-idx-512` | 4 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000031/neg-h1-idx-256` | 5 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000031/neg-h2-idx-128` | 6 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000031/neg-h8-idx-2` | 7 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000031/neg-h9-idx-1` | 8 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000031/neg-h0-idx-u32max` | 9 | `xmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000031/neg-height-minus1` | 10 | `xmss_node` | `node_height outside UInt32` | not checkable |
+| `TVS-000031/neg-idx-minus1-h0` | 11 | `xmss_node` | `node_index outside UInt32` | not checkable |
+| `TVS-000031/neg-idx-2p32-h0` | 12 | `xmss_node` | `node_index outside UInt32` | not checkable |
+| `TVS-000031/neg-layer-minus1` | 13 | `xmss_node` | `layer outside UInt8` | not checkable |
+| `TVS-000031/neg-layer-256` | 14 | `xmss_node` | `layer outside UInt8` | not checkable |
+| `TVS-000031/neg-tree-minus1` | 15 | `xmss_node` | `tree_address outside UInt64` | not checkable |
+| `TVS-000031/neg-tree-2p64` | 16 | `xmss_node` | `tree_address outside UInt64` | not checkable |
+| `TVS-000031/neg-skseed-15b` | 17 | `xmss_node` | `sk_seed has 15 bytes, needs 16` | not checkable |
+| `TVS-000031/neg-skseed-17b` | 18 | `xmss_node` | `sk_seed has 17 bytes, needs 16` | not checkable |
+| `TVS-000031/neg-pkseed-15b` | 19 | `xmss_node` | `pk_seed has 15 bytes, needs 16` | not checkable |
+| `TVS-000031/neg-pkseed-17b` | 20 | `xmss_node` | `pk_seed has 17 bytes, needs 16` | not checkable |
+| `TVS-000031/pos-h0-idx-0` | 21 | `xmss_node` | `expected.output_hex` | pass |
+| `TVS-000031/pos-h0-idx-511` | 22 | `xmss_node` | `expected.output_hex` | pass |
+| `TVS-000031/pos-h0-idx-511-max-layer-tree` | 23 | `xmss_node` | `expected.output_hex` | pass |
+| `TVS-000031/pos-h1-idx-0` | 24 | `xmss_node` | `expected.output_hex` | pass |
+| `TVS-000031/pos-h1-idx-255` | 25 | `xmss_node` | `expected.output_hex` | pass |
+| `TVS-000031/pos-h2-idx-127` | 26 | `xmss_node` | `expected.output_hex` | pass |
+
+### `TVS-000033/vectors.jsonl` (3 pass, 0 fail, 18 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000033/ti-2p36` | 1 | `hypertree_verify` | `tree index exceeds 36 bits` | not checkable |
+| `TVS-000033/ti-u64max` | 2 | `hypertree_verify` | `tree index exceeds 36 bits` | not checkable |
+| `TVS-000033/ti-2p64` | 3 | `hypertree_verify` | `tree_index outside UInt64` | not checkable |
+| `TVS-000033/ti-neg1` | 4 | `hypertree_verify` | `tree_index outside UInt64` | not checkable |
+| `TVS-000033/li-512` | 5 | `hypertree_verify` | `leaf index exceeds 511` | not checkable |
+| `TVS-000033/li-u32max` | 6 | `hypertree_verify` | `leaf index exceeds 511` | not checkable |
+| `TVS-000033/li-2p32` | 7 | `hypertree_verify` | `leaf_index outside UInt32` | not checkable |
+| `TVS-000033/li-neg1` | 8 | `hypertree_verify` | `leaf_index outside UInt32` | not checkable |
+| `TVS-000033/both-out` | 9 | `hypertree_verify` | `tree index exceeds 36 bits` | not checkable |
+| `TVS-000033/sig-short-3519` | 10 | `hypertree_verify` | `hypertree signature has 3519 bytes, needs 3520` | not checkable |
+| `TVS-000033/sig-empty-0` | 11 | `hypertree_verify` | `hypertree signature has 0 bytes, needs 3520` | not checkable |
+| `TVS-000033/sig-long-3521` | 12 | `hypertree_verify` | `hypertree signature has 3521 bytes, needs 3520` | not checkable |
+| `TVS-000033/msg-short-15-zero` | 13 | `hypertree_verify` | `message has 15 bytes, needs 16` | not checkable |
+| `TVS-000033/msg-long-17` | 14 | `hypertree_verify` | `message has 17 bytes, needs 16` | not checkable |
+| `TVS-000033/pkseed-short-15` | 15 | `hypertree_verify` | `pk_seed has 15 bytes, needs 16` | not checkable |
+| `TVS-000033/pkseed-long-17` | 16 | `hypertree_verify` | `pk_seed has 17 bytes, needs 16` | not checkable |
+| `TVS-000033/slroot-short-15` | 17 | `hypertree_verify` | `sl_root has 15 bytes, needs 16` | not checkable |
+| `TVS-000033/slroot-long-17` | 18 | `hypertree_verify` | `sl_root has 17 bytes, needs 16` | not checkable |
+| `TVS-000033/valid-lower-edge` | 19 | `hypertree_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000033/valid-upper-edge` | 20 | `hypertree_verify` | `observed.r1_reference.result` | pass |
+| `TVS-000033/valid-wrong-root` | 21 | `hypertree_verify` | `observed.r1_reference.result` | pass |
+
+### `TVS-000034/vectors.jsonl` (7 pass, 0 fail, 16 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000034/440-kp-512` | 1 | `xmss_pubkey_from_sig` | `XMSS leaf index exceeds 511` | not checkable |
+| `TVS-000034/440-kp-513` | 2 | `xmss_pubkey_from_sig` | `XMSS leaf index exceeds 511` | not checkable |
+| `TVS-000034/440-kp-65535` | 3 | `xmss_pubkey_from_sig` | `XMSS leaf index exceeds 511` | not checkable |
+| `TVS-000034/440-kp-u32max` | 4 | `xmss_pubkey_from_sig` | `XMSS leaf index exceeds 511` | not checkable |
+| `TVS-000034/440-kp-2p32` | 5 | `xmss_pubkey_from_sig` | `keypair_index outside UInt32` | not checkable |
+| `TVS-000034/440-kp-512-short-sig` | 6 | `xmss_pubkey_from_sig` | `XMSS signature has 0 bytes, needs 704` | not checkable |
+| `TVS-000034/440-kp-neg1` | 7 | `xmss_pubkey_from_sig` | `keypair_index outside UInt32` | not checkable |
+| `TVS-000034/440-layer-256` | 8 | `xmss_pubkey_from_sig` | `layer outside UInt8` | not checkable |
+| `TVS-000034/440-layer-neg1` | 9 | `xmss_pubkey_from_sig` | `layer outside UInt8` | not checkable |
+| `TVS-000034/440-tree-2p64` | 10 | `xmss_pubkey_from_sig` | `tree_address outside UInt64` | not checkable |
+| `TVS-000034/440-tree-neg1` | 11 | `xmss_pubkey_from_sig` | `tree_address outside UInt64` | not checkable |
+| `TVS-000034/440-sig-703` | 12 | `xmss_pubkey_from_sig` | `XMSS signature has 703 bytes, needs 704` | not checkable |
+| `TVS-000034/440-sig-705` | 13 | `xmss_pubkey_from_sig` | `XMSS signature has 705 bytes, needs 704` | not checkable |
+| `TVS-000034/440-msg-15` | 14 | `xmss_pubkey_from_sig` | `message has 15 bytes, needs 16` | not checkable |
+| `TVS-000034/440-msg-17` | 15 | `xmss_pubkey_from_sig` | `message has 17 bytes, needs 16` | not checkable |
+| `TVS-000034/440-pkseed-15` | 16 | `xmss_pubkey_from_sig` | `pk_seed has 15 bytes, needs 16` | not checkable |
+| `TVS-000034/440-valid-kp-0-roundtrip` | 17 | `xmss_pubkey_from_sig` | `observed.r1_reference.output_hex` | pass |
+| `TVS-000034/440-valid-kp-1-roundtrip` | 18 | `xmss_pubkey_from_sig` | `observed.r1_reference.output_hex` | pass |
+| `TVS-000034/440-valid-kp-511-roundtrip` | 19 | `xmss_pubkey_from_sig` | `observed.r1_reference.output_hex` | pass |
+| `TVS-000034/440-valid-synth-kp-0` | 20 | `xmss_pubkey_from_sig` | `observed.r1_reference.output_hex` | pass |
+| `TVS-000034/440-valid-synth-kp-511` | 21 | `xmss_pubkey_from_sig` | `observed.r1_reference.output_hex` | pass |
+| `TVS-000034/440-valid-layer-4-tree-max36` | 22 | `xmss_pubkey_from_sig` | `observed.r1_reference.output_hex` | pass |
+| `TVS-000034/440-valid-layer-255-tree-u64max` | 23 | `xmss_pubkey_from_sig` | `observed.r1_reference.output_hex` | pass |
+
+### `TVS-000036/vectors.jsonl` (20 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `036-u8-below` | 1 | `uint_be` | `expected` | pass |
 | `036-u8-zero` | 2 | `uint_be` | `expected` | pass |
@@ -193,20 +835,224 @@ Related operations with other names, such as
 | `036-u64-last` | 19 | `uint_be` | `expected` | pass |
 | `036-u64-above` | 20 | `uint_be` | `expected` | pass |
 
-### `TVS-000050/vectors.jsonl` (6/6 passed)
+### `TVS-000038/vectors.jsonl` (6 pass, 0 fail, 15 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
+| `TVS-000038/445-sig-short-1` | 1 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+| `TVS-000038/445-sig-long-1` | 2 | `fxmss_pubkey_from_sig` | `FXMSS signature at given height has 531 bytes, needs 530` | not checkable |
+| `TVS-000038/445-sig-empty` | 3 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+| `TVS-000038/445-sig-wots-only-h254` | 4 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+| `TVS-000038/445-sig-height-mismatch` | 5 | `fxmss_pubkey_from_sig` | `FXMSS signature at given height has 530 bytes, needs 546` | not checkable |
+| `TVS-000038/445-sig-over-max` | 6 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+| `TVS-000038/445-height-256` | 7 | `fxmss_pubkey_from_sig` | `leaf_height outside UInt8` | not checkable |
+| `TVS-000038/445-height-neg1` | 8 | `fxmss_pubkey_from_sig` | `leaf_height outside UInt8` | not checkable |
+| `TVS-000038/445-index-neg1` | 9 | `fxmss_pubkey_from_sig` | `leaf_index outside UInt64` | not checkable |
+| `TVS-000038/445-index-2p64` | 10 | `fxmss_pubkey_from_sig` | `leaf_index outside UInt64` | not checkable |
+| `TVS-000038/445-digest-31` | 11 | `fxmss_pubkey_from_sig` | `digest has 31 bytes, needs 32` | not checkable |
+| `TVS-000038/445-digest-33` | 12 | `fxmss_pubkey_from_sig` | `digest has 33 bytes, needs 32` | not checkable |
+| `TVS-000038/445-pkseed-15` | 13 | `fxmss_pubkey_from_sig` | `pk_seed has 15 bytes, needs 16` | not checkable |
+| `TVS-000038/445-pkseed-17` | 14 | `fxmss_pubkey_from_sig` | `pk_seed has 17 bytes, needs 16` | not checkable |
+| `TVS-000038/445-bad-wotsc-sum` | 15 | `fxmss_pubkey_from_sig` | `observed.r1_reference.result` | pass |
+| `TVS-000038/445-h254-i1-valid` | 16 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000038/445-h253-i2-valid` | 17 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000038/445-h0-i0-max-valid` | 18 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000038/445-h0-u64max-valid` | 19 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000038/445-h254-u64max-valid` | 20 | `fxmss_pubkey_from_sig` | `observed.r1_reference.hex` | pass |
+| `TVS-000038/445-h255-i0-depth0` | 21 | `fxmss_pubkey_from_sig` | `FXMSS signature outside 530–4594 bytes` | not checkable |
+
+### `TVS-000040/vectors.jsonl` (13 pass, 0 fail, 28 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000040/443-shape-2` | 1 | `fxmss_node` | `undefined tree shape` | not checkable |
+| `TVS-000040/443-shape-255` | 2 | `fxmss_node` | `undefined tree shape` | not checkable |
+| `TVS-000040/443-shape-neg1` | 3 | `fxmss_node` | `tree_shape outside UInt8` | not checkable |
+| `TVS-000040/443-shape-2-precedence` | 4 | `fxmss_node` | `undefined tree shape` | not checkable |
+| `TVS-000040/443-u-depth-exceed-by1` | 5 | `fxmss_node` | `node below tree depth` | not checkable |
+| `TVS-000040/443-b-depth-exceed-by1` | 6 | `fxmss_node` | `node below tree depth` | not checkable |
+| `TVS-000040/443-u-d0-h254` | 7 | `fxmss_node` | `node below tree depth` | not checkable |
+| `TVS-000040/443-b-d64-h190` | 8 | `fxmss_node` | `node below tree depth` | not checkable |
+| `TVS-000040/443-depth-precedes-idx` | 9 | `fxmss_node` | `node below tree depth` | not checkable |
+| `TVS-000040/443-root-idx1-u` | 10 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000040/443-root-idx1-b` | 11 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000040/443-b-d3-h252-idx8` | 12 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000040/443-b-d3-h254-idx2` | 13 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000040/443-u-d3-h254-idx2` | 14 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000040/443-idx-precedes-bxmss-depth` | 15 | `fxmss_node` | `node index out of range at this height` | not checkable |
+| `TVS-000040/443-b-d65-root` | 16 | `fxmss_node` | `balanced depth exceeds 64` | not checkable |
+| `TVS-000040/443-b-d255-root` | 17 | `fxmss_node` | `balanced depth exceeds 64` | not checkable |
+| `TVS-000040/443-b-d65-leaf` | 18 | `fxmss_node` | `balanced depth exceeds 64` | not checkable |
+| `TVS-000040/443-u-d3-h253-idx2` | 19 | `fxmss_node` | `index outside unbalanced tree` | not checkable |
+| `TVS-000040/443-u-d3-h252-idx3` | 20 | `fxmss_node` | `index outside unbalanced tree` | not checkable |
+| `TVS-000040/443-u-d255-h0-idx2` | 21 | `fxmss_node` | `index outside unbalanced tree` | not checkable |
+| `TVS-000040/443-idx-neg1-u` | 22 | `fxmss_node` | `node_index outside UInt64` | not checkable |
+| `TVS-000040/443-idx-neg1-b` | 23 | `fxmss_node` | `node_index outside UInt64` | not checkable |
+| `TVS-000040/443-height-256` | 24 | `fxmss_node` | `node_height outside UInt8` | not checkable |
+| `TVS-000040/443-height-neg1-u255` | 25 | `fxmss_node` | `node_height outside UInt8` | not checkable |
+| `TVS-000040/443-depth-256-u-leaf` | 26 | `fxmss_node` | `tree_depth outside UInt8` | not checkable |
+| `TVS-000040/443-depth-neg1-u` | 27 | `fxmss_node` | `tree_depth outside UInt8` | not checkable |
+| `TVS-000040/443-idx-2p64-b64` | 28 | `fxmss_node` | `node_index outside UInt64` | not checkable |
+| `TVS-000040/443-pos-u-d1-root` | 29 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-u-d1-lchild` | 30 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-u-d1-rchild` | 31 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-b-d1-root` | 32 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-u-d3-root` | 33 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-u-d3-rleaf-d1` | 34 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-b-d3-root` | 35 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-b-d3-maxleaf` | 36 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-b-d64-maxleaf` | 37 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-u-d255-leaf0` | 38 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-pos-u-d255-leaf1` | 39 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-depth0-u-root-accepted` | 40 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+| `TVS-000040/443-depth0-b-root-accepted` | 41 | `fxmss_node` | `observed.r1_reference.hex` | pass |
+
+### `TVS-000041/vectors.jsonl` (9 pass, 0 fail, 23 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000041/neg-height-14` | 1 | `fors_node` | `node height exceeds 13` | not checkable |
+| `TVS-000041/neg-height-15` | 2 | `fors_node` | `node height exceeds 13` | not checkable |
+| `TVS-000041/neg-height-u32max` | 3 | `fors_node` | `node height exceeds 13` | not checkable |
+| `TVS-000041/neg-height-u32overflow` | 4 | `fors_node` | `node_height outside UInt32` | not checkable |
+| `TVS-000041/neg-index-h0-81920` | 5 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000041/neg-index-h1-40960` | 6 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000041/neg-index-h2-20480` | 7 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000041/neg-index-h12-20` | 8 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000041/neg-index-h13-10` | 9 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000041/neg-index-h13-u32max` | 10 | `fors_node` | `node index out of range at this height` | not checkable |
+| `TVS-000041/neg-index-h0-u32overflow` | 11 | `fors_node` | `node_index outside UInt32` | not checkable |
+| `TVS-000041/neg-type-height-minus1` | 12 | `fors_node` | `node_height outside UInt32` | not checkable |
+| `TVS-000041/neg-type-index-minus1` | 13 | `fors_node` | `node_index outside UInt32` | not checkable |
+| `TVS-000041/neg-type-layer-minus1` | 14 | `fors_node` | `layer outside UInt8` | not checkable |
+| `TVS-000041/neg-type-layer-256` | 15 | `fors_node` | `layer outside UInt8` | not checkable |
+| `TVS-000041/neg-type-tree-minus1` | 16 | `fors_node` | `tree_address outside UInt64` | not checkable |
+| `TVS-000041/neg-type-tree-2p64` | 17 | `fors_node` | `tree_address outside UInt64` | not checkable |
+| `TVS-000041/neg-type-keypair-minus1` | 18 | `fors_node` | `keypair_index outside UInt32` | not checkable |
+| `TVS-000041/neg-type-keypair-2p32` | 19 | `fors_node` | `keypair_index outside UInt32` | not checkable |
+| `TVS-000041/neg-type-skseed-15` | 20 | `fors_node` | `sk_seed has 15 bytes, needs 16` | not checkable |
+| `TVS-000041/neg-type-skseed-17` | 21 | `fors_node` | `sk_seed has 17 bytes, needs 16` | not checkable |
+| `TVS-000041/neg-type-pkseed-15` | 22 | `fors_node` | `pk_seed has 15 bytes, needs 16` | not checkable |
+| `TVS-000041/neg-type-pkseed-17` | 23 | `fors_node` | `pk_seed has 17 bytes, needs 16` | not checkable |
+| `TVS-000041/pos-h0-i0` | 24 | `fors_node` | `observed.r1_spec_model.hex` | pass |
+| `TVS-000041/pos-h0-i8192` | 25 | `fors_node` | `observed.r1_spec_model.hex` | pass |
+| `TVS-000041/pos-h0-i81919` | 26 | `fors_node` | `observed.r1_spec_model.hex` | pass |
+| `TVS-000041/pos-h1-i0` | 27 | `fors_node` | `observed.r1_spec_model.hex` | pass |
+| `TVS-000041/pos-h1-i40959` | 28 | `fors_node` | `observed.r1_spec_model.hex` | pass |
+| `TVS-000041/pos-h2-i0` | 29 | `fors_node` | `observed.r1_spec_model.hex` | pass |
+| `TVS-000041/pos-h2-i20479` | 30 | `fors_node` | `observed.r1_spec_model.hex` | pass |
+| `TVS-000041/pos-h0-i0-callermax` | 31 | `fors_node` | `observed.r1_spec_model.hex` | pass |
+| `TVS-000041/pos-h0-i0-typemax` | 32 | `fors_node` | `observed.r1_spec_model.hex` | pass |
+
+### `TVS-000044/vectors.jsonl` (2 pass, 0 fail, 2 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000044/helper-fxmss-node-shape2` | 32 | `fxmss_node` | `undefined tree shape` | not checkable |
+| `TVS-000044/helper-fxmss-node-bxmss-d65` | 33 | `fxmss_node` | `balanced depth exceeds 64` | not checkable |
+| `TVS-000044/helper-fxmss-node-uxmss-d0` | 34 | `fxmss_node` | `expected.node` | pass |
+| `TVS-000044/helper-fxmss-node-bxmss-d0` | 35 | `fxmss_node` | `expected.node` | pass |
+
+### `TVS-000049/vectors.jsonl` (45 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000049/valid-d1-i0` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d1-imax` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d7-i0` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d7-imax` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d8-i0` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d8-imax` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d9-i0` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d9-imax` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d31-i0` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d31-imax` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d32-i0` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d32-imax` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d33-i0` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d33-imax` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d63-i0` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d63-imax` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d64-i0` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d64-imax` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d65-i0` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d65-imax` | 20 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d128-i0` | 21 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d128-imax` | 22 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d255-i0` | 23 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d255-imax` | 24 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d64-bit63` | 25 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d65-bit63` | 26 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-d66-bit63` | 27 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-range-d1` | 28 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-range-d7` | 29 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-range-d9` | 30 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-range-d31` | 31 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-range-d33` | 32 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-range-d63` | 33 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-sum-d1` | 34 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-sum-d16` | 35 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-ctx0` | 36 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-ctx21` | 37 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/valid-ctx255` | 38 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-ctx256` | 39 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-len-plus1` | 40 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-len-minus1` | 41 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-empty` | 42 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-pk47` | 43 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-pk49` | 44 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000049/reject-indicator-other` | 45 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000050/vectors.jsonl` (42 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000050/counter-min-0` | 1 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/counter-min-255` | 2 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/counter-min-256` | 3 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/counter-min-256-le-swap` | 4 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/counter-max-65535-valid` | 5 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/counter-max-65535-badsum-239` | 6 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/counter-max-65535-badsum-241` | 7 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/counter-main4b-min-0-rejected-by-8b` | 8 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/nonminimal-c1-base` | 9 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/nonminimal-c2-counter-swap` | 10 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/nonminimal-c2-valid-chains` | 11 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/dual-valid-4b-8b-same-counter-0` | 12 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/badsum-239-chain0-zero` | 13 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/badsum-241-chain0-max` | 14 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/badsum-239-chain31-zero` | 15 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/badsum-241-chain31-max` | 16 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/chain0-bitflip-recovers-wrong-pk` | 17 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/chain31-bitflip-recovers-wrong-pk` | 18 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-uxmss-d0-h255-i0` | 19 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-bxmss-d0-h255-i0` | 20 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-uxmss-d1-h254-i0` | 21 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-bxmss-d1-h254-i1` | 22 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-uxmss-d64-h191-i_u32max` | 23 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-bxmss-d64-h191-i_u32max_plus1` | 24 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-uxmss-d64-h191-i_asym` | 25 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-bxmss-d64-h191-i_u64max` | 26 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-uxmss-d255-h0-i0` | 27 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-bxmss-d255-h0-i_u32max` | 28 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-uxmss-d255-h0-i_u32max_plus1` | 29 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
+| `TVS-000050/coord-bxmss-d255-h0-i_u64max` | 30 | `wots_c_pubkey_from_sig` | `expected.recovered_pk_8byte` | pass |
 | `TVS-000050/verify-e2e-counter0-d1` | 31 | `H_msg_sf` | `input.h_msg_sf_digest` | pass |
+| `TVS-000050/verify-e2e-counter0-d1` | 31 | `shrincs_verify` | `expected.valid` | pass |
 | `TVS-000050/verify-e2e-counter256-d64-u32p1` | 32 | `H_msg_sf` | `input.h_msg_sf_digest` | pass |
+| `TVS-000050/verify-e2e-counter256-d64-u32p1` | 32 | `shrincs_verify` | `expected.valid` | pass |
 | `TVS-000050/verify-e2e-nonminimal-c2-valid-d64` | 33 | `H_msg_sf` | `input.h_msg_sf_digest` | pass |
+| `TVS-000050/verify-e2e-nonminimal-c2-valid-d64` | 33 | `shrincs_verify` | `expected.valid` | pass |
 | `TVS-000050/verify-e2e-nonminimal-c2-swap-d64` | 34 | `H_msg_sf` | `input.h_msg_sf_digest` | pass |
+| `TVS-000050/verify-e2e-nonminimal-c2-swap-d64` | 34 | `shrincs_verify` | `expected.valid` | pass |
 | `TVS-000050/verify-e2e-badsum239-d255` | 35 | `H_msg_sf` | `input.h_msg_sf_digest` | pass |
+| `TVS-000050/verify-e2e-badsum239-d255` | 35 | `shrincs_verify` | `expected.valid` | pass |
 | `TVS-000050/verify-e2e-extra-chains-32-35-d1` | 36 | `H_msg_sf` | `input.h_msg_sf_digest` | pass |
+| `TVS-000050/verify-e2e-extra-chains-32-35-d1` | 36 | `shrincs_verify` | `expected.valid` | pass |
 
-### `TVS-000054/vectors.jsonl` (63/63 passed)
+### `TVS-000054/vectors.jsonl` (75 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000054/adrs-prf-min-zero` | 1 | `adrs_wots_c_prf` | `expected.adrs` | pass |
 | `TVS-000054/adrs-prf-bal-d1-c14` | 2 | `adrs_wots_c_prf` | `expected.adrs` | pass |
@@ -271,10 +1117,138 @@ Related operations with other names, such as
 | `TVS-000054/hgrind-ctr-0100-carry` | 70 | `h_grind` | `expected.out16_pad8, nibble_sum_pad8, constant_sum_hit_pad8` | pass |
 | `TVS-000054/hgrind-ctr-8000-msb` | 71 | `h_grind` | `expected.out16_pad8, nibble_sum_pad8, constant_sum_hit_pad8` | pass |
 | `TVS-000054/hgrind-ctr-ffff-max` | 72 | `h_grind` | `expected.out16_pad8, nibble_sum_pad8, constant_sum_hit_pad8` | pass |
+| `TVS-000054/wots-c-rt-allzero` | 73 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000054/wots-c-rt-allff-max` | 74 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000054/wots-c-rt-highbit-80` | 75 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000054/wots-c-rt-nibbles-0ff0` | 76 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000054/wots-c-rt-aa55-u32max` | 77 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000054/wots-c-rt-idx-100` | 78 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000054/wots-c-rt-idx-ff` | 79 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000054/wots-c-reject-non-const-sum` | 80 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000054/wots-c-reject-ctr-ffff` | 81 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000054/wots-c-reject-crosspad-4b-on-8b` | 82 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000054/wots-c-mut-chain0-msb` | 83 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000054/wots-c-mut-chain31-lsb` | 84 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
 
-### `TVS-000060/vectors-sweep-f.jsonl` (256/256 passed)
+### `TVS-000055/vectors.jsonl` (51 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000055/e2e-sign-bxmss-d1-ctr0` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-bxmss-d1-ctr1` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-bxmss-d1-ctr2` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-bxmss-d8-ctr255` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-bxmss-d9-ctr255` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-bxmss-d9-ctr256` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-bxmss-d12-ctr0` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-bxmss-d12-ctr4095` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-uxmss-d1-ctr0` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-uxmss-d1-ctr1` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-uxmss-d8-ctr8` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-uxmss-d64-ctr64` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/e2e-sign-uxmss-d255-ctr255` | 21 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/slh-det-ctx0` | 22 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/slh-det-ctx1-00` | 23 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/slh-det-ctx255` | 24 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/slh-hedged-ctx0` | 25 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/slh-hedged-ctx1-00` | 26 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/slh-hedged-ctx255` | 27 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d33-i0` | 28 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d33-i2p32m1` | 29 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d33-i2p32` | 30 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d63-i2p63m1` | 31 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d64-i0` | 32 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d64-i2p63m1` | 33 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d64-i2p63` | 34 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d64-i2p64m1` | 35 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d128-i2p64m1` | 36 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/valid-synth-d255-i2p64m1` | 37 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-highbits-d9-0x0200` | 38 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-highbits-d9-0x8000` | 39 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-highbits-d33-2p33` | 40 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-highbits-d33-msb` | 41 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-highbits-d63-2p63` | 42 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-highbits-d63-u64max` | 43 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-auth-trunc16-d9` | 44 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-auth-append16-d9` | 45 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-auth-trunc16-d64` | 46 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-auth-append16-d64` | 47 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-empty-sig` | 48 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-len-minus1` | 49 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-len-plus1` | 50 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-pk47` | 51 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-pk49` | 52 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-bitflip-auth-d64` | 53 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-swap-auth-d64` | 54 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-wrong-slroot-d9` | 55 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-wotsc-badsum-d9` | 56 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-sf-ctx256` | 57 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-slh-ctx-mismatch` | 58 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000055/neg-slh-wrong-sfroot` | 59 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000059/vectors.jsonl` (55 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000059/bxmss-d1-c0` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/bxmss-d1-c0-neg-sig` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/bxmss-d1-c1` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/bxmss-d4-c0` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/bxmss-d4-c15` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/bxmss-d12-c0` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/bxmss-d12-c255` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/bxmss-d12-c256` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/bxmss-d12-c4095` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/bxmss-d12-c4095-neg-sig` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d1-c0` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d1-c1` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d64-c0` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d64-c63` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d64-c64` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d128-c127` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d128-c128` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d255-c0` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d255-c254` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d255-c255` | 20 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/uxmss-d255-c255-neg-msg` | 21 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b33-i0` | 22 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b33-i2p32m1` | 23 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b33-i2p32` | 24 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b33-i2p32-neg-idx` | 25 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b33-i2p32-neg-sib` | 26 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b33-imax` | 27 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b63-i0` | 28 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b63-i2p32` | 29 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b63-i2p63m1` | 30 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b63-i2p63m1-neg-idx` | 31 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b63-i2p63m1-neg-sib` | 32 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b64-i0` | 33 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b64-i2p32` | 34 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b64-i2p63m1` | 35 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b64-i2p64m1` | 36 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b64-i2p64m1-neg-idx` | 37 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-b64-i2p64m1-neg-sib` | 38 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-u64-h191-i0` | 39 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/ext-u255-h0-i0` | 40 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/neg-d9-base` | 41 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/neg-d9-highbit-0200` | 42 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/neg-d9-highbit-8000` | 43 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/neg-d1-highbit-02` | 44 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/neg-d9-trunc16` | 45 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/neg-d9-ext16` | 46 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/neg-d9-trunc1` | 47 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/neg-d9-ctx256` | 48 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/neg-d9-pk47` | 49 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/sl-det-ctx0` | 50 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/sl-det-ctx255` | 51 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/sl-hedged-ctx1-00` | 52 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/sl-hedged-ctx255` | 53 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/sl-hedged-ctx255-neg-ctx` | 54 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000059/sl-hedged-ctx255-neg-sig` | 55 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000060/vectors-sweep-f.jsonl` (256 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000060/f-height-000` | 1 | `wots_c_f` | `expected.output` | pass |
 | `TVS-000060/f-height-001` | 2 | `wots_c_f` | `expected.output` | pass |
@@ -533,9 +1507,9 @@ Related operations with other names, such as
 | `TVS-000060/f-height-254` | 255 | `wots_c_f` | `expected.output` | pass |
 | `TVS-000060/f-height-255` | 256 | `wots_c_f` | `expected.output` | pass |
 
-### `TVS-000060/vectors-sweep-prf.jsonl` (512/512 passed)
+### `TVS-000060/vectors-sweep-prf.jsonl` (512 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000060/prf-bal0-depth-000` | 1 | `PRF` | `expected.output` | pass |
 | `TVS-000060/prf-bal0-depth-001` | 2 | `PRF` | `expected.output` | pass |
@@ -1050,9 +2024,9 @@ Related operations with other names, such as
 | `TVS-000060/prf-bal1-depth-254` | 511 | `PRF` | `expected.output` | pass |
 | `TVS-000060/prf-bal1-depth-255` | 512 | `PRF` | `expected.output` | pass |
 
-### `TVS-000060/vectors-sweep-thash.jsonl` (513/513 passed)
+### `TVS-000060/vectors-sweep-thash.jsonl` (513 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000060/thash-len-000` | 1 | `thash` | `expected.output` | pass |
 | `TVS-000060/thash-len-001` | 2 | `thash` | `expected.output` | pass |
@@ -1568,9 +2542,9 @@ Related operations with other names, such as
 | `TVS-000060/thash-len-511` | 512 | `thash` | `expected.output` | pass |
 | `TVS-000060/thash-len-512` | 513 | `thash` | `expected.output` | pass |
 
-### `TVS-000060/vectors.jsonl` (16/16 passed)
+### `TVS-000060/vectors.jsonl` (76 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000060/hgrind-ctr-00000` | 1 | `h_grind` | `expected.output` | pass |
 | `TVS-000060/hgrind-ctr-00001` | 2 | `h_grind` | `expected.output` | pass |
@@ -1588,10 +2562,148 @@ Related operations with other names, such as
 | `TVS-000060/hgrind-ctr-65534` | 14 | `h_grind` | `expected.output` | pass |
 | `TVS-000060/hgrind-ctr-65535` | 15 | `h_grind` | `expected.output` | pass |
 | `TVS-000060/hgrind-ctr-04660` | 16 | `h_grind` | `expected.output` | pass |
+| `TVS-000060/wots-c-sign-00` | 17 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-00` | 18 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-01` | 19 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-01` | 20 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-02` | 21 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-02` | 22 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-03` | 23 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-03` | 24 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-04` | 25 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-04` | 26 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-05` | 27 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-05` | 28 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-06` | 29 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-06` | 30 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-07` | 31 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-07` | 32 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-08` | 33 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-08` | 34 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-09` | 35 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-09` | 36 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-10` | 37 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-10` | 38 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-11` | 39 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-11` | 40 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-12` | 41 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-12` | 42 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-13` | 43 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-13` | 44 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-14` | 45 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-14` | 46 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-15` | 47 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-15` | 48 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-16` | 49 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-16` | 50 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-17` | 51 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-17` | 52 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-18` | 53 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-18` | 54 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-19` | 55 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-verify-ctr-plus1-19` | 56 | `wots_c_pubkey_from_sig` | `expected.result (reject)` | pass |
+| `TVS-000060/wots-c-sign-20` | 57 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-21` | 58 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-22` | 59 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-23` | 60 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-24` | 61 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-25` | 62 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-26` | 63 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-27` | 64 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-28` | 65 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-29` | 66 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-30` | 67 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-31` | 68 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-32` | 69 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-33` | 70 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-34` | 71 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-35` | 72 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-36` | 73 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-37` | 74 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-38` | 75 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
+| `TVS-000060/wots-c-sign-39` | 76 | `wots_c_pubkey_from_sig` | `expected.public_key` | pass |
 
-### `TVS-000069/vectors.jsonl` (31/31 passed)
+### `TVS-000062/vectors.jsonl` (22 pass, 0 fail, 7 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000062/boundary-8b-minimal-ctr0` | 1 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/boundary-8b-minimal-ctr255` | 2 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/boundary-8b-minimal-ctr256` | 3 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/boundary-8b-counter-65535-valid` | 4 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/boundary-4b-minimal-ctr0` | 5 | `wots_c_pubkey_from_sig` | `no WOTS+C signature bytes` | not checkable |
+| `TVS-000062/boundary-4b-minimal-ctr255` | 6 | `wots_c_pubkey_from_sig` | `no WOTS+C signature bytes` | not checkable |
+| `TVS-000062/boundary-4b-minimal-ctr256` | 7 | `wots_c_pubkey_from_sig` | `no WOTS+C signature bytes` | not checkable |
+| `TVS-000062/vneg-nonminimal-counter-0` | 8 | `wots_c_pubkey_from_sig` | `expected.expected_pk, mutated_c2_recovered_pk` | pass |
+| `TVS-000062/vneg-nonminimal-counter-1` | 9 | `wots_c_pubkey_from_sig` | `expected.expected_pk, mutated_c2_recovered_pk` | pass |
+| `TVS-000062/vneg-nonminimal-counter-2` | 10 | `wots_c_pubkey_from_sig` | `expected.expected_pk, mutated_c2_recovered_pk` | pass |
+| `TVS-000062/vneg-badsum-sum239_c0` | 11 | `wots_c_pubkey_from_sig` | `incomplete inputs (private note)` | not checkable |
+| `TVS-000062/vneg-badsum-sum241_c0` | 12 | `wots_c_pubkey_from_sig` | `incomplete inputs (private note)` | not checkable |
+| `TVS-000062/vneg-badsum-sum239_c256` | 13 | `wots_c_pubkey_from_sig` | `incomplete inputs (private note)` | not checkable |
+| `TVS-000062/vneg-badsum-sum241_c65535` | 14 | `wots_c_pubkey_from_sig` | `incomplete inputs (private note)` | not checkable |
+| `TVS-000062/vneg-chain-flip-0` | 15 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000062/vneg-chain-flip-15` | 16 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000062/vneg-chain-flip-31` | 17 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000062/coord-uxmss_d0_h0_i0` | 18 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-bxmss_d0_h0_i0` | 19 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-uxmss_d1_h0_i0` | 20 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-bxmss_d1_h0_i1` | 21 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-uxmss_d64_h0_u32max` | 22 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-uxmss_d64_h0_u32overflow` | 23 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-uxmss_d64_h64_u64max` | 24 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-bxmss_d12_h0_maxleaf` | 25 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-uxmss_d255_h254_i0` | 26 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-uxmss_d255_h255_u64max` | 27 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-bxmss_d255_h0_u32max` | 28 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+| `TVS-000062/coord-bxmss_d255_h255_u64max` | 29 | `wots_c_pubkey_from_sig` | `expected.wots_pk` | pass |
+
+### `TVS-000067/vectors.jsonl` (39 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000067/pos-d1-idx0` | 1 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d1-idx1` | 2 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d8-idx255` | 3 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d9-idx256` | 4 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d16-idx65535` | 5 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d17-idx65536` | 6 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d24-idx16777215` | 7 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d32-idxmax` | 8 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d33-idx2p32` | 9 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d48-idxmax` | 10 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d56-idxmax` | 11 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d63-idxmax` | 12 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d64-idx2p63` | 13 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d64-idxu64max` | 14 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d65-idxu64max` | 15 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d128-idx2p63` | 16 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-d255-idxu64max` | 17 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/pos-ctx255` | 18 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-pk-47b` | 19 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-pk-49b` | 20 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-ctx-256b-valid-sig` | 21 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-sig-empty` | 22 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-stateless-1b` | 23 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-stateless-5776b` | 24 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-stateless-5778b` | 25 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-stateful-d1-minus1` | 26 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-stateful-d1-plus1` | 27 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-indicator-depth-inversion` | 28 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-oob-idx-d1` | 29 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-oob-idx-d63` | 30 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-oob-idx-d7` | 31 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-oob-idx-d31` | 32 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-wots-sum-239` | 33 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-wots-sum-241` | 34 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-flip-r` | 35 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-flip-wots-chain` | 36 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-flip-auth-node` | 37 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-flip-sl-root` | 38 | `shrincs_verify` | `expected.verify` | pass |
+| `TVS-000067/neg-flip-msg` | 39 | `shrincs_verify` | `expected.verify` | pass |
+
+### `TVS-000069/vectors.jsonl` (42 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000069/red-01-tree-nibble-0x0` | 2 | `slh_dsa_digest_reduce` | `expected` | pass |
 | `TVS-000069/red-02-tree-nibble-0xf` | 3 | `slh_dsa_digest_reduce` | `expected` | pass |
@@ -1614,61 +2726,297 @@ Related operations with other names, such as
 | `TVS-000069/dig-04-sf-root-binding-control` | 17 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
 | `TVS-000069/dig-04-sf-root-binding-control` | 17 | `slh_dsa_digest_message` | `expected` | pass |
 | `TVS-000069/pos-01-empty-msg-empty-ctx` | 18 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/pos-01-empty-msg-empty-ctx` | 18 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/pos-02-high-nibble-0xf-leaf-0` | 19 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/pos-02-high-nibble-0xf-leaf-0` | 19 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/pos-03-high-bit39-leaf-511` | 20 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/pos-03-high-bit39-leaf-511` | 20 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/pos-04-nibble-0x0-max-ctx-255` | 21 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/pos-04-nibble-0x0-max-ctx-255` | 21 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/pos-05-layer4-upper-36bit-complete` | 22 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/pos-05-layer4-upper-36bit-complete` | 22 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/neg-01-changed-message-replay` | 23 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/neg-01-changed-message-replay` | 23 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/neg-02-mut-randomizer-R` | 24 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/neg-02-mut-randomizer-R` | 24 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/neg-03-mut-fors-sig` | 25 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/neg-03-mut-fors-sig` | 25 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/neg-04-mut-ht-layer0-wots` | 26 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/neg-04-mut-ht-layer0-wots` | 26 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/neg-05-mut-ht-layer2-auth` | 27 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/neg-05-mut-ht-layer2-auth` | 27 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 | `TVS-000069/neg-06-mut-ht-layer4-auth-last-byte` | 28 | `H_msg_sl` | `expected.h_msg_sl_digest` | pass |
+| `TVS-000069/neg-06-mut-ht-layer4-auth-last-byte` | 28 | `shrincs_verify` | `expected.valid, fors_pubkey, layers[].recovered_root` | pass |
 
-### `TVS-000071/vectors-bridge.jsonl` (36/36 passed)
+### `TVS-000071/vectors-adrs.jsonl` (30 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000071/c2-killer-m2-depth0-h0-a` | 1 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c2-killer-m2-depth0-h0-b` | 2 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c2-killer-m2-depth0-h255-maxidx-a` | 3 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c2-killer-m2-depth0-h255-maxidx-b` | 4 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c2-killer-m4-unbal-8-vs-9-a` | 5 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c2-killer-m4-unbal-8-vs-9-b` | 6 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c2-killer-m4-unbal-1-vs-255-a` | 7 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c2-killer-m4-unbal-1-vs-255-b` | 8 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c2-killer-m4-unbal-0-vs-1-a` | 9 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c2-killer-m4-unbal-0-vs-1-b` | 10 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-0` | 11 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-1` | 12 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-u32max` | 13 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-2p32` | 14 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-2p32p1` | 15 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-2p48` | 16 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-2p63m1` | 17 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-2p63` | 18 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-u64maxm1` | 19 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-u64max` | 20 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-highlimb-a` | 21 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-index-idx-highlimb-b` | 22 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-height-000` | 23 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-height-001` | 24 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-height-002` | 25 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-height-063` | 26 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-height-127` | 27 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-height-253` | 28 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-height-254` | 29 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+| `TVS-000071/c3-height-255` | 30 | `wots_c_pubkey_from_sig` | `expected.pubkey` | pass |
+
+### `TVS-000071/vectors-bridge.jsonl` (96 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000071/c6-valid-00-bal-d1-q0` | 1 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-00-bal-d1-q0` | 1 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-01-bal-d1-q1` | 2 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-01-bal-d1-q1` | 2 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-02-bal-d1-q0` | 3 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-02-bal-d1-q0` | 3 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-03-bal-d1-q1` | 4 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-03-bal-d1-q1` | 4 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-04-bal-d1-q0` | 5 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-04-bal-d1-q0` | 5 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-05-bal-d1-q1` | 6 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-05-bal-d1-q1` | 6 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-06-bal-d8-q0` | 7 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-06-bal-d8-q0` | 7 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-07-bal-d8-q1` | 8 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-07-bal-d8-q1` | 8 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-08-bal-d8-q42` | 9 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-08-bal-d8-q42` | 9 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-09-bal-d8-q127` | 10 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-09-bal-d8-q127` | 10 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-10-bal-d8-q128` | 11 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-10-bal-d8-q128` | 11 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-11-bal-d8-q255` | 12 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-11-bal-d8-q255` | 12 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-12-bal-d12-q0` | 13 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-12-bal-d12-q0` | 13 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-13-bal-d12-q1` | 14 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-13-bal-d12-q1` | 14 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-14-bal-d12-q511` | 15 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-14-bal-d12-q511` | 15 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-15-bal-d12-q2047` | 16 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-15-bal-d12-q2047` | 16 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-16-bal-d12-q2048` | 17 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-16-bal-d12-q2048` | 17 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-17-bal-d12-q4095` | 18 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-17-bal-d12-q4095` | 18 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-18-unbal-d1-q0` | 19 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-18-unbal-d1-q0` | 19 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-19-unbal-d1-q1` | 20 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-19-unbal-d1-q1` | 20 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-20-unbal-d1-q0` | 21 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-20-unbal-d1-q0` | 21 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-21-unbal-d1-q1` | 22 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-21-unbal-d1-q1` | 22 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-22-unbal-d1-q0` | 23 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-22-unbal-d1-q0` | 23 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-23-unbal-d1-q1` | 24 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-23-unbal-d1-q1` | 24 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-24-unbal-d8-q0` | 25 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-24-unbal-d8-q0` | 25 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-25-unbal-d8-q1` | 26 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-25-unbal-d8-q1` | 26 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-26-unbal-d8-q3` | 27 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-26-unbal-d8-q3` | 27 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-27-unbal-d8-q5` | 28 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-27-unbal-d8-q5` | 28 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-28-unbal-d8-q7` | 29 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-28-unbal-d8-q7` | 29 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-29-unbal-d8-q8` | 30 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-29-unbal-d8-q8` | 30 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-30-unbal-d255-q0` | 31 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-30-unbal-d255-q0` | 31 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-31-unbal-d255-q1` | 32 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-31-unbal-d255-q1` | 32 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-32-unbal-d255-q7` | 33 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-32-unbal-d255-q7` | 33 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-33-unbal-d255-q63` | 34 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-33-unbal-d255-q63` | 34 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-34-unbal-d255-q128` | 35 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-34-unbal-d255-q128` | 35 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
 | `TVS-000071/c6-valid-35-unbal-d255-q255` | 36 | `H_msg_sf` | `expected.digest_hex` | pass |
+| `TVS-000071/c6-valid-35-unbal-d255-q255` | 36 | `shrincs_verify` | `expected.valid, wots_counter` | pass |
+| `TVS-000071/c6-tamper-00-msg-bal-d1` | 37 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-01-msg-bal-d8` | 38 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-02-msg-unbal-d8` | 39 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-03-msg-unbal-d255` | 40 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-04-ind-bal-d1` | 41 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-05-ind-bal-d8` | 42 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-06-ind-unbal-d8` | 43 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-07-ind-unbal-d255` | 44 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-08-hdr-r-bal-d8` | 45 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-09-hdr-r-unbal-d255` | 46 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-10-hdr-idx-bal-d8` | 47 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-11-hdr-idx-unbal-d8` | 48 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-12-auth-bal-d1` | 49 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-13-auth-bal-d8` | 50 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-14-auth-unbal-d8` | 51 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-15-auth-unbal-d255` | 52 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-16-wots-ctr-bal-d8` | 53 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-17-wots-ctr-unbal-d8` | 54 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-18-wots-chain-bal-d1` | 55 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-19-wots-chain-unbal-d255` | 56 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-20-ctx-bal-d8` | 57 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-21-ctx-unbal-d255` | 58 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-22-pk-sfroot-bal-d8` | 59 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000071/c6-tamper-23-pk-seed-unbal-d255` | 60 | `shrincs_verify` | `expected.valid` | pass |
 
-### `TVS-000072/vectors.jsonl` (545/545 passed)
+### `TVS-000071/vectors-tamper.jsonl` (42 pass, 0 fail, 6 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000071/c5-tree-balanced-flip-pad8` | 1 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-tree-balanced-cross-sig-pad8` | 2 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-tree-balanced-flip-pad4` | 3 | `wots_c_pubkey_from_sig` | `legacy four-byte verifier outside R4` | not checkable |
+| `TVS-000071/c5-tree-balanced-cross-sig-pad4` | 4 | `wots_c_pubkey_from_sig` | `legacy four-byte verifier outside R4` | not checkable |
+| `TVS-000071/c5-tree-depth-0-pad8` | 5 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-tree-depth-1-pad8` | 6 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-tree-depth-7-pad8` | 7 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-tree-depth-9-pad8` | 8 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-tree-depth-255-pad8` | 9 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-tree-depth-9-pad4` | 10 | `wots_c_pubkey_from_sig` | `legacy four-byte verifier outside R4` | not checkable |
+| `TVS-000071/c5-node-height-flip-b0` | 11 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-node-height-flip-b7` | 12 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-node-height-zero` | 13 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-node-height-max255` | 14 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-node-index-low-b0` | 15 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-node-index-low-b15` | 16 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-node-index-low-b31` | 17 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-node-index-high-b32` | 18 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-node-index-high-b48` | 19 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-node-index-high-b63` | 20 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-pk-seed-b0` | 21 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-pk-seed-b7` | 22 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-pk-seed-b15` | 23 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-msg-b0` | 24 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-msg-b15` | 25 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-msg-b31` | 26 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-counter-plus1` | 27 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-counter-minus1` | 28 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-counter-flip-msb` | 29 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-counter-flip-lsb` | 30 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-counter-next-valid-sum` | 31 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-counter-max-ffff` | 32 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-sig-chain-0-b0` | 33 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-sig-chain-15-b7` | 34 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-sig-chain-31-b15` | 35 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-sig-chain-swap-0-1` | 36 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-sig-chain-0-zero` | 37 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-sig-chain-31-ff` | 38 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-digest-sum-sum241` | 39 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-digest-sum-sumlow` | 40 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-digest-sum-sumhigh` | 41 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-digest-sum-sum239` | 42 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-hgrind-4to8-s0` | 43 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-hgrind-8to4-s0` | 44 | `wots_c_pubkey_from_sig` | `legacy four-byte verifier outside R4` | not checkable |
+| `TVS-000071/c5-hgrind-4to8-s1` | 45 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-hgrind-8to4-s1` | 46 | `wots_c_pubkey_from_sig` | `legacy four-byte verifier outside R4` | not checkable |
+| `TVS-000071/c5-hgrind-4to8-s2` | 47 | `wots_c_pubkey_from_sig` | `expected.recovered_pubkey` | pass |
+| `TVS-000071/c5-hgrind-8to4-s2` | 48 | `wots_c_pubkey_from_sig` | `legacy four-byte verifier outside R4` | not checkable |
+
+### `TVS-000071/vectors.jsonl` (72 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000071/c1-grid-000` | 1 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-001` | 2 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-002` | 3 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-003` | 4 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-004` | 5 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-005` | 6 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-006` | 7 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-007` | 8 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-008` | 9 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-009` | 10 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-010` | 11 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-011` | 12 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-012` | 13 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-013` | 14 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-014` | 15 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-015` | 16 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-016` | 17 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-017` | 18 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-018` | 19 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-019` | 20 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-020` | 21 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-021` | 22 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-022` | 23 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-023` | 24 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-024` | 25 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-025` | 26 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-026` | 27 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-027` | 28 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-028` | 29 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-029` | 30 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-030` | 31 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-031` | 32 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-032` | 33 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-033` | 34 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-034` | 35 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-035` | 36 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-036` | 37 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-037` | 38 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-038` | 39 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-039` | 40 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-040` | 41 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-041` | 42 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-042` | 43 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-043` | 44 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-044` | 45 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-045` | 46 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-046` | 47 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-047` | 48 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-048` | 49 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-049` | 50 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-050` | 51 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-051` | 52 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-052` | 53 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-053` | 54 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-054` | 55 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-055` | 56 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-056` | 57 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-057` | 58 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-058` | 59 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-059` | 60 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-060` | 61 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-061` | 62 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-062` | 63 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-063` | 64 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-064` | 65 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-065` | 66 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-066` | 67 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-067` | 68 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-068` | 69 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-069` | 70 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-070` | 71 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+| `TVS-000071/c1-grid-071` | 72 | `wots_c_pubkey_from_sig` | `expected.hgrind8.recovered_pubkey` | pass |
+
+### `TVS-000072/vectors.jsonl` (547 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000072/ck-000` | 1 | `wots_tw_message_to_indexes` | `expected` | pass |
 | `TVS-000072/ck-001` | 2 | `wots_tw_message_to_indexes` | `expected` | pass |
@@ -2215,43 +3563,140 @@ Related operations with other names, such as
 | `TVS-000072/nib-30-15` | 543 | `wots_tw_message_to_indexes` | `expected` | pass |
 | `TVS-000072/nib-31-00` | 544 | `wots_tw_message_to_indexes` | `expected` | pass |
 | `TVS-000072/nib-31-15` | 545 | `wots_tw_message_to_indexes` | `expected` | pass |
+| `TVS-000072/pk-ff` | 546 | `wots_tw_pubkey_from_sig` | `expected (hex)` | pass |
+| `TVS-000072/pk-ff-mut` | 547 | `wots_tw_pubkey_from_sig` | `expected (hex)` | pass |
 
-### `TVS-000073/vectors-boundary-2.jsonl` (10/10 passed)
+### `TVS-000073/vectors-boundary-2.jsonl` (20 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000073/c1-fors-t6-min-0` | 1 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t6-min-0` | 1 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t6-max-8191` | 2 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t6-max-8191` | 2 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t7-min-0` | 3 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t7-min-0` | 3 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t7-max-8191` | 4 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t7-max-8191` | 4 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t8-min-0` | 5 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t8-min-0` | 5 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t8-max-8191` | 6 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t8-max-8191` | 6 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t9-min-0` | 7 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t9-min-0` | 7 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t9-max-8191` | 8 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t9-max-8191` | 8 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c2-bytesplit-0` | 9 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c2-bytesplit-0` | 9 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c2-bytesplit-1` | 10 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c2-bytesplit-1` | 10 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 
-### `TVS-000073/vectors.jsonl` (12/12 passed)
+### `TVS-000073/vectors-mut-a.jsonl` (16 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000073/c3-mut1b-00-indicator-0` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-01-r-first` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-02-r-last` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-03-fors-t0-sk` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-04-fors-t1-sk` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-05-fors-t2-sk` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-06-fors-t3-sk` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-07-fors-t4-sk` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-08-fors-t5-sk` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-09-fors-t6-sk` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-10-fors-t7-sk` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-11-fors-t8-sk` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-12-fors-t9-sk` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-13-fors-t0-auth-l0` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-14-fors-t0-auth-l12` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-15-fors-t1-auth-l0` | 16 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000073/vectors-mut-b.jsonl` (16 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000073/c3-mut1b-16-fors-t2-auth-l3` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-17-fors-t3-auth-l6` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-18-fors-t4-auth-l9` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-19-fors-t5-auth-l12` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-20-fors-t6-auth-l1` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-21-fors-t7-auth-l5` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-22-fors-t8-auth-l10` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-23-fors-t9-auth-l0` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-24-fors-t9-auth-l12` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-25-ht-l0-wots-start` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-26-ht-l2-wots-mid` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-27-ht-l4-wots-end` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-28-ht-l0-xmss-auth` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c3-mut1b-29-ht-l4-xmss-auth-end` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c4-swap208-00-t0-t1` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000073/c4-swap208-01-t0-t9` | 16 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000073/vectors.jsonl` (24 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
 | `TVS-000073/c1-fors-t0-min-0` | 2 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t0-min-0` | 2 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t0-max-8191` | 3 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t0-max-8191` | 3 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t1-min-0` | 4 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t1-min-0` | 4 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t1-max-8191` | 5 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t1-max-8191` | 5 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t2-min-0` | 6 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t2-min-0` | 6 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t2-max-8191` | 7 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t2-max-8191` | 7 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t3-min-0` | 8 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t3-min-0` | 8 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t3-max-8191` | 9 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t3-max-8191` | 9 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t4-min-0` | 10 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t4-min-0` | 10 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t4-max-8191` | 11 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t4-max-8191` | 11 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t5-min-0` | 12 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t5-min-0` | 12 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 | `TVS-000073/c1-fors-t5-max-8191` | 13 | `H_msg_sl` | `expected.h_msg_sl` | pass |
+| `TVS-000073/c1-fors-t5-max-8191` | 13 | `shrincs_verify` | `expected.valid, fors_pubkey` | pass |
 
-### `TVS-000074/vectors-adrs.jsonl` (17/17 passed)
+### `TVS-000074/vectors-adrs.jsonl` (48 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
+| `TVS-000074/pair-m2_h0_i0-a-b0-d0` | 1 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m2_h0_i0-b-b1-d0` | 2 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m2_h255_imax-a-b0-d0` | 3 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m2_h255_imax-b-b1-d0` | 4 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m4_d8_d9-a-b0-d8` | 5 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m4_d8_d9-b-b0-d9` | 6 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m4_d1_d255-a-b0-d1` | 7 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m4_d1_d255-b-b0-d255` | 8 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m4_d0_d1-a-b0-d0` | 9 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m4_d0_d1-b-b0-d1` | 10 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m4_d64_d128-a-b0-d64` | 11 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/pair-m4_d64_d128-b-b0-d128` | 12 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x0000000000000000` | 13 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x0000000000000001` | 14 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x00000000ffffffff` | 15 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x0000000100000000` | 16 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x0000000100000001` | 17 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x0000010000000000` | 18 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x0001000000000000` | 19 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x0100000000000000` | 20 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x8000000000000000` | 21 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0x0102030405060708` | 22 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-idx-0xffffffffffffffff` | 23 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-height-000` | 24 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-height-001` | 25 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-height-002` | 26 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-height-063` | 27 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-height-127` | 28 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-height-128` | 29 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-height-254` | 30 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/iso-height-255` | 31 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
 | `TVS-000074/adrs-type-hash-16` | 32 | `adrs_primitive` | `expected` | pass |
 | `TVS-000074/adrs-type-pk-17` | 33 | `adrs_primitive` | `expected` | pass |
 | `TVS-000074/adrs-type-prf-21` | 34 | `adrs_primitive` | `expected` | pass |
@@ -2270,11 +3715,557 @@ Related operations with other names, such as
 | `TVS-000074/adrs-f-c31-j14` | 47 | `wots_c_f` | `expected.out` | pass |
 | `TVS-000074/adrs-prf-vs-hash-type-byte9` | 51 | `adrs_type_collision_check` | `expected` | pass |
 
-### `TVS-000080/vectors.jsonl` (1/1 passed)
+### `TVS-000074/vectors-bridge.jsonl` (64 pass, 0 fail, 0 not checkable)
 
-| Vector or KAT pin suffix | Line | Function | Reference field | Result |
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
 | --- | ---: | --- | --- | --- |
+| `TVS-000074/bridge-valid-s1-d001-k0-ctr0` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d001-k1-ctr1` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d001-k2-ctr0` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d001-k3-ctr1` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d001-k4-ctr0` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d001-k5-ctr1` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d008-k0-ctr0` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d008-k1-ctr1` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d008-k2-ctr42` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d008-k3-ctr127` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d008-k4-ctr254` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d008-k5-ctr255` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d012-k0-ctr0` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d012-k1-ctr1` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d012-k2-ctr1024` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d012-k3-ctr2048` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d012-k4-ctr4094` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s1-d012-k5-ctr4095` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d001-k0-ctr0` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d001-k1-ctr1` | 20 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d001-k2-ctr0` | 21 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d001-k3-ctr1` | 22 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d001-k4-ctr0` | 23 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d001-k5-ctr1` | 24 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d008-k0-ctr0` | 25 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d008-k1-ctr1` | 26 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d008-k2-ctr3` | 27 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d008-k3-ctr6` | 28 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d008-k4-ctr7` | 29 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d008-k5-ctr8` | 30 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d255-k0-ctr0` | 31 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d255-k1-ctr1` | 32 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d255-k2-ctr63` | 33 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d255-k3-ctr127` | 34 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d255-k4-ctr254` | 35 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-valid-s0-d255-k5-ctr255` | 36 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-msg-0` | 37 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-msg-1` | 38 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-msg-2` | 39 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-msg-3` | 40 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-indicator-0` | 41 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-indicator-1` | 42 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-indicator-2` | 43 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-indicator-3` | 44 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-header-0-r0` | 45 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-header-1-r15` | 46 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-header-2-idx_lo` | 47 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-header-3-idx_hi` | 48 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-auth-0-bottom` | 49 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-auth-1-mid` | 50 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-auth-2-bottom` | 51 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-auth-3-top` | 52 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-wotsctr-0` | 53 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-wotsctr-1` | 54 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-wotsctr-2` | 55 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-wotsctr-3` | 56 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-ctx-0-append` | 57 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-ctx-1-flip` | 58 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-ctx-2-flip` | 59 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-ctx-3-over255` | 60 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-pk-0-pk_seed` | 61 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-pk-1-sl_root` | 62 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-pk-2-sf_root` | 63 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000074/bridge-tamper-pk-3-sf_root_end` | 64 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000074/vectors-tamper.jsonl` (46 pass, 0 fail, 2 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000074/tamper-balanced-flip-d0` | 1 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-balanced-flip-d1` | 2 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-balanced-flip-d8` | 3 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-balanced-flip-d64` | 4 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-depth-flip-b0-d0vs1` | 5 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-depth-flip-b0-d1vs0` | 6 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-depth-flip-b0-d8vs9` | 7 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-depth-flip-b0-d1vs255` | 8 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-depth-flip-b1-d0vs1` | 9 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-depth-flip-b1-d8vs9` | 10 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-height-plus1` | 11 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-height-minus1` | 12 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-height-xor80` | 13 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-height-xor02` | 14 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-index-bit0` | 15 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-index-bit7` | 16 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-index-bit8` | 17 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-index-bit31` | 18 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-index-bit32` | 19 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-index-bit40` | 20 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-index-bit48` | 21 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-index-bit63` | 22 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-pkseed-byte0` | 23 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-pkseed-byte5` | 24 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-pkseed-byte11` | 25 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-pkseed-byte15` | 26 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-msg-byte0` | 27 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-msg-byte1` | 28 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-msg-byte16` | 29 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-msg-byte31` | 30 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-counter-plus1` | 31 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-counter-minus1` | 32 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-counter-xor0002` | 33 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-counter-xor0100` | 34 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-counter-xor8000` | 35 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-counter-nonminimal_valid_sum` | 36 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-chain-00` | 37 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-chain-01` | 38 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-chain-15` | 39 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-chain-16` | 40 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-chain-30` | 41 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-chain-31` | 42 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-badsum-239` | 43 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-badsum-241` | 44 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-xpad-anchor1-sig4_on_ver8` | 45 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-xpad-anchor1-sig8_on_ver4` | 46 | `wots_c_pubkey_from_sig` | `legacy four-byte verifier outside R4` | not checkable |
+| `TVS-000074/tamper-xpad-anchor2-sig4_on_ver8` | 47 | `wots_c_pubkey_from_sig` | `expected.recovered_pk` | pass |
+| `TVS-000074/tamper-xpad-anchor2-sig8_on_ver4` | 48 | `wots_c_pubkey_from_sig` | `legacy four-byte verifier outside R4` | not checkable |
+
+### `TVS-000074/vectors.jsonl` (72 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000074/grid-b0-d000-h000-i0000000000000000` | 1 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d000-h000-i0000000100000000` | 2 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d000-h000-iffffffffffffffff` | 3 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d000-h255-i0000000000000000` | 4 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d000-h255-i0000000100000000` | 5 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d000-h255-iffffffffffffffff` | 6 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d001-h000-i0000000000000000` | 7 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d001-h000-i0000000100000000` | 8 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d001-h000-iffffffffffffffff` | 9 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d001-h255-i0000000000000000` | 10 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d001-h255-i0000000100000000` | 11 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d001-h255-iffffffffffffffff` | 12 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d008-h000-i0000000000000000` | 13 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d008-h000-i0000000100000000` | 14 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d008-h000-iffffffffffffffff` | 15 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d008-h255-i0000000000000000` | 16 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d008-h255-i0000000100000000` | 17 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d008-h255-iffffffffffffffff` | 18 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d032-h000-i0000000000000000` | 19 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d032-h000-i0000000100000000` | 20 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d032-h000-iffffffffffffffff` | 21 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d032-h255-i0000000000000000` | 22 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d032-h255-i0000000100000000` | 23 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d032-h255-iffffffffffffffff` | 24 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d064-h000-i0000000000000000` | 25 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d064-h000-i0000000100000000` | 26 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d064-h000-iffffffffffffffff` | 27 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d064-h255-i0000000000000000` | 28 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d064-h255-i0000000100000000` | 29 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d064-h255-iffffffffffffffff` | 30 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d128-h000-i0000000000000000` | 31 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d128-h000-i0000000100000000` | 32 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d128-h000-iffffffffffffffff` | 33 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d128-h255-i0000000000000000` | 34 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d128-h255-i0000000100000000` | 35 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d128-h255-iffffffffffffffff` | 36 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d255-h000-i0000000000000000` | 37 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d255-h000-i0000000100000000` | 38 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d255-h000-iffffffffffffffff` | 39 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d255-h255-i0000000000000000` | 40 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d255-h255-i0000000100000000` | 41 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b0-d255-h255-iffffffffffffffff` | 42 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d000-h000-i0000000000000000` | 43 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d000-h000-i0000000100000000` | 44 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d000-h000-iffffffffffffffff` | 45 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d000-h255-i0000000000000000` | 46 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d000-h255-i0000000100000000` | 47 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d000-h255-iffffffffffffffff` | 48 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d001-h000-i0000000000000000` | 49 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d001-h000-i0000000100000000` | 50 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d001-h000-iffffffffffffffff` | 51 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d001-h255-i0000000000000000` | 52 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d001-h255-i0000000100000000` | 53 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d001-h255-iffffffffffffffff` | 54 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d008-h000-i0000000000000000` | 55 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d008-h000-i0000000100000000` | 56 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d008-h000-iffffffffffffffff` | 57 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d008-h255-i0000000000000000` | 58 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d008-h255-i0000000100000000` | 59 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d008-h255-iffffffffffffffff` | 60 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d032-h000-i0000000000000000` | 61 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d032-h000-i0000000100000000` | 62 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d032-h000-iffffffffffffffff` | 63 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d032-h255-i0000000000000000` | 64 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d032-h255-i0000000100000000` | 65 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d032-h255-iffffffffffffffff` | 66 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d064-h000-i0000000000000000` | 67 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d064-h000-i0000000100000000` | 68 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d064-h000-iffffffffffffffff` | 69 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d064-h255-i0000000000000000` | 70 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d064-h255-i0000000100000000` | 71 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+| `TVS-000074/grid-b1-d064-h255-iffffffffffffffff` | 72 | `wots_c_pubkey_from_sig` | `expected.pk` | pass |
+
+### `TVS-000076/vectors-neg-boundary-1.jsonl` (20 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000076/neg-min-t0-sk` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t0-auth0` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t0-auth12` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t0-sk` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t0-auth0` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t0-auth12` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t1-sk` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t1-auth0` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t1-auth12` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t1-sk` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t1-auth0` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t1-auth12` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t2-sk` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t2-auth0` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t2-auth12` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t2-sk` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t2-auth0` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t2-auth12` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t3-sk` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t3-auth0` | 20 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000076/vectors-neg-boundary-2.jsonl` (20 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000076/neg-min-t3-auth12` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t3-sk` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t3-auth0` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t3-auth12` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t4-sk` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t4-auth0` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t4-auth12` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t4-sk` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t4-auth0` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t4-auth12` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t5-sk` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t5-auth0` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t5-auth12` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t5-sk` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t5-auth0` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t5-auth12` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t6-sk` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t6-auth0` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t6-auth12` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t6-sk` | 20 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000076/vectors-neg-boundary-3.jsonl` (20 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000076/neg-max-t6-auth0` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t6-auth12` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t7-sk` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t7-auth0` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t7-auth12` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t7-sk` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t7-auth0` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t7-auth12` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t8-sk` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t8-auth0` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t8-auth12` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t8-sk` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t8-auth0` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t8-auth12` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t9-sk` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t9-auth0` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-min-t9-auth12` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t9-sk` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t9-auth0` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-max-t9-auth12` | 20 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000076/vectors-neg-fixed-1.jsonl` (15 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000076/neg-fixed-t0-sk` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t0-auth0` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t0-auth12` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t1-sk` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t1-auth0` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t1-auth12` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t2-sk` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t2-auth0` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t2-auth12` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t3-sk` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t3-auth0` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t3-auth12` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t4-sk` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t4-auth0` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t4-auth12` | 15 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000076/vectors-neg-fixed-2.jsonl` (15 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000076/neg-fixed-t5-sk` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t5-auth0` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t5-auth12` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t6-sk` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t6-auth0` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t6-auth12` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t7-sk` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t7-auth0` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t7-auth12` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t8-sk` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t8-auth0` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t8-auth12` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t9-sk` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t9-auth0` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-fixed-t9-auth12` | 15 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000076/vectors-neg-swap.jsonl` (2 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000076/neg-swap-auth-t0-t1` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/neg-swap-auth-t8-t9` | 2 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000076/vectors-pos-2.jsonl` (13 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000076/pos-13-t2-max` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-14-t8-min` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-15-t4-max` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-16-t0-min` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-17-t2-min` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-18-t5-min` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-19-t1-min` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-20-t7-min` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-21-t1-max` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-22-t3-min` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-23-t8-max` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-24-t0-max` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-25-t4-min` | 13 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000076/vectors.jsonl` (13 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000076/pos-00-straddle-t4-01` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-01-straddle-t8-10` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-02-straddle-t0-01` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-03-straddle-t8-01` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-04-straddle-t4-10` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-05-t6-max` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-06-t5-max` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-07-straddle-t0-10` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-08-t6-min` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-09-t3-max` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-10-t9-min` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-11-t7-max` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000076/pos-12-t9-max` | 13 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000079/vectors.jsonl` (40 pass, 0 fail, 4 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000079/sign-bxmss-d1-ctr0` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d1-ctr1` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d5-p2mr-ctr0` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d5-p2mr-ctr31` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d8-ctr0` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d8-ctr255` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d9-ctr0` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d9-ctr256` | 20 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d9-ctr511` | 21 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d12-ctr0` | 22 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-bxmss-d12-ctr4095` | 23 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d1-ctr0` | 24 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d8-default-ctr0` | 25 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d8-default-ctr7` | 26 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d12-ctr0` | 27 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d12-ctr7` | 28 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d12-ctr8` | 29 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d12-ctr11` | 30 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d60-p2mr-ctr0` | 31 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d60-p2mr-ctr8` | 32 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d60-p2mr-ctr16` | 33 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d60-p2mr-ctr24` | 34 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d60-p2mr-ctr32` | 35 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d60-p2mr-ctr40` | 36 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d60-p2mr-ctr48` | 37 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d60-p2mr-ctr56` | 38 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-uxmss-d60-p2mr-ctr59` | 39 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-stateless-uxmss-d60-ctx0-det` | 40 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-stateless-uxmss-d60-ctx255-det` | 41 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-stateless-bxmss-d5-ctx0-hedged` | 42 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-stateless-bxmss-d5-ctx255-hedged` | 43 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-stateless-bxmss-d1-exhausted-ctx0` | 44 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/sign-stateless-uxmss-d60-exhausted-ctx255` | 45 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/delta-sign-uxmss-d0` | 48 | `shrincs_verify` | `signing error, no signature or verification decision` | not checkable |
+| `TVS-000079/delta-sign-bxmss-d0` | 49 | `shrincs_verify` | `signing error, no signature or verification decision` | not checkable |
+| `TVS-000079/delta-sign-stateful-ctx256` | 50 | `shrincs_verify` | `signing error, no signature or verification decision` | not checkable |
+| `TVS-000079/delta-sign-stateless-ctx256` | 51 | `shrincs_verify` | `signing error, no signature or verification decision` | not checkable |
+| `TVS-000079/delta-verify-ctx256` | 52 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/vneg-stateful-msg-flip` | 53 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/vneg-stateful-ctx-mismatch` | 54 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/vneg-stateful-sig-flip` | 55 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/vneg-stateful-truncated` | 56 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/vneg-stateless-sig-flip` | 57 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000079/vneg-wrong-pubkey` | 58 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000080/r4_replay-part1.kat` (3 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000080` | 55 | `slh_dsa_verify` | `output` | pass |
+| `TVS-000080` | 73 | `slh_dsa_verify` | `output` | pass |
+| `TVS-000080` | 91 | `slh_dsa_verify` | `output` | pass |
+
+### `TVS-000080/vectors-stateful.jsonl` (40 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000080/sf-verify-bxmss-d01` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d02` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d03` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d04` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d05` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d06` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d07` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d08` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d09` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d10` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d11` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-bxmss-d12` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d01` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d02` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d03` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d04` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d05` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d06` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d07` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d08` | 20 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d09` | 21 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d10` | 22 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d11` | 23 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d12` | 24 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sf-verify-uxmss-d65-deep-leaf` | 25 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-empty-signature` | 26 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-ctx-256-stateful` | 27 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-ctx-256-stateless` | 28 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-sl-sig-short-5136` | 29 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-sl-sig-long-5138` | 30 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-sf-sig-below-min-547` | 31 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-sf-sig-above-max-4621` | 32 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-sf-indicator-len-mismatch` | 33 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-sf-leaf-index-oob-d01` | 34 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-sf-leaf-index-oob-d07` | 35 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-sf-leaf-index-oob-d63` | 36 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-opposite-indicator-sl-as-sf` | 37 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-opposite-indicator-sf-as-sl` | 38 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-verify-pubkey-47-bytes` | 40 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/neg-verify-pubkey-49-bytes` | 41 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000080/vectors.jsonl` (12 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000080/sl-verify-valid-det-empty-ctx` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sl-verify-valid-rand-nonempty-ctx` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sl-verify-valid-ctx-255` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sl-verify-neg-wrong-message` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sl-verify-neg-wrong-ctx` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sl-verify-neg-wrong-partner-sf-root` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sl-verify-neg-wrong-sl-root` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sl-verify-neg-flipped-r` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sl-verify-neg-flipped-fors` | 19 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000080/sl-verify-neg-flipped-hypertree` | 20 | `shrincs_verify` | `expected.valid` | pass |
 | `TVS-000080/iso-h-grind-4b-vs-8b` | 42 | `h_grind` | `expected.digest_16` | pass |
+| `TVS-000080/iso-dual-valid-counter-sf-verify` | 45 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000083/vectors-2.jsonl` (19 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000083/neg-swap-l1-l2` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-swap-l2-l3` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-swap-l3-l4` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-swap-l0-l4` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-auth-l0-to-l1` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-auth-l1-to-l0` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-auth-l1-to-l2` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-auth-l2-to-l1` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-auth-l2-to-l3` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-auth-l3-to-l2` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-auth-l3-to-l4` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-auth-l4-to-l3` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-count-short-top` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-count-short-bottom` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-count-long-top` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-count-long-bottom` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-replay-tree-hi` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-replay-leaf-hi` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-replay-both-hi` | 19 | `shrincs_verify` | `expected.valid` | pass |
+
+### `TVS-000083/vectors.jsonl` (19 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `TVS-000083/pos-00-l3-leaf0` | 1 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-01-tree-f0` | 2 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-02-hi-all+leaf-fe` | 3 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-03-l2-leaf0` | 4 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-04-leaf-01` | 5 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-05-l0-leaf0` | 6 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-06-l1-leaf0` | 7 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-07-l2-leaf511` | 8 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-08-tree-0f` | 9 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-09-l4-leaf511` | 10 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-10-l3-leaf511` | 11 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-11-l0-leaf511` | 12 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-12-l4-leaf0` | 13 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-13-l1-leaf511` | 14 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-14-tree-top13-ones` | 15 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-15-tree-top13-zero` | 16 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-16-l12-leaf511` | 17 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/pos-17-l12-leaf0` | 18 | `shrincs_verify` | `expected.valid` | pass |
+| `TVS-000083/neg-swap-l0-l1` | 19 | `shrincs_verify` | `expected.valid` | pass |
+
+### `test/spec/vectors/shrincs.kat` (10 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `libshrincs-full` | 125 | `slh_dsa_verify` | `output` | pass |
+| `libshrincs-full` | 134 | `slh_dsa_verify` | `output` | pass |
+| `libshrincs-full` | 143 | `slh_dsa_verify` | `output` | pass |
+| `libshrincs-full` | 152 | `slh_dsa_verify` | `output` | pass |
+| `libshrincs-full` | 161 | `slh_dsa_verify` | `output` | pass |
+| `libshrincs-full` | 240 | `wots_tw_pubkey_from_sig` | `output` | pass |
+| `libshrincs-full` | 260 | `fors_node` | `output` | pass |
+| `libshrincs-full` | 271 | `fors_node` | `output` | pass |
+| `libshrincs-full` | 282 | `fors_pubkey_from_sig` | `output` | pass |
+| `libshrincs-full` | 292 | `xmss_pubkey_from_sig` | `output` | pass |
+
+### `test/spec/vectors/wots_c.kat` (8 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `libshrincs` | 52 | `PRF` | `output` | pass |
+| `libshrincs-hgrind` | 52 | `PRF` | `output` | pass |
+| `libshrincs-hgrind` | 165 | `wots_c_pubkey_from_sig` | `output` | pass |
+| `libshrincs-hgrind` | 173 | `wots_c_pubkey_from_sig` | `output` | pass |
+| `libshrincs` | 190 | `PRF` | `output` | pass |
+| `libshrincs-hgrind` | 190 | `PRF` | `output` | pass |
+| `libshrincs-hgrind` | 303 | `wots_c_pubkey_from_sig` | `output` | pass |
+| `libshrincs-hgrind` | 311 | `wots_c_pubkey_from_sig` | `output` | pass |
 
 ## P2MR hybrid serialization
 
