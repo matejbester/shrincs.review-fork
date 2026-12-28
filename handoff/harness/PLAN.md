@@ -1,6 +1,6 @@
 # Conformance harness: plan (mb-gt, lead)
 
-**Final**, 2026-12-28 07:35 UTC (drafts 1-5: 02:45, 03:40, 04:30, 05:35, 06:30). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
+**Final**, 2026-12-28 07:25 UTC (drafts 1-5: 02:45, 03:40, 04:30, 05:35, 06:30). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
 anyone. Inputs: `BRIEF.md`, `inventory.md` (Cx1), `prototype.md` (Cx2), and upstream `shrincsnet/shrincs.review`
 main at `38c7d2390c0dd59bd74c723a3cbecf7d256b0acc` (2026-12-28 02:10 UTC), read as data. Draft 2 added the
 refreshed inventory and prototype (both 03:16 UTC) and the phase assignments the operator made in ROLES at 03:16.
