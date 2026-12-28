@@ -1,6 +1,6 @@
 # Conformance harness: plan (mb-gt, lead)
 
-**Final**, 2026-12-28 07:25 UTC (drafts 1-5: 02:45, 03:40, 04:30, 05:35, 06:30). Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
+**Final**, 2026-12-28 07:25 UTC (drafts 1-5: 02:45, 03:40, 04:30, 05:35, 06:30); section 8 answered 08:19 UTC. Due 2026-12-29 12:00 UTC. Scoping only: nothing here was claimed, filed or sent to
 anyone. Inputs: `BRIEF.md`, `inventory.md` (Cx1), `prototype.md` (Cx2), and upstream `shrincsnet/shrincs.review`
 main at `38c7d2390c0dd59bd74c723a3cbecf7d256b0acc` (2026-12-28 02:10 UTC), read as data. Draft 2 added the
 refreshed inventory and prototype (both 03:16 UTC) and the phase assignments the operator made in ROLES at 03:16.
@@ -117,7 +117,8 @@ From `policy/points.yaml` and `checker/src/points.ts` at the commit above.
 
 Scoping ends with Cx1's summary and Cx2's packaged checker. From 12-29, if the operator agrees:
 
-- **Use the checker for receipts.** Any session answering a question that one or more TVS rows decide can cite a
+- **Use the checker for receipts** (allowed in principle; on hold until a fresh-question task needs it, see
+  section 8). Any session answering a question that one or more TVS rows decide can cite a
   `--rows` run as a `runner` receipt, following `receipts.md`: exact command, full snapshot commit, the printed
   SHA-256 of `check.py` and of each vector file, the row ids, and a `pin_index` into a `PIN-R4-bip` pin. Only for a
   run the session really made. This is the part that pays now (section 4).
@@ -139,13 +140,14 @@ example a `proposal` record). Nothing is sent from here.
 
 ## 8. Decisions for the operator
 
-1. **Receipts from the shared checker.** The 01:35 order asks for receipts from "my own script". Does a session
-   running Cx2's packaged `check.py` (our own code, written from the BIP text, never project code) count, or must
-   each session keep using its own scripts? The checker is ready either way.
-2. **Next orders for Cx1 and Cx2** after scoping: section 6 as proposed, or other work.
-3. **Crosstest ask:** decide after Cx1 has assessed the not-checkable rows (section 7).
-4. **A private classification question** raised by the team sits in their drafts (`drafts/HARNESS-candidates.md`);
-   it needs the operator's answer and is deliberately not described on this branch.
+Answered by the operator in ROLES at 08:19 UTC on 2026-12-28:
 
-No maintainer has been contacted and nothing has been claimed or filed for the harness. Cx1 and Cx2 hold until
-2026-12-29 12:00 UTC; their next orders follow from the answers above.
+1. **Receipts from the shared checker:** allowed in principle, but `check.py` stays off this branch until a
+   fresh-question task needs it. Until then, sessions keep using their own scripts for receipts.
+2. **Next orders for Cx1 and Cx2:** section 6, from 2026-12-29 12:00 UTC. Cx1 lists which not-checkable rows could
+   become checkable from published data alone, missing-reference rows first. Cx2 keeps the checker current and
+   records new totals when `crosstest/vectors/` changes. A new fail goes to drafts only, with the QUESTION line.
+3. **Crosstest ask:** not yet.
+4. **The private classification question:** closed by the operator. Nothing is filed.
+
+No maintainer has been contacted and nothing has been claimed or filed for the harness.
