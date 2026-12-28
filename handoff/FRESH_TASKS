@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 140 of 494 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 141 of 494 rows
 TASK-163314|core-node|node-resource-monitoring|COD-net-node-p2mr-policy:1
 TASK-163316|core-node|node-resource-monitoring|COD-net-node-p2mr-policy:1
 TASK-163342|core-consensus|consensus-validation|COD-net-node-p2mr-policy:1,COD-hashstone-postmerge-core-callers:0
@@ -98,9 +98,7 @@ TASK-985359|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
 TASK-987793|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-990124|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-990970|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
-TASK-991262|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
-TASK-991287|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
-TASK-991366|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
+TASK-991173|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
 TASK-992503|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-992537|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-992913|core-consensus|consensus-validation|COD-net-node-p2mr-buried-deployment:0
@@ -131,7 +129,10 @@ TASK-993399|core-consensus|consensus-validation|COD-net-node-signet-challenge:1
 TASK-993401|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
 TASK-993438|core-consensus|consensus-script|COD-net-node-p2mr-func-cases:0,COD-net-node-p2mr-checksig:1
 TASK-993440|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
+TASK-993507|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-993567|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
+TASK-993579|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
+TASK-993619|core-consensus|consensus-validation|COD-net-node-signet-blocktime-option:0,COD-net-node-rpc-deployment:0
 TASK-993626|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-993671|core-consensus|consensus-script|COD-net-node-p2mr-func-setup:0,COD-net-node-p2mr-checksig:1
 TASK-993706|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
@@ -155,7 +156,6 @@ TASK-153430|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
 TASK-153437|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
 TASK-153453|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
 TASK-153456|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
-TASK-153457|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
 TASK-153497|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
 TASK-153502|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0,SPC-hashstone-tapscript-c2:0
 TASK-153509|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0,SPC-hashstone-tapscript-c2:0
@@ -243,7 +243,6 @@ TASK-161959|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161967|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161996|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161997|core-protocol|reference-vectors|SPC-anthropic-000011-faest-naest:0,SPC-golditree-schnorr448:0
-TASK-162028|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-p2mr-verify:0
 TASK-162029|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-p2mr-verify:0
 TASK-162030|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-p2mr-verify:0
 TASK-162031|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-p2mr-verify:0
@@ -403,6 +402,7 @@ TASK-162443|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-tests-parit
 TASK-162444|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-tests-parity:0
 TASK-162448|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-wallet-integration:0
 TASK-162449|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-wallet-integration:0
+TASK-162452|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-tests-parity:0
 TASK-162453|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-wallet-integration:0
 TASK-162454|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-wallet-integration:0
 TASK-162455|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-wallet-integration:0
@@ -462,10 +462,7 @@ TASK-980673|core-protocol|formal-proofs|SPC-anthropic-000011-proposal:0,SPC-anth
 TASK-989810|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-991128|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-991151|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
-TASK-991412|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
-TASK-992424|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-p2mr-sign:0
 TASK-992447|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-counters:0
-TASK-992468|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-counters:0
 TASK-992517|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-tests-parity:0
 TASK-992977|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0,SPC-anthropic-000011-proposal:0
 TASK-992978|core-consensus|consensus-script|SPC-anthropic-000011-extensions:0
@@ -484,6 +481,7 @@ TASK-993321|core-protocol|reference-vectors|COD-bip-impl-sf-leaf-select:0
 TASK-993373|core-consensus|consensus-script|COD-hashstone-pr7-policy-deployment:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-993390|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-993411|core-protocol|formal-proofs|COD-libshrincs-c-wots-entry:0
+TASK-993421|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0,COD-hashstone-pr7-shared-stack:0
 TASK-993446|core-protocol|formal-proofs|COD-libshrincs-hgrind-8byte-pr:0,SPC-wots-c:0
 TASK-993456|core-protocol|reference-vectors|COD-bip-impl-fors-sk-gen:0
 TASK-993469|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0,COD-hashstone-pr7-p2mr-witness:0
@@ -494,3 +492,5 @@ TASK-993528|core-protocol|reference-vectors|SPC-anthropic-000002-field-uarch:0
 TASK-993636|core-protocol|formal-proofs|COD-libshrincs-params:0,COD-libshrincs-c-wots-entry:0
 TASK-994055|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-p2mr-sign:0,COD-bdk-hashcover-state:0
 TASK-994070|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-counters:0
+TASK-994768|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-counters:0
+TASK-994769|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-counters:0
