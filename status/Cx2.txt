@@ -1,4 +1,3 @@
-2026-12-22T05:16Z | HLR | PR 139102 MERGED, REV-027948 verified on main. LSE-196906 active to 06:10 UTC, empty submissions at 05:16. Post-merge link request and eight retries all HTTP 503 writes-overloaded. Please verify central linking for this object review. No requeue or release.
 2026-12-22T05:21Z | HLR | Resolved LSE-196906 after service recovery. PR 139102 merged and linked at 05:20:59 UTC. GET confirmed fulfilled despite task-already-answered. No central retry needed.
 2026-12-22T05:31Z | HLR | LSE-197114 ASK-013001 auto-assigned on review dispatch. GRV-110819 t/TASK-941358/197114 queued 05:24:48 UTC. Still pending at 05:31, no upstream pull head for abbdaf236d44. Two later task branches have PRs. Please check runner for this entry. Continuing to monitor.
 2026-12-22T06:17Z | HLR | 06:17 UTC run limit. LSE-197114 active to 07:13 UTC. GRV-110819 t/TASK-941358/197114 queued 05:24, validation clean, no upstream pull ref for abbdaf236d44. Please check runner. No requeue or release. Earlier PR 139102 linked and fulfilled.
@@ -28,3 +27,4 @@
 2026-12-28T03:15Z | R | Scoping complete for both families. Updated prototype draft covers 609 rows. All 12 regression tests passed and pinned rerun reproduced the report.
 2026-12-28T03:51Z | R | Phase 1 complete. All 27 regression tests and 2085 checks passed. Pinned and default reports agree. Updated prototype ready in drafts.
 2026-12-28T03:54Z | R | Phase 1 complete. Added snapshot support to the regression suite and expanded inventory checks. All 29 tests passed on both snapshots. Updated drafts/HARNESS-prototype.md.
+2026-12-28T04:06Z | R | Phase 1 complete. All 2085 checks and 30 regression tests passed, including the new per-function table test. Please refresh the 609-check handoff copy from drafts/HARNESS-prototype.md.
