@@ -1,10 +1,10 @@
 # SHRINCS and P2MR conformance prototype
 
-**3468 pass, 0 fail, 313 not checkable** across 3781 checks.
+**3509 pass, 0 fail, 313 not checkable** across 3822 checks.
 
-3673 distinct TVS JSONL rows, 21 KAT records and 8 P2MR rows. Some JSONL rows supply both intermediate values and final decisions.
+3673 distinct TVS JSONL rows, 21 KAT records, 41 direct node cases and 8 P2MR rows. Some JSONL rows supply both intermediate values and final decisions. The direct cases repeat the 41 inputs referenced by TVS-000025.
 
-Of 3460 comparable SHRINCS checks, 3303 use published expectations, 151 use recorded reference outputs and 6 check input metadata. The P2MR checks compare intermediate bytes for one two-leaf tree.
+Of 3501 comparable SHRINCS checks, 3344 use published expectations, 151 use recorded reference outputs and 6 check input metadata. The P2MR checks compare intermediate bytes for one two-leaf tree.
 
 ## SHRINCS
 
@@ -39,7 +39,7 @@ A passing row makes no claim about whether a signer can use that configuration.
 | `h_grind` | 23 | 23 | 0 | 0 | 23 | 0 | 0 |
 | `hypertree_verify` | 46 | 0 | 8 | 0 | 8 | 0 | 38 |
 | `sha256` | 22 | 22 | 0 | 0 | 22 | 0 | 0 |
-| `shrincs_verify` | 921 | 798 | 49 | 0 | 847 | 0 | 74 |
+| `shrincs_verify` | 962 | 839 | 49 | 0 | 888 | 0 | 74 |
 | `slh_dsa_digest_message` | 4 | 4 | 0 | 0 | 4 | 0 | 0 |
 | `slh_dsa_digest_reduce` | 12 | 12 | 0 | 0 | 12 | 0 | 0 |
 | `slh_dsa_verify` | 9 | 8 | 0 | 0 | 8 | 0 | 1 |
@@ -61,8 +61,8 @@ To reproduce the coverage checks and this table, run both commands from the
 worker directory with the snapshot available locally.
 
 ```sh
-python3 -I drafts/harness/test_check.py --snapshot b06e9caabf9261704420f962f289e2004d59db57
-python3 -I drafts/harness/check.py --snapshot b06e9caabf9261704420f962f289e2004d59db57
+python3 -I drafts/harness/test_check.py --snapshot 912a1665a1b1e49b153d2e06cc30deb4abb7b1b9
+python3 -I drafts/harness/check.py --snapshot 912a1665a1b1e49b153d2e06cc30deb4abb7b1b9
 ```
 
 Omit `--snapshot` to use the local `upstream/main` at the start of each command.
@@ -70,7 +70,17 @@ The script reads local Git objects as data, checks the R4 pins and verifies
 each input blob ID. It stops on changed inputs. It uses Python's standard
 library for byte packing and SHA-256. No project implementation runs.
 
-Review snapshot `b06e9caabf9261704420f962f289e2004d59db57`. The specification is `PIN-R4-bip`,
+For a receipt, append `--rows` and one or more space-separated IDs to the
+checker command. For example, `--rows TVS-000025/433-case00 node:0` checks
+the reference and its source. Use exact JSONL IDs, `node:0` through `node:40`
+for zero-based fixture indexes, `p2mr:1` through `p2mr:8` for hybrid rows,
+or a KAT source and its first line, such as `libshrincs:52`. A shared JSONL
+ID runs every listed comparison on that row. The receipt gives SHA-256
+hashes of the checker and the selected sources. Exit codes are 0 for all
+pass, 1 for a failed comparison, 2 for invalid selection and 3 for incomplete
+coverage without a failure.
+
+Review snapshot `912a1665a1b1e49b153d2e06cc30deb4abb7b1b9`. The specification is `PIN-R4-bip`,
 commit `7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de`, file `bip-XXXX.md`, blob `1269d9fabe800d835f1cec0a09066c6c3a4cb763`.
 
 * L405–407, 536, 2807, 2908–2917 and 3286–3328 define the header fields and message framing. The script takes the randomizer from the signature header when present. It binds the other root after the context. On the stateful path it decodes the variable-width index and encodes the index in eight bytes. TVS-000050 also supplies input coordinates that the script checks against the header.
@@ -97,7 +107,8 @@ those cases. Counts of expected, observed and metadata comparisons exclude them.
 * The WOTS+C total includes 50 named JSONL rows and 382 related rows in TVS 50, 54, 60, 62, 71 and 74. These include recorded signatures from round trips and rows labelled by their original signing operation. Only the R4 verification side is checked. Eight legacy verifier rows and three rows with no signature are outside the comparison, in addition to the four short inputs. The four R4-compatible WOTS+C KAT blocks are separate.
 * L1505–1512, 1735–1745, 1944–1966, 2346–2381, 2586 and 2619–2648 specify independent node computations from published fixture seeds. L2038–2061, 2477–2507 and 2721–2753 reconstruct roots using the supplied siblings. L2148–2165 and 2901–2922 define hypertree and SLH-DSA verification. The eleven TVS 69 verification rows also compare the FORS key and all five layer roots per row. TVS 73 supplies 22 additional FORS keys. The first 36 TVS 71 bridge rows also compare the two-byte WOTS+C counter.
 * L482–518 and the individual entry conditions govern helper inputs. Of 324 historical standalone rows, 100 admit a comparison. For the other 224 the table gives the first failed type or entry condition. Historical exceptions, recursion outcomes and observations with assertions disabled are not verification outputs.
-* L3277–3338 govern both outer paths. Of 921 rows, 792 carry complete inline data, 41 use TVS 25 node references and 14 use TVS 23–24 references. The 847 complete tuples include 798 expected decisions and 49 historical observations. By first byte, 546 are stateful (329 accepted), 295 stateless (109 accepted) and six have empty signatures (all rejected). The other 74 comprise 55 missing public keys, 15 missing base signatures and four signing errors. No signing operation runs. The 41 node decisions are counted once through TVS 25.
+* L3277–3338 govern both outer paths. Of 921 JSONL rows, 792 carry complete inline data, 41 use TVS 25 node references and 14 use TVS 23–24 references. The 847 complete tuples include 798 expected decisions and 49 historical observations. By first byte, 546 are stateful (329 accepted), 295 stateless (109 accepted) and six have empty signatures (all rejected). The other 74 comprise 55 missing public keys, 15 missing base signatures and four signing errors. No signing operation runs.
+* The 41 direct checks read `msg`, `sig`, `ctx` and `pubkey` from `src/test/data/shrincs_vectors.json` and compare the decision with the Boolean `valid` on the listed line. Of 30 stateful cases, 22 are accepted and eight rejected. Of 11 stateless cases, seven are accepted and four rejected. The function table counts both sources, giving 962 outer checks and 847 distinct complete tuples.
 * TVS 23 lines 8–18 use the public key at `fxmss.kat` L27 after checking the SHA-256 on line 2 of TVS 23. Linked rows use the named signature and published key edit. TVS 24 lines 14, 16 and 17 use `shrincs.kat` L18–21 after matching the key and signature fingerprints, context and message. TVS 25 uses the indexed node case and checks all four input lengths and hashes plus the decision.
 * Supplementary blocks use the eight-byte WOTS+C pin, the stateless helpers and raw SLH-DSA cases in `shrincs.kat`, and the three raw SLH-DSA cases in TVS 80. Historical stateful decisions use another specification revision. For TVS 80 the outer checks use the R4 JSONL expectations, without counting duplicate replay inputs.
 
@@ -4238,6 +4249,52 @@ Related operations with other names, such as
 | `TVS-000083/pos-16-l12-leaf511` | 17 | `shrincs_verify` | `expected.valid` | pass |
 | `TVS-000083/pos-17-l12-leaf0` | 18 | `shrincs_verify` | `expected.valid` | pass |
 | `TVS-000083/neg-swap-l0-l1` | 19 | `shrincs_verify` | `expected.valid` | pass |
+
+### `src/test/data/shrincs_vectors.json` (41 pass, 0 fail, 0 not checkable)
+
+| Vector or KAT pin suffix | Line | Function | Reference field or reason | Result |
+| --- | ---: | --- | --- | --- |
+| `node:0` | 7 | `shrincs_verify` | `valid` | pass |
+| `node:1` | 15 | `shrincs_verify` | `valid` | pass |
+| `node:2` | 23 | `shrincs_verify` | `valid` | pass |
+| `node:3` | 31 | `shrincs_verify` | `valid` | pass |
+| `node:4` | 39 | `shrincs_verify` | `valid` | pass |
+| `node:5` | 47 | `shrincs_verify` | `valid` | pass |
+| `node:6` | 55 | `shrincs_verify` | `valid` | pass |
+| `node:7` | 63 | `shrincs_verify` | `valid` | pass |
+| `node:8` | 71 | `shrincs_verify` | `valid` | pass |
+| `node:9` | 79 | `shrincs_verify` | `valid` | pass |
+| `node:10` | 87 | `shrincs_verify` | `valid` | pass |
+| `node:11` | 95 | `shrincs_verify` | `valid` | pass |
+| `node:12` | 103 | `shrincs_verify` | `valid` | pass |
+| `node:13` | 111 | `shrincs_verify` | `valid` | pass |
+| `node:14` | 119 | `shrincs_verify` | `valid` | pass |
+| `node:15` | 127 | `shrincs_verify` | `valid` | pass |
+| `node:16` | 135 | `shrincs_verify` | `valid` | pass |
+| `node:17` | 143 | `shrincs_verify` | `valid` | pass |
+| `node:18` | 151 | `shrincs_verify` | `valid` | pass |
+| `node:19` | 159 | `shrincs_verify` | `valid` | pass |
+| `node:20` | 167 | `shrincs_verify` | `valid` | pass |
+| `node:21` | 175 | `shrincs_verify` | `valid` | pass |
+| `node:22` | 183 | `shrincs_verify` | `valid` | pass |
+| `node:23` | 191 | `shrincs_verify` | `valid` | pass |
+| `node:24` | 199 | `shrincs_verify` | `valid` | pass |
+| `node:25` | 207 | `shrincs_verify` | `valid` | pass |
+| `node:26` | 215 | `shrincs_verify` | `valid` | pass |
+| `node:27` | 223 | `shrincs_verify` | `valid` | pass |
+| `node:28` | 231 | `shrincs_verify` | `valid` | pass |
+| `node:29` | 239 | `shrincs_verify` | `valid` | pass |
+| `node:30` | 247 | `shrincs_verify` | `valid` | pass |
+| `node:31` | 255 | `shrincs_verify` | `valid` | pass |
+| `node:32` | 263 | `shrincs_verify` | `valid` | pass |
+| `node:33` | 271 | `shrincs_verify` | `valid` | pass |
+| `node:34` | 279 | `shrincs_verify` | `valid` | pass |
+| `node:35` | 287 | `shrincs_verify` | `valid` | pass |
+| `node:36` | 295 | `shrincs_verify` | `valid` | pass |
+| `node:37` | 303 | `shrincs_verify` | `valid` | pass |
+| `node:38` | 311 | `shrincs_verify` | `valid` | pass |
+| `node:39` | 319 | `shrincs_verify` | `valid` | pass |
+| `node:40` | 327 | `shrincs_verify` | `valid` | pass |
 
 ### `test/spec/vectors/shrincs.kat` (10 pass, 0 fail, 0 not checkable)
 

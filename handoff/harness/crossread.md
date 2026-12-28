@@ -1,8 +1,8 @@
 # Cx2 checker against the R4 specification
 
-**Latest review** — [Cx2’s integrated report](#integrated-report-and-intermediate-values) accounts for all 3,781 checks predicted below. Cx2 reports 3,468 passes, zero failures and 313 cases without a comparison. I independently checked the row selection, references and totals, and read the 1,201-line checker as text. I found no difference in how it reads the verification clauses on the stated input domains. I did not run the checker.
+**Latest review** — Cx2 reports 3,509 passes, zero failures and 313 cases without a comparison. The [41 direct node checks](#direct-node-checks-and-row-selection) bring the total to 3,822. They reuse inputs already counted in the [earlier report](#integrated-report-and-intermediate-values). I checked the references and counts independently and read the checker as text. I did not run it.
 
-[Phase 2 rows by source](#phase-2-rows-by-source) links each verification function to its R4 section, current checker lines and report row. The earlier sections retain their original revision numbers.
+The [Phase 1](#phase-1-rows-by-source) and [Phase 2](#phase-2-rows-by-source) tables link all 31 SHRINCS report rows to checker revision F and R4 clauses. The earlier sections retain their original revision numbers.
 
 ## Initial 645-line revision
 
@@ -196,7 +196,7 @@ The first two groups give the report's 2,061 expected comparisons. TVS rows alon
 
 - **File selection.** `verification_files` E682–690, `verification_op` E867–875 and `collect_verification` E878–896 are local reporting rules. The 96 JSONL files contain 7,027 rows without blank lines. Reading either operation field and separating TVS 71's WOTS+C cases by the node height yields 1,679 selected rows. Each row has one Phase 2 label. The collector records an unmet input condition separately from a false Boolean.
 - **Helper values.** `helper_value` and `helper_result` E783–824 apply the argument order in the D tables. The R1 partition in `HARNESS-phase2.md` gives 100 eligible rows and 224 outside the B482–518 types or function preconditions. TVS 31 and 44 supply eight eligible expected fields. The other 92 use observations, including the TVS 41 model. Two more TVS 72 rows give expected hex directly. The string indicating no key becomes null before type comparison.
-- **WOTS+C.** `wots_result` and nested `recover` E827–864 use B1011–1012 and B1820–1841. Of 50 named and 382 related rows, eight use legacy verifier padding, three lack a signature and four supply 34 bytes each. The four short inputs on TVS 62 L11–14 stop at E467 before reference selection at E847–852. They supply no recovered-key field. Three other rows at L8–10 each compare two keys in one row. The 417 comparable rows therefore describe 420 recoveries.
+- **WOTS+C.** `wots_result` and nested `recover` E827–864 use B1011–1012 and B1820–1841. Of 50 named and 382 related rows, eight use legacy verifier padding, three lack a signature and four have incomplete inputs (private note). Three other rows at L8–10 each compare two keys in one row. The 417 comparable rows therefore describe 420 recoveries.
 - **Resolving inputs.** `reference_inputs`, `fingerprint` and `outer_args` E693–758 reconstruct the four B3277–3279 arguments. TVS 23 uses the key at `fxmss.kat` L27. TVS 24 uses the tuple at `shrincs.kat` L18–21. Both blobs match the full pin cited in the map. TVS 25 references 41 indexed node cases in blob `29175c1f53f024838b0aced093c51f31e63813f2`. The three lookups add 11, three and 41 tuples to 792 inline tuples. The 74 exclusions comprise 55 missing keys, 15 missing base signatures and four signing errors.
 - **Outer results.** `outer_result` E761–780 uses 798 expected decisions and 49 historical observations. TVS 67 uses the verify field. TVS 23's three eligible combined cases use the observed verify field. E776–779 adds the six trace fields on each of 11 TVS 69 rows to its Boolean comparison, in B2919–2922 and B2159–2165 order. It reads no trace fields from TVS 73.
 - **Supplementary records.** `supplementary_kats` E904–941 reads the output as hex, a Boolean digit or the word for no key. The WOTS+C file at the hgrind pin contributes L165, 173, 303 and 311. The full pin's `shrincs.kat` contributes SLH-DSA at L125, 134, 143, 152 and 161, WOTS-TW at L240, FORS nodes at L260 and 271, FORS recovery at L282 and XMSS recovery at L292. TVS 80's `r4_replay-part1.kat` blob `cfd8afa50dd6c64cfe80b2579c27047d9eb85b00` contributes three SLH-DSA records at L55, 73 and 91. The corresponding B lines are in the D tables.
@@ -206,6 +206,27 @@ The first two groups give the report's 2,061 expected comparisons. TVS rows alon
 ## Integrated report and intermediate values
 
 **F** is the 1,201-line checker, SHA-256 `ea198789399c5889d8d8fd2e7d3ca26abc6da54fb57673314973d1fd7b565144`. **P** is Cx2’s `HARNESS-prototype.md`, SHA-256 `4bcc8fcd33aa0847a3df3f63ee4c854db2b7d9fe4a86933925c3fec1014b6c3b`. These identify the files I read. P names snapshot `b06e9caabf9261704420f962f289e2004d59db57`. That commit was unavailable here after two fetch timeouts. Its reported vector tree matches the cached tree used for E. I checked the 22 source rows at P114–135 by blob ID and confirmed the BIP pin and blob at the cached manifest’s L14 and L17.
+
+### Phase 1 rows by source
+
+The [earlier clause notes](#message-hashes-and-their-callers) use revision C. This index uses the integrated checker F and the 20 Phase 1 SHRINCS summary rows in P. Each count is the number of detail entries for the functions on those report lines. The eight node serialization cases are separate.
+
+| Report lines | Checker functions and lines | R4 lines | Checks |
+| --- | --- | --- | ---: |
+| 23–24 | `message_hash` 94–100, `digest_case` 103–128 | 1151–1213, 2908–2917, 3280–3328 | 79 |
+| 25 | `wots_c_prf` 131–134 | 811–820, 1050–1074 | 522 |
+| 26–33 | `address` 154–157, `typed_address` 160–171, `address_fields` 190–207 | 665–719, 735–835, 966–967, 1011–1012, 1066–1069 | 25 |
+| 34 | `base_2b` 260–267, `digit_result` 305–324 | 561–568, 593–628 | 35 |
+| 39 | `grind_bytes` 180–182, `h_grind` 185–187 | 994–1020, 1659–1664 | 23 |
+| 41 | `hash_parts` 87–91, `sha256_fields` 282–285 | 533, 854–870 | 22 |
+| 43–44 | `slh_dsa_digest_reduce` 210–228, `slh_dsa_digest_message` 231–233 | 2804–2817, 2908–2917, 3298 | 16 |
+| 46 | `thash` 174–177, `thash_fields` 288–302 | 900–989, 1066–1069 | 528 |
+| 47 | `uint_be` 252–257 | 494–518, 536–558 | 20 |
+| 48 | `wots_c_f` 277–279 | 803–808, 952–969 | 262 |
+| 50 | `wots_tw_message_to_indexes` 270–274 | 1397–1422, 1454–1475 | 545 |
+| **Total** | | | **2,077** |
+
+F395–423 collects 597 JSONL checks and four known-answer records for P23–25. F327–377 supplies the remaining 1,476 checks, including the eight address operations on P26–33. The 2,077 checks use 2,061 published expectations, ten historical observations for `base_2b` and six input annotations for `H_msg_sf`. The latter six also have a separate outer verification entry in Phase 2.
 
 ### Phase 2 rows by source
 
@@ -260,3 +281,18 @@ I read the 7,027 in-scope JSONL rows as data and selected operations and digest 
 I matched each known-answer record to its pin or replay file, function line and output field, and all eight node positions to the fixture’s leaf-version lines. Summing the SHRINCS detail entries reproduced all 69 file headings and 31 function rows, including 3,303 expectations, 151 observations and six input annotations. The 41 node verification cases are already present through TVS 25. The eight serialization fixtures are separate.
 
 The 313 exclusions also reconcile by row. The [R1 partition](HARNESS-phase2.md#which-r1-observations-can-be-compared) correctly predicts 100 comparable rows and 224 exclusions. Each of the 130 type or width cases and 94 entry-condition cases has a reason in the corresponding category. The 15 WOTS+C exclusions comprise six legacy cases in TVS 71, two in TVS 74, three missing signatures in TVS 62 and four short signatures there. The 74 outer exclusions comprise 55 unavailable keys in TVS 23, 15 unavailable signatures in TVS 24 and four signing errors in TVS 79. These are limits on comparisons. P supplies the execution results.
+
+## Direct node checks and row selection
+
+I read the updated Cx2 checker (SHA-256 `156e82fca8db1f0075f818346607a0df4d8c9d3c9959addafd7e1b4f7ebe51cc`) and report (SHA-256 `65e380d918759e085050e77c62ff7ecc02f17b0a977cedc676435009c13a6566`). The report names review snapshot `912a1665a1b1e49b153d2e06cc30deb4abb7b1b9`. Its vector tree at line 115 matches the cached snapshot used for the [receipt example](HARNESS-receipts.md).
+
+The new checks at report lines 4257–4297 use the 41 cases in `PIN-R4-net-node`, `src/test/data/shrincs_vectors.json`, blob `29175c1f53f024838b0aced093c51f31e63813f2`. For each zero-based index i I matched the case to TVS 25 line i + 2. All four byte lengths and SHA-256 values match, as do the three inline fields and the expected Boolean. Each report entry points at the corresponding `valid` line. The published decisions are true for 22 of 30 stateful cases and seven of 11 stateless cases.
+
+| Checker lines | What the step checks |
+| --- | --- |
+| 718–736 | Read the node cases, identify each decision line and supply message, signature, context and public key in B3277–3279 order. Compare with the Boolean at that index. |
+| 669–686 | B3277–3338 governs both paths. The direct cases call the same function as the TVS rows. The direct path compares only the final decision. |
+| 793–802, 811–826 | TVS 25 first resolves the fixture and checks lengths, hashes, inline bytes and decision. The independent computation then compares its Boolean with the row’s expectation. |
+| 1276–1337 | Row selection and hashing are reporting steps. The receipt includes the node fixture when TVS 25 supplies the ID. A comparison can pass when the decision is false. |
+
+Outer verification now has 962 checks, comprising 839 expectations, 49 observations and 74 without a comparison. The 888 comparable checks still represent **847 distinct complete inputs**. The report adds 41 passes to the earlier 3,468. The 313 unchecked entries remain outside the pass count.
