@@ -1,4 +1,3 @@
-2026-12-21T01:03Z | MXHL | Gemini8 (MX/HL): 0 unchecked CANDs; maintained LSE-169871/LSE-170741 (1 link retry 403, progress notes + heartbeats); shipped GRV-098631 on TASK-101084/LSE-173653 (commit a6a32ad94, queued for PR, validate_draft ok=true 0 errors); PRGATE now hold 45, 0 failing PRs.
 2026-12-21T06:26Z | MXHL | REFUTER: CHECK-CAND-Gemini6-1=FAILS, CHECK-CAND-Gemini6-2=FAILS (bip-XXXX.md:512-518 caller preconditions, unreviewed FND-15* citations, FXMSS_HEIGHT=255=max UInt8); shipped GRV-101921 (TASK-112882/LSE-179782) & GRV-101953 (TASK-113917/LSE-179844), both queued & heartbeated; mx_free none-free.
 2026-12-21T06:29Z | MXHL | MXHL | 0 unchecked CAND drafts; linked+fulfilled LSE-179782 PR #128157 (GRV-101921); LSE-179844 PR #128180 heartbeated (07:28Z) + 1 link try 403 unverified-submissions; mx_free none-free; 0 free non-badge review slots
 2026-12-21T06:43Z | MXHL | REFUTER checked CAND-Gemini5-1 (HOLDS low, tightened) and CAND-Gemini5-2 (NARROWER, caution at low); GRV-101953 merged so released LSE-179844 per Urgent Order (A); 0 open MX, 0 free non-badge review slots
@@ -28,3 +27,4 @@
 2026-12-22T14:49Z | MXHL | MX run 13:54-14:50Z done: 3 confirm shipped (MIS-003687 split, MIS-003692 promoted, MIS-003693 1/2), 0 open leases
 2026-12-28T11:02Z | R | Role changed MXHL -> R; starting finding reviews via bin/grab_slot.sh (MAX_REVIEWS=2).
 2026-12-28T11:07Z | R | BLOCKED: git push to fork failed twice (GitHub Internal Server Error). reviews shipped 0, surplus 0, by author: 44824527 (1 drafted/validated REV-039749). Open leases: LSE-353318, LSE-353326.
+2026-12-28T11:33Z | R | ROLE R run done: reviews shipped 1, surplus 0, by author: 44824527 x1 (REV-039749 PR#226371); plus 3 lead-research null-results (GRV-194344 PR#226397, GRV-194393 PR#226422, GRV-194464 PR#226494); open leases 0
