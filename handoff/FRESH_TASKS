@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 129 of 492 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 130 of 493 rows
 TASK-163316|core-node|node-resource-monitoring|COD-net-node-p2mr-policy:1
 TASK-163346|core-consensus|consensus-validation|COD-net-node-p2mr-policy:1,COD-hashstone-postmerge-core-callers:0
 TASK-163347|core-consensus|consensus-validation|COD-net-node-p2mr-policy:1,COD-hashstone-postmerge-core-callers:0
@@ -89,6 +89,7 @@ TASK-955744|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,
 TASK-955745|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-974360|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
 TASK-975491|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1
+TASK-981142|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
 TASK-985247|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0,SPC-performance:1
 TASK-985359|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
 TASK-992913|core-consensus|consensus-validation|COD-net-node-p2mr-buried-deployment:0
@@ -105,7 +106,6 @@ TASK-993299|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimp
 TASK-993302|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
 TASK-993306|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
 TASK-993307|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
-TASK-993328|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
 TASK-993330|core-consensus|consensus-validation|SPC-net-node-p2mr-pqc-leaf:1
 TASK-993353|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
 TASK-993375|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0,SPC-net-node-p2mr-standardness:2
@@ -125,6 +125,7 @@ TASK-993626|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-993659|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-993671|core-consensus|consensus-script|COD-net-node-p2mr-func-setup:0,COD-net-node-p2mr-checksig:1
 TASK-993707|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
+TASK-993730|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-993731|core-consensus|consensus-validation|COD-net-node-signet-blocktime-option:0
 TASK-994028|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-994029|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
@@ -237,6 +238,7 @@ TASK-161957|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161958|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161959|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161962|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
+TASK-161963|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161964|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161965|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-161967|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
@@ -473,7 +475,6 @@ TASK-993207|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor
 TASK-993217|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0,COD-net-miniscript-mr-leaf:0
 TASK-993291|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-993294|auxiliary-apps|aux-wallets-descriptors|COD-net-miniscript-descriptor-mr-satisfy:0
-TASK-993321|core-protocol|reference-vectors|COD-bip-impl-sf-leaf-select:0
 TASK-993373|core-consensus|consensus-script|COD-hashstone-pr7-policy-deployment:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-993390|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-993416|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
