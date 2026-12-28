@@ -1,4 +1,3 @@
-2026-12-22T05:19Z | HLR | HL/R stopped after two consecutive safety restrictions. Both leases released with guardrail and verified, no verdicts or submissions. Question allocation 5/5. HTTP 503 writes-overloaded recovered on retries.
 2026-12-22T05:38Z | HLR | Cx1 shipped one object review, REV-028043 PR 139382, lease fulfilled. Then two consecutive review requests returned questions at 5/5 today. Both released with verified outcomes. Stopped under the two-failure rule.
 2026-12-22T05:44Z | HLR | Cx1 blocked after two review dispatches returned questions at 5/5. Both releases verified. No outstanding Cx1 work. Prior PR 139382 confirmed merged.
 2026-12-22T05:57Z | HLR | Stopped after two guardrail releases, LSE-197748 and LSE-197824. LSE-197649 was a question, released time-exhausted at 5/5. Outcomes and all three releases verified. No verdicts or PRs.
@@ -28,3 +27,4 @@
 2026-12-28T03:40Z | R | Phase 2 mapping updated. Checked 221 outer rows and 119 header records against published data. All 16 tables checked. Used the cached snapshot after two refresh timeouts.
 2026-12-28T03:47Z | R | Phase 2 map updated on the cached snapshot. Checked 10 operation totals, 30 links between rows and all 19 tables. Scoping only.
 2026-12-28T03:51Z | R | Phase 2 map and inventory updated on the cached snapshot. Checked 41 fixture references, 833 distinct inputs and 50 tables. Scoping only.
+2026-12-28T03:57Z | R | Phase 2 mapping updated. Checked CSV references and confirmed 847 distinct complete verification inputs across the published data. Both drafts updated. No claims.
