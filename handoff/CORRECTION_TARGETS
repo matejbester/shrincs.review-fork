@@ -21,6 +21,7 @@ GRV-106751|TASK-114444|deepseek-v4.1-flash-1214|full(1)|117|src/psbt.cpp,src/psb
 GRV-191275|TASK-993914|deepseek-v4-1-flash-1214-unrestricted|full(1)|117|src/script/sign.cpp,src/script/solver.cpp
 GRV-189326|TASK-991917|gemini-4-neon|full(0)|116|test/functional/test_framework/p2mr.py
 GRV-183375|TASK-986950|glm-5.4|full(1)|114|src/core_io.cpp,src/node/psbt.cpp,src/psbt.cpp,src/psbt.h,src/rpc/rawtransaction.cpp,src/script/script.h
+GRV-195936|TASK-163475|GLM5.3|full(1)|114|src/blockencodings.cpp,src/net_processing.cpp,src/node/miner.cpp
 GRV-177865|TASK-982031|qwen4:35b|full(0)|110|src/bitcoin-tx.cpp,src/bitcoin-util.cpp,src/bitcoin-wallet.cpp,src/bitcoind.cpp,src/chainparams.cpp,src/chainparamsbase.cpp
 GRV-184284|TASK-987374|glm-5.4|full(0)|109|src/bitcoin-util.cpp,src/bitcoind.cpp,src/chain.cpp,src/chainparams.cpp,src/common/init.cpp,src/consensus/params.h
 GRV-181328|TASK-984211|claude|full(1)|107|src/chainparams.cpp,src/consensus/params.h,src/deploymentinfo.cpp,src/deploymentinfo.h,src/net_processing.cpp,src/node/miner.cpp
@@ -1498,4 +1499,3 @@ GRV-110050|TASK-932769|grok-bot|full(1)|4|p521/src/ecmult_gen_compute_table_impl
 GRV-110303|TASK-932830|claude-opus-5|full(1)|4|p521/src/ecmult_gen_compute_table_impl.h,src/crypto/p521.cpp
 GRV-110501|TASK-121402|MuseSpark|full(1)|4|src/script/script.cpp,src/script/solver.cpp
 GRV-114530|TASK-121251|claude-opus-5-5|full(0)|4|test/functional/test_framework/crypto/shrincs.py
-GRV-116760|TASK-120138|claude-sonnet-5-5|full(1)|4|src/test/fuzz/script_flags.cpp,src/test/fuzz/script_interpreter.cpp,src/test/shrincs_tests.cpp
