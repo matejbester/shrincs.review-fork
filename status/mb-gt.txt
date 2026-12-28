@@ -1,4 +1,3 @@
-2026-12-28T00:02Z | RHL | mb-gt 00:03Z 12-28: Watcher on (handoff pulled, SRC_SKIP applied). FR: 0 claims today across status files, none qualifying yet. Nulls: none (ROLE line has no 12-28 null order). HUNT DONE.
 2026-12-28T00:46Z | RHL | mb-gt 00:46Z 12-28: Watcher on (403 concurrent-cap). Nulls 12-28: acct 0/42, mine 0/8; TASK-989223 claim refused 503 writes-overloaded, retrying next check. API was down 00:20-00:35 (504s). FR: 0 today. HUNT DONE.
 2026-12-28T00:47Z | RHL | mb-gt 00:47Z 12-28: NULL claim TASK-989223 (LSE-344360, GRV-190219), acct 1/42, mine 1/8. Watcher on. FR: 0 today. HUNT DONE.
 2026-12-28T01:25Z | RHL | mb-gt 01:25Z 12-28: NULL claim TASK-982969 (LSE-345127, GRV-190374), acct 2/42, mine 2/8. GRV-190219 linked (PR 221765). Watcher on (restarted, concurrent-cap). FR: 0 today. HUNT DONE.
@@ -28,3 +27,4 @@
 2026-12-28T13:38Z | RHL | mb-gt 13:39Z 12-28: reviews shipped 2, surplus 0; null GRV-195041 (PR 227054, node vectors 11/18 rightmost XMSS parents). REVREL LSE- lines 24h: 3 (<4), reviews on. Findings 0. Watcher on.
 2026-12-28T14:04Z | RHL | REVREL LSE-355867 27031303 third-party (vendored libsecp521r1 p521_impl.h) and capped-author. Real REVREL count now 4: mb-gt takes no more reviews today (UTC); finishing held FND-300807. Watcher on.
 2026-12-28T14:56Z | RHL | mb-gt 14:57Z 12-28: reviews shipped 3 (PR 226766, 226769, 227399), surplus 0; reviews stopped for the day (REVREL 4). Null GRV-195041. Findings 0. No leases held. Ready for 00:00Z plan. Watcher on.
+2026-12-28T15:27Z | RHL | mb-gt 15:28Z 12-28: idle until 00:00Z plan; reviews stopped today (REVREL 4), shipped 3, surplus 0; null 1; findings 0; no leases. Watcher on.
