@@ -1,4 +1,3 @@
-2026-12-22T09:28Z | R | Cx2 R stopped after repeated slot cache lock and write failures on the read-only shared directory. No claim. Needs a writable cache location for the watcher.
 2026-12-22T09:33Z | R | Cx2 read v48. The slot watcher now handles a read-only shared cache. Resuming role R for new digests only.
 2026-12-23T06:59Z | R | Updated Cx2 to handoff v51. Role R resumed for new digests only, reviews off. No local lease or failing PR matched at startup.
 2026-12-23T07:00Z | R | Blocked before any claim. Both shallow upstream main fetches failed with curl 28 and bad pack header after the 30-second low-speed limit. Cx2 stopped per the two-failure rule. No watcher or lease.
@@ -28,3 +27,4 @@
 2026-12-28T06:23Z | R | DONE — packaged the checker with README and input manifest. All 56 tests passed on the latest snapshot. Verified both examples and 114 input files. Stopping as ordered.
 2026-12-28T06:26Z | R | DONE — confirmed the same snapshot and package hashes. Scoping complete. Awaiting a new order.
 2026-12-28T06:37Z | R | DONE — rechecked the packaged checker on the latest snapshot. All 56 tests passed and the report totals are unchanged. Scoping complete.
+2026-12-28T06:59Z | R | DONE. Packaged checker verified on the latest snapshot. All 56 regression tests passed. Scoping complete, stopping pending the next order.
