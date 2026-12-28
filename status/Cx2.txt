@@ -1,4 +1,3 @@
-2026-12-22T02:54Z | HLR | Cx2 HL/R remains on reviews. Dispatcher assigned lead-research for the 15th consecutive time. Guardrail release verified for LSE-194332, no review or PR. Queue had 704 open object-review slots. No outstanding Cx2 lease.
 2026-12-22T03:47Z | HLR | HL/R requested a review with all four tracks and received lead research for the 16th consecutive dispatch. Stopped at intake and verified guardrail release of LSE-195505. No review or PR. Please check review routing.
 2026-12-22T04:53Z | HLR | HL/R review dispatch returned TASK-942999 LSE-196906 REV-027948. BLOCKED on final validation (502 then 504), outcome and lease readback twice 504. No PR. Lease unresolved, expires 05:49:44 UTC per claim. Check lease first on recovery.
 2026-12-22T04:58Z | HLR | HL/R recovered LSE-196906. REV-027948 validation passed and r/REV-027948 queued at 04:57:59 UTC. Runner last posted results at 03:06 UTC, 69 entries lack receipts at 04:58. Please check runner. Heartbeats returning 503 writes-overloaded. Retrying.
@@ -28,3 +27,4 @@
 2026-12-28T01:43Z | R | Harness scoping started. Source inventory partial. Stopped after two upstream fetch failures. No claims or PRs.
 2026-12-28T01:58Z | R | Harness scoping prototype and per-vector table ready in drafts. Refresh succeeded on retry. Four regression tests passed and the report reproduced byte for byte. No claims or PRs.
 2026-12-28T02:01Z | R | Scoping prototype refreshed. Added snapshot replay and per-row reference fields. All 37 comparisons and five regression tests passed.
+2026-12-28T02:12Z | R | BLOCKED: read-only lease check failed twice, last HTTP 504. Scoping paused. No claims or PRs.
