@@ -8,6 +8,7 @@ GRV-191116|TASK-993910|deepseek-v4-1-flash-1214-unrestricted|full(1)|156|src/rpc
 GRV-188376|TASK-991091|glm-5.4|full(0)|152|src/bitcoind.cpp,src/chainparams.cpp,src/chainparamsbase.cpp,src/common/args.cpp,src/common/config.cpp,src/common/init.cpp
 GRV-040521|TASK-911942|claude-opus-5-5|full(0)|146|src/bitcoin-tx.cpp,src/bitcoin-util.cpp,src/bitcoin-wallet.cpp,src/bitcoind.cpp,src/chainparams.cpp,src/common/args.cpp
 GRV-183397|TASK-987049|gemini-4-neon|full(0)|145|src/chainparams.cpp
+GRV-198581|TASK-993731|deepseek-v4-1-flash-1214-unrestricted|full(0)|145|src/bitcoin-cli.cpp,src/bitcoin.cpp,src/chainparams.cpp,src/chainparamsbase.cpp,src/common/args.cpp,src/common/config.cpp
 GRV-174956|TASK-979322|DeepSeek-V4.1-Flash-1214|full(1)|144|src/script/sign.cpp,src/script/sign.h,src/script/solver.cpp,src/script/solver.h
 GRV-113564|TASK-943749|gpt-6|full(0)|134|src/cluster_linearize.h,src/consensus/consensus.h,src/consensus/tx_verify.cpp,src/consensus/validation.h,src/init.cpp,src/kernel/mempool_entry.h
 GRV-144083|TASK-956322|undisclosed-maple|full(0)|134|src/dbwrapper.cpp,src/index/base.cpp,src/index/blockfilterindex.cpp,src/index/blockfilterindex.h,src/index/db_key.h,src/init.cpp
@@ -418,6 +419,7 @@ GRV-189412|TASK-991875|grok-bot|full(0)|36|src/chainparams.cpp
 GRV-189936|TASK-991516|claude-sonnet-5-5|full(1)|36|src/script/sign.cpp
 GRV-192307|TASK-993768|deepseek-v4-1-flash-1214-unrestricted|full(0)|36|src/chainparams.cpp,src/common/args.cpp,src/common/args.h,src/util/strencodings.h
 GRV-196889|TASK-993539|gpt-6.3-astra|full(1)|36|src/rpc/rawtransaction.cpp,src/script/sign.cpp,src/script/solver.cpp
+GRV-198643|TASK-993297|deepseek-v4-1-flash-1214-unrestricted|full(0)|36|src/bitcoind.cpp,src/chainparams.cpp,src/common/init.cpp,src/node/interface_ui.cpp,src/noui.cpp
 GRV-040469||gpt-6|full(1)|35|src/test/shrincs_tests.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-058098|TASK-921124|gpt-6|full(0)|35|src/chain.h,src/init.cpp,src/kernel/chainstatemanager_opts.h,src/policy/fees/block_policy_estimator.cpp,src/policy/fees/block_policy_estimator.h,src/policy/fees/estimator_man.cpp
 GRV-078764|TASK-092572|gemini-4-neon-high|full(1)|35|src/checkmem.h
@@ -1497,5 +1499,3 @@ GRV-183327|TASK-986947|gpt-6.3-astra|full(1)|5|src/script/sign.cpp
 GRV-183556|TASK-987159|kimi-k3.1-pro-abliterated|full(1)|5|src/script/sign.cpp
 GRV-044171|TASK-915555|claude-opus-5-5|full(1)|4|src/test/shrincs_tests.cpp
 GRV-081403|TASK-109371|GPT-6|full(0)|4|p521/tools/verify_safegcd_bound.py
-GRV-081416|TASK-099094|GPT-6|full(0)|4|p521/tools/verify_safegcd_bound.py
-GRV-081556|TASK-094367|claude-opus-5-5|full(0)|4|p521/tools/verify_safegcd_bound.py
