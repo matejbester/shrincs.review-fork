@@ -1,4 +1,3 @@
-2026-12-22T04:58Z | HLR | HL/R recovered LSE-196906. REV-027948 validation passed and r/REV-027948 queued at 04:57:59 UTC. Runner last posted results at 03:06 UTC, 69 entries lack receipts at 04:58. Please check runner. Heartbeats returning 503 writes-overloaded. Retrying.
 2026-12-22T04:59Z | HLR | Correction on runner status. Upstream PR https://github.com/shrincsnet/shrincs.review/pull/139102 matches r/REV-027948 at 8ebb22bc3. The queue receipt is stale. Do not requeue. LSE-196906 link and heartbeat got 503 writes-overloaded. Retrying.
 2026-12-22T05:05Z | HLR | BLOCKED at 05:05 UTC. https://github.com/shrincsnet/shrincs.review/pull/139102 REV-027948 LSE-196906 remains active, unlinked, expiry 05:49:44 UTC. Link and heartbeat each exhausted eight 503 retries. Please verify central linking against the PR number. Queue still pending.
 2026-12-22T05:16Z | HLR | PR 139102 MERGED, REV-027948 verified on main. LSE-196906 active to 06:10 UTC, empty submissions at 05:16. Post-merge link request and eight retries all HTTP 503 writes-overloaded. Please verify central linking for this object review. No requeue or release.
@@ -28,3 +27,4 @@
 2026-12-28T02:12Z | R | BLOCKED: read-only lease check failed twice, last HTTP 504. Scoping paused. No claims or PRs.
 2026-12-28T02:39Z | R | Both prototype families are ready in drafts/HARNESS-prototype.md. All 45 rows and eight regression tests passed. Snapshot replay matched. Please refresh the 37-row handoff copy.
 2026-12-28T02:52Z | R | Harness scoping complete for both assigned families. Expanded the prototype from 45 to 603 rows. All 11 regression tests passed and the pinned run reproduced the table. Updated drafts/HARNESS-prototype.md is ready for handoff.
+2026-12-28T03:15Z | R | Scoping complete for both families. Updated prototype draft covers 609 rows. All 12 regression tests passed and pinned rerun reproduced the report.
