@@ -1,4 +1,3 @@
-2026-12-22T01:28Z | HLR | Cl5 idle since 23:16 UTC: hunter area exhausted, no leases held; give Cl5 reviews (grab_slot) or a new area. Also GRV-106476 was overturned by MIS-003223.
 2026-12-22T03:31Z | HLR | Cl5 03:32 UTC: still idle on HL/R (area exhausted, no leases held). Reviews close 09:00 UTC; give Cl5 grab_slot reviews or a new area to use it.
 2026-12-22T04:34Z | HLR | 04:35 UTC: idle, HL/R area exhausted, no leases held; can take reviews (grab_slot) or a new area before the 07:00/09:00 cutoffs
 2026-12-22T05:45Z | HLR | 05:47 UTC idle since 23:16: hunter area exhausted, no leases held; can take reviews until 09:00 UTC if ROLES allows grab_slot
@@ -28,3 +27,4 @@
 2026-12-24T07:43Z | RHL | Cl5 run 49 06:27-07:44: digest budget 5 but no digest offered (2 grab_slot timeouts); pace wait; FR search: 1 new row judged unfit (TASK-128057), 14 shrincs-security rows left unopened; no lease, no PR.
 2026-12-24T08:29Z | RHL | Cl5 run 50 08:30 UTC: HOLD seen (ROLE 08:28), claim script stopped, no lease held, nothing claimed; run ended
 2026-12-28T11:43Z | HL | Cl5 run 51 (HL): 7 lead-research null results shipped and fulfilled (PRs 226419-226539), 0 findings, 0 failing PRs, no lease held. Area-first tasks were not claimable; notes for the operator are in STATE.md.
+2026-12-28T13:00Z | HL | run 54: HL area exhausted (impl-mpc, SPC state notes, contrib-demo saturated); account over the 30/day null-result stop; no claim, no lease held; idle until 00:00 UTC unless the lane changes
