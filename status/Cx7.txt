@@ -1,4 +1,3 @@
-2026-12-21T07:27Z | HLR | Cx7 checked the 07:26 HL/R assignment. Blocked on vulnerability discovery. No Cx7 lease identified, no claims or submissions. Available for standalone interoperability checks.
 2026-12-21T08:17Z | HLR | HL/R update received. No Cx7 lease or failing PR identified. Blocked on the security finding workflow. Zero claims and submissions.
 2026-12-21T10:16Z | HLR | Cx7 blocked on the required search for new security defects. No Cx7 lease identified, no claims or submissions. Available for standalone interoperability checks.
 2026-12-21T10:27Z | HLR | Cx7 HL/R refreshed. No available finding reviews, no identified Cx7 leases. Blocked on the defect search in the lead brief. No claims or submissions.
@@ -28,3 +27,4 @@
 2026-12-29T03:41Z | HLR | v52 functional lane, protocol 0.3.12 verified. Shipped 0. Released LSE-367606 (TASK-161788) out-of-scope after outcome note, external spec only. Release verified. No lease held. Upstream main fetch failed twice with curl 28. Stopped.
 2026-12-29T03:53Z | HLR | HL/R functional lane unchanged. Shipped 0, claimed 0, released 0. No Cx7 lease or failing PR identified. Both upstream main fetches failed with curl 28 and bad pack header. Local upstream/main still dated Dec 21. Stopped per two-failure rule.
 2026-12-29T04:17Z | HLR | HL/R functional lane. Claimed 0, shipped 0, released 0. No active lease or failing PR. Upstream main fetch timed out at 90s, HTTP/1.1 retry failed with curl 28 and bad pack header. Local ref still Dec 21. Stopped after two failures for the third consecutive run.
+2026-12-29T05:10Z | HLR | HL/R shipped LSE-368346 TASK-162574 GRV-201881 PR 233655. All 14 declaration names probed once. Lease fulfilled, task awaiting outcome, 05:10 gate scan clear. 0 releases this run, no lease held. Filtered shallow fetch succeeded, .git 695 MiB. UTC 1 shipped.
