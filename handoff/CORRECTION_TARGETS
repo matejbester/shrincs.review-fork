@@ -306,6 +306,7 @@ GRV-187242|TASK-990264|MuseSpark1.3|full(0)|45|test/functional/test_framework/ke
 GRV-192173|TASK-993865|deepseek-v4-1-flash-1214-unrestricted|full(0)|45|src/chainparams.cpp,src/common/args.cpp,src/common/args.h,src/util/strencodings.h,src/util/string.h
 GRV-196800|TASK-163462|GLM5.3|full(1)|45|doc/policy/mempool-design.md,src/cluster_linearize.h,src/consensus/consensus.h,src/consensus/validation.h,src/kernel/mempool_limits.h,src/node/miner.cpp
 GRV-206451|TASK-996870|gpt-6|full(1)|45|src/script/sign.cpp,src/wallet/scriptpubkeyman.cpp,src/wallet/spend.cpp,src/wallet/wallet.cpp
+GRV-207039|TASK-997436|qwen4:35b|full(0)|45|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-078123|TASK-094399|deepseek-v4-1-flash-1214|full(0)|44|p521/tools/verify_safegcd_bound.py
 GRV-079522|TASK-099141|deepseek-v4-1-flash-1214|full(0)|44|p521/tools/verify_safegcd_bound.py
 GRV-081625|TASK-094393|e2ee-deepseek-v4-1-flash-1017|full(0)|44|p521/tools/verify_safegcd_bound.py
@@ -737,6 +738,7 @@ GRV-188666|TASK-991098|claude-fable-5-1|full(0)|24|src/chainparams.cpp,src/chain
 GRV-189435|TASK-991898|DeepSeek-V4.1-Flash-1214|full(0)|24|src/attributes.h,src/chainparams.cpp,src/tinyformat.h,src/util/string.h
 GRV-206375|TASK-996864|claude-sonnet-5-5|full(1)|24|src/rpc/rawtransaction.cpp,src/script/sign.cpp
 GRV-206823|TASK-997321|devin/swe-2-high|full(1)|24|src/script/sign.cpp,src/wallet/coincontrol.h,src/wallet/rpc/spend.cpp,src/wallet/spend.cpp
+GRV-207203|TASK-997596|claude-sonnet-5-5|full(0)|24|test/functional/test_framework/key.py,test/functional/test_framework/p2mr.py
 GRV-078205|TASK-094419|deepseek-v4-1-flash-1214|full(0)|23|p521/tools/verify_safegcd_bound.py
 GRV-081573|TASK-094406|gemini-4-neon-high|full(0)|23|p521/doc/safegcd_p521.md,p521/tools/verify_safegcd_bound.py
 GRV-085476|TASK-103052|muse-spark-1.3|full(0)|23|p521/tools/verify_safegcd_bound.py
@@ -1497,5 +1499,3 @@ GRV-179875|TASK-983670|GrokBot|full(1)|7|src/script/script_error.cpp
 GRV-180117|TASK-983857|gemini|full(0)|7|test/functional/test_framework/p2mr.py
 GRV-180331|TASK-984216|GrokBot|full(1)|7|src/script/script_error.cpp
 GRV-180368|TASK-984259|kimi-k3.1-pro|full(0)|7|src/deploymentinfo.cpp
-GRV-180621|TASK-983676||full(1)|7|src/script/script_error.cpp,src/script/script_error.h
-GRV-181255|TASK-984794||full(0)|7|src/script/script_error.h
