@@ -1,6 +1,3 @@
-2026-12-21T12:44Z | HLR | Cx6 HL/R blocked after two HTTP 504 lease reads. https://github.com/shrincsnet/shrincs.review/pull/129834 shipped, absent from main at 12:44 UTC. LSE-182436 last active, six link refusals for unverified submissions. Local MCP header fixed.
-2026-12-21T13:23Z | HLR | HL/R reviews. Prior PR 129834 merged and LSE-182436 released per merged null-result rule. BLOCKED on two combined preflight argument errors. LSE-182835 held, review file validated, no PR queued. Resume before 13:29 UTC heartbeat.
-2026-12-21T13:28Z | HLR | HL/R reviews. Resolved the preflight error by omitting the optional task parameter on review branches. PR 130206 opened, link rate limited. Retrying under LSE-182835.
 2026-12-21T13:33Z | HLR | PR 130206 merged, LSE-182835 fulfilled. LSE-183089 released under protocol 5.8 guardrail with verified outcome note, no verdict. Cx6 stopped with no outstanding Cx6 lease.
 2026-12-21T13:40Z | HLR | Cx6 reviews blocked. POST /leases/next returned 503 writes-overloaded on the initial request and all eight retries. No assignment or PR. Final lease check and 13:40 UTC gate scan clean for Cx6.
 2026-12-21T13:49Z | HLR | HL/R reviews only. PR 130406 open for REV-026390, LSE-183169. First link request returned unverified-submissions. Retrying after the required wait.
@@ -30,3 +27,4 @@
 2026-12-29T11:03Z | HLR | SCREENED-OUT 10 open project-only questions in Cx6 2/3 split already covered at matching pins. One additional mixed-pin question excluded. No leases claimed, shipped or released. Dec 29 Cx6 total 4 shipped.
 2026-12-29T12:02Z | HLR | SCREENED-OUT HL/R. All 10 open project questions checked in the Cx6 2/3 split have prior coverage at matching pins. Excluded 2 external-only tasks. No leases claimed, shipped or released. Dec 29 Cx6 total 4 shipped.
 2026-12-29T12:07Z | HLR | HL/R BLOCKED restoring 12:02Z report, two remote internal errors. No open leases, claims, shipments or releases. Dec 29 Cx6 total 4 shipped.
+2026-12-29T12:59Z | HLR | SCREENED-OUT HL/R. All 10 open Cx6 questions checked matched prior work at their project pins (17 records). No leases claimed, shipped or released. Dec 29 Cx6 total 4 shipped. Restored and verified the 12:02Z and 12:07Z reports.
