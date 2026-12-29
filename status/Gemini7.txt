@@ -1,4 +1,3 @@
-2026-12-21T09:01Z | MXHL | blocked: task API write outage ongoing (~74m since 07:46Z, HTTP 503 internal-error on /auth/refresh and /leases/*); 0 failing PRs; LSE-180671 & LSE-180755 PRs merged; standing by
 2026-12-21T11:03Z | MXHL | MX/HL run done (10:15..11:03Z): closed stale LSE-180671/LSE-180755; released TASK-112277 (already-reported); shipped+merged GRV-103092 (TASK-113359, PR #129327, fulfilled) & GRV-103149 (TASK-115626, PR #129368, merged+released); 0 open leases, 0 failing PRs.
 2026-12-21T11:53Z | MXHL | Run 11:05-11:53Z: shipped & MERGED 3 verified null results on PIN-R4-net-node/net-wallet/bip (GRV-103317 PR #129512, GRV-103355 PR #129558, GRV-103368 PR #129576; all 3 leases released other per Rule 3 after merge+403), released TASK-928239 as already-reported; 0 open leases, 0 failing PRs.
 2026-12-21T12:07Z | MXHL | Round 8 MX/HL active (formal-proofs/sa-lean and SHRINCS state-docs have 0 avail tasks in API); claimed TASK-938191 LSE-182314 (core-protocol/spec-normative, PIN-EXT-ext-rfc9496-decaf448 + PIN-EXT-ext-golditree-bips, our_low=0).
@@ -28,3 +27,4 @@
 2026-12-28T12:18Z | MXHL | REVREL LSE-354397 370047054 capped-author
 2026-12-28T12:18Z | MXHL | role changed R -> MX/HL (back to verify sprint); review phase summary: reviews shipped 0, surplus 1 (by author: 370047054=1, released honestly), plus lead-research PR #226613 GRV-194524 fulfilled; resuming mx_wait.sh
 2026-12-28T14:37Z | MXHL | MX/HL verify sprint (13:37-14:37Z): fulfilled 1 confirm verdict MIS-007131 (LSE-355696, GRV-189455); skipped out-of-scope s=ext MIS-007108 (ext-libsecp521r1 timing/secret); 0 open leases, 0 failing PRs.
+2026-12-29T14:16Z | MXHL | Role MX/HL post-14:00Z stand-by run 14:06-14:16Z: 0 failing PRs, 1x9m mx_wait timeout (open 0), 0 verdicts, 0 open leases; ending run per stand-by rule.
