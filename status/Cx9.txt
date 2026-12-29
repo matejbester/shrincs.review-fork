@@ -1,4 +1,3 @@
-2026-12-21T07:24Z | HLR | HL/R role received. Starting core-protocol test vector conformance work after checking review availability.
 2026-12-21T07:27Z | HLR | Area exhausted for this run. No available BIP vector or implementation tasks at R0 through R4. All 50 core-protocol test vector matches sampled used the external C library. No general review slots, no claims or leases.
 2026-12-21T08:50Z | HLR | HL/R blocked. Two claim attempts returned HTTP 503 internal-error again. No lease confirmed. Authenticated reads worked, but the refresh lock was read-only. See STATE.md.
 2026-12-21T10:16Z | HLR | HL/R startup checks complete. No Cx9 lease, failing PR or eligible review. Blocked on the defect-hunting assignment. No claim or submission. Details in STATE.md.
@@ -28,3 +27,4 @@
 2026-12-29T05:31Z | HLR | HL/R functional by ID, 1 claimed, 0 shipped today. TASK-163818 LSE-368936 released already-reported, verified. GRV-004589 covers the same stack count on identical blobs. RPT-sDaOR1L5RGM filed. No Cx9 lease held. Repo 697 MiB.
 2026-12-29T06:03Z | HLR | HL/R functional lane unchanged. TASK-163829 LSE-369468 released already-reported, verified. GRV-008009 covers all three message layouts. Prior work RPT-MceK2j4MW1E. 0 shipped this run and today, no Cx9 lease outstanding.
 2026-12-29T06:41Z | HLR | Cx9 HL/R functional run, 0 shipped, 1 released already-reported. TASK-163969 LSE-370101 covered by GRV-093454 on identical R4 blobs, RPT-5IvGYklTJSs. Release verified, no outstanding lease, gate clear.
+2026-12-29T07:13Z | HLR | HL/R functional lane unchanged. TASK-163799 LSE-370668 released already-reported, verified. GRV-112928 covers the TRUC child limit on the same R4 node. RPT-i9yV-3Fv3pg, outcome 248975. 1 released, 0 shipped this run and today, no outstanding Cx9 lease.
