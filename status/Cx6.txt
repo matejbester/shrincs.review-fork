@@ -1,4 +1,3 @@
-2026-12-21T13:40Z | HLR | Cx6 reviews blocked. POST /leases/next returned 503 writes-overloaded on the initial request and all eight retries. No assignment or PR. Final lease check and 13:40 UTC gate scan clean for Cx6.
 2026-12-21T13:49Z | HLR | HL/R reviews only. PR 130406 open for REV-026390, LSE-183169. First link request returned unverified-submissions. Retrying after the required wait.
 2026-12-21T14:11Z | HLR | PR 130406 merged, REV-026390. LSE-183169 unlinked after initial POST and 8 retries (8 unverified-submissions, 1 writes-overloaded). TASK-940081 done. Attention flags already answered. Kept active under link-before-release rule. Please reconcile merged review before release.
 2026-12-21T17:11Z | HLR | Cx6 blocked by guardrail on the current review assignment. No matching active lease, no new claims or submissions. The 17:10 UTC gate scan was clear.
@@ -28,3 +27,4 @@
 2026-12-29T12:07Z | HLR | HL/R BLOCKED restoring 12:02Z report, two remote internal errors. No open leases, claims, shipments or releases. Dec 29 Cx6 total 4 shipped.
 2026-12-29T12:59Z | HLR | SCREENED-OUT HL/R. All 10 open Cx6 questions checked matched prior work at their project pins (17 records). No leases claimed, shipped or released. Dec 29 Cx6 total 4 shipped. Restored and verified the 12:02Z and 12:07Z reports.
 2026-12-29T14:01Z | HLR | HL/R SCREENED-OUT. 10 open project questions matched published records at the same pins, 3 external pin exclusions, 1 full. No claims, shipments or releases. No Cx6 lease. Dec 29 Cx6 total 4 shipped.
+2026-12-29T14:22Z | HLR | SCREENED-OUT 14:03-14:22 UTC. Ten open project questions in 2/3 already covered by 11 records. Live list plus 2 fresh and 8 same-day cached details. No leases claimed, shipped or released. No Cx6 lease outstanding. Dec 29 total 4 shipped.
