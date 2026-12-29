@@ -1,6 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 43 of 111 rows
-TASK-163506|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 43 of 105 rows
 TASK-163514|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
 TASK-163515|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163520|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
@@ -43,31 +42,26 @@ TASK-955272|core-consensus|consensus-validation|SPC-anthropic-000011-extensions:
 TASK-955744|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-ecc-leaf:0
 TASK-955745|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-974360|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0
-TASK-162740|core-protocol|formal-proofs|SPC-slh-dsa:0
-TASK-162797|core-protocol|formal-proofs|SPC-slh-dsa:0
-TASK-162827|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
-TASK-162834|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
-TASK-162835|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
+TASK-995830|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,SPC-message-digests:0,SPC-prfs:0
 TASK-162841|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
-TASK-162845|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
-TASK-162848|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0
-TASK-162850|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0
-TASK-162851|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
-TASK-162852|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0
-TASK-162853|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
-TASK-162857|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
-TASK-162884|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
-TASK-162911|core-protocol|formal-proofs|SPC-sa-main:0
-TASK-162939|core-protocol|formal-proofs|SPC-sa-itsr:2
+TASK-162871|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
+TASK-162881|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
+TASK-162883|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
+TASK-162889|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
+TASK-162895|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
+TASK-162899|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
+TASK-162901|core-protocol|formal-proofs|SPC-sa-main:0
+TASK-162916|core-protocol|formal-proofs|SPC-sa-main:0
+TASK-162917|core-protocol|formal-proofs|SPC-sa-main:0,SPC-sa-itsr:2
+TASK-162922|core-protocol|formal-proofs|SPC-sa-main:0
+TASK-162926|core-protocol|formal-proofs|SPC-sa-main:0
+TASK-162932|core-protocol|formal-proofs|SPC-sa-main:0
 TASK-162946|core-protocol|formal-proofs|SPC-sa-itsr:2,SPC-sa-main:0
 TASK-162953|core-protocol|formal-proofs|SPC-sa-reprogramming:0
 TASK-162965|core-protocol|formal-proofs|SPC-sa-reprogramming:0
-TASK-162967|core-protocol|formal-proofs|SPC-sa-reprogramming:0,SPC-sa-main:0
-TASK-162980|core-protocol|formal-proofs|SPC-sa-undetectability:0,SPC-sa-main:0
-TASK-162983|core-protocol|formal-proofs|SPC-sa-undetectability:0,SPC-sa-main:0
-TASK-162984|core-protocol|formal-proofs|SPC-sa-undetectability:0
 TASK-162985|core-protocol|formal-proofs|SPC-sa-undetectability:0,SPC-sa-main:0
-TASK-162989|core-protocol|formal-proofs|SPC-sa-undetectability:0
+TASK-162992|core-protocol|formal-proofs|SPC-sa-main:0
+TASK-162993|core-protocol|formal-proofs|SPC-sa-main:0,SPC-sa-undetectability:0
 TASK-163213|core-protocol|formal-proofs|SPC-sa-main:0,SPC-hashstone-tapscript-c2:0
 TASK-163219|core-protocol|formal-proofs|SPC-sa-main:0,SPC-hashstone-tapscript-c2:0
 TASK-163221|core-protocol|formal-proofs|SPC-sa-main:0,SPC-hashstone-tapscript-c2:0
@@ -76,10 +70,8 @@ TASK-163232|core-protocol|formal-proofs|SPC-hashstone-tapscript-c2:0
 TASK-163236|core-protocol|formal-proofs|SPC-sa-main:0
 TASK-163239|core-protocol|formal-proofs|SPC-sa-main:0,SPC-hashstone-tapscript-c2:0
 TASK-163241|core-protocol|formal-proofs|SPC-sa-main:0,SPC-hashstone-tapscript-c2:0
-TASK-163405|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163434|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163442|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
-TASK-163454|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163602|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-163609|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-163613|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
@@ -96,6 +88,7 @@ TASK-163693|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-163694|core-consensus|consensus-script|COD-hashstone-pr7-sigcache:0
 TASK-950043|core-protocol|formal-proofs|SPC-anthropic-000011-vectors-lean:0
 TASK-950044|core-protocol|formal-proofs|SPC-anthropic-000011-vectors-lean:0
+TASK-950188|core-protocol|formal-proofs|SPC-sa-main:0,SPC-anthropic-000011-shrincs-security:0
 TASK-950202|core-protocol|formal-proofs|SPC-anthropic-000011-vectors-lean:0
 TASK-966463|core-protocol|formal-proofs|SPC-anthropic-000011-vectors-lean:0,SPC-fxmss:0
 TASK-968346|core-protocol|formal-proofs|SPC-anthropic-000002-proofs-soundness:0
@@ -109,5 +102,6 @@ TASK-974591|core-protocol|formal-proofs|SPC-anthropic-000002-proofs-soundness:0
 TASK-975018|core-protocol|formal-proofs|SPC-anthropic-000002-proofs-soundness:0
 TASK-975019|core-protocol|formal-proofs|SPC-anthropic-000011-faest-naest:0,SPC-anthropic-000011-vectors-lean:0
 TASK-992966|core-consensus|consensus-validation|SPC-anthropic-000002-formulas-math:0
+TASK-993035|core-protocol|formal-proofs|SPC-sa-main:0
 TASK-993036|core-protocol|formal-proofs|SPC-sa-reprogramming:0
 TASK-993037|core-protocol|formal-proofs|SPC-anthropic-000011-faest-naest:0,SPC-anthropic-000011-vectors-lean:0
