@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 42 of 322 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 43 of 322 rows
 TASK-163359|core-consensus|consensus-validation|COD-net-node-p2mr-policy:1,COD-hashstone-postmerge-core-callers:0
 TASK-163506|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
 TASK-163514|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
@@ -26,6 +26,7 @@ TASK-163846|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163850|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163859|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163861|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
+TASK-163868|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163874|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163875|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163894|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
@@ -42,36 +43,23 @@ TASK-993326|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:
 TASK-993380|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-993617|core-consensus|consensus-validation|SPC-anthropic-000011-proposal:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-993671|core-consensus|consensus-script|COD-net-node-p2mr-func-setup:0,COD-net-node-p2mr-checksig:1
-TASK-157455|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0,SPC-hashstone-tapscript-c2:0
-TASK-157482|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
-TASK-157483|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-159126|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hashstone-pr7-p2mr-witness:0
+TASK-159144|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0
 TASK-159152|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159153|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0
 TASK-159158|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159159|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-159160|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159162|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
+TASK-159165|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159169|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0
+TASK-159172|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0
 TASK-159175|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0
 TASK-159176|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159205|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159210|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-159218|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-159238|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159350|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-p2mr-witness:0
-TASK-159408|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159417|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159418|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159439|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159440|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159443|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159450|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159455|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159460|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159462|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159468|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
-TASK-159469|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159474|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159486|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-159492|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hashstone-pr7-p2mr-witness:0
@@ -81,6 +69,7 @@ TASK-159719|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0
 TASK-159720|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0
 TASK-160168|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
 TASK-160169|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
+TASK-160170|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-160172|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-160173|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
 TASK-160176|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
@@ -94,6 +83,7 @@ TASK-160214|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-has
 TASK-160216|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-160218|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-160219|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
+TASK-160220|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-160223|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-160226|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-160227|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
@@ -101,6 +91,7 @@ TASK-160228|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-has
 TASK-160229|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-160265|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-160268|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
+TASK-160272|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-160283|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
 TASK-160284|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
 TASK-160304|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
@@ -125,6 +116,7 @@ TASK-161849|core-consensus|consensus-validation|COD-hashstone-postmerge-core-cal
 TASK-161850|core-consensus|consensus-validation|SPC-hashstone-bip360-p2mr:0,COD-hashstone-postmerge-core-callers:0
 TASK-161851|core-consensus|consensus-validation|SPC-hashstone-bip360-p2mr:0,COD-hashstone-postmerge-core-callers:0
 TASK-161857|core-consensus|consensus-validation|SPC-hashstone-bip360-p2mr:0,COD-hashstone-postmerge-core-callers:0
+TASK-161859|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-161860|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-161861|core-consensus|consensus-validation|SPC-hashstone-bip360-p2mr:0,COD-hashstone-postmerge-core-callers:0
 TASK-161862|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
@@ -252,6 +244,7 @@ TASK-163241|core-protocol|formal-proofs|SPC-sa-main:0,SPC-hashstone-tapscript-c2
 TASK-163367|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163370|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163403|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
+TASK-163407|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163408|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163415|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163442|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
@@ -296,17 +289,20 @@ TASK-993135|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
 TASK-993136|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
 TASK-993137|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-993149|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
+TASK-993150|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-993169|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-993170|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-993191|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-993192|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-993193|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0,COD-hashstone-postmerge-core-callers:0
-TASK-993270|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
+TASK-993195|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-993291|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-993332|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-993337|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-993354|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-993372|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0,COD-hashstone-postmerge-core-callers:0
+TASK-993388|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0,COD-hashstone-pr7-tapscript-c2:0
+TASK-993389|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0,COD-hashstone-pr7-tapscript-c2:0
 TASK-993406|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
 TASK-993476|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-993555|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
@@ -314,11 +310,15 @@ TASK-993558|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
 TASK-993565|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
 TASK-993577|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
 TASK-993611|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
+TASK-993648|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-994030|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
 TASK-994035|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
+TASK-994036|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-994038|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
+TASK-994040|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-994041|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-994042|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
+TASK-994044|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-994045|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
 TASK-994048|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-994049|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
