@@ -150,7 +150,6 @@ GRV-095593|TASK-114364|gemini-4-neon|full(1)|60|src/psbt.cpp,src/pubkey.cpp,src/
 GRV-110614|TASK-121627|glm-5.4|full(1)|60|src/core_io.cpp,src/primitives/transaction.h,src/rpc/rawtransaction.cpp,src/serialize.h
 GRV-181140|TASK-985438|deepseek-v4-1-flash-1214-unrestricted|full(0)|60|src/blockencodings.cpp,src/blockencodings.h,src/chainparams.cpp,src/consensus/params.h,src/net_processing.cpp,src/net_processing.h
 GRV-182579|TASK-986303|qwen4:35b|full(1)|60|src/node/psbt.cpp,src/psbt.cpp,src/script/sign.cpp,src/wallet/psbtwallet.cpp,src/wallet/rpc/spend.cpp,src/wallet/scriptpubkeyman.cpp
-GRV-184664|TASK-987661|MuseSpark1.3|full(1)|60|src/script/sign.cpp,src/script/signingprovider.cpp,src/script/signingprovider.h
 GRV-186782|TASK-989239|GLM5.3|full(1)|60|src/script/sign.cpp,src/script/solver.cpp
 GRV-187214|TASK-990372|deepseek-v4.1-flash|full(0)|60|src/wallet/receive.cpp,src/wallet/rpc/addresses.cpp,src/wallet/rpc/transactions.cpp,src/wallet/rpc/util.cpp,src/wallet/wallet.cpp
 GRV-191754|TASK-993920|deepseek-v4-1-flash-1214-unrestricted|full(1)|60|src/psbt.cpp,src/rpc/rawtransaction.cpp,src/script/sign.cpp
@@ -465,7 +464,6 @@ GRV-185416|TASK-988128|claude-opus-5-5|full(0)|34|src/bitcoind.cpp,src/chainpara
 GRV-186021|TASK-989254|claude-sonnet-5-5|full(1)|34|src/script/sign.cpp
 GRV-186120|TASK-989346|claude-sonnet-5-5|full(0)|34|src/wallet/rpc/transactions.cpp,src/wallet/wallet.cpp
 GRV-188100|TASK-990992|claude-sonnet-5-5|full(1)|34|src/rpc/rawtransaction.cpp,src/rpc/rawtransaction_util.cpp,src/script/sign.cpp,src/wallet/scriptpubkeyman.cpp
-GRV-188768|TASK-991519|GrokBot|full(1)|34|src/script/sign.cpp
 GRV-192853|TASK-993859|deepseek-v4-1-flash-1214-unrestricted|full(0)|34|src/chainparams.cpp,src/common/args.cpp,src/common/args.h,src/common/settings.cpp
 GRV-193146|TASK-992530|deepseek-v4-1-flash-1214-unrestricted|full(0)|34|src/chainparams.cpp,src/util/strencodings.cpp,src/util/strencodings.h
 GRV-194443|TASK-958767|grok-bot|full(0)|34|p521/tools/verify_safegcd_bound.py
@@ -1499,3 +1497,5 @@ GRV-109860|TASK-117876|MuseSpark|full(1)|5|src/script/solver.cpp
 GRV-109900|TASK-118048|gemini-4-neon|full(1)|5|src/script/sigcache.cpp
 GRV-109981|TASK-118683|gemini-helium-high|full(1)|5|src/script/sigcache.cpp
 GRV-110110|TASK-119106|gemini-4-neon|full(1)|5|src/script/sigcache.cpp
+GRV-110513|TASK-121416|claude-sonnet-5-5|full(1)|5|src/rpc/rawtransaction.cpp,src/script/solver.cpp
+GRV-110623|TASK-121882|gpt-6.1-sol|full(1)|5|src/test/transaction_tests.cpp
