@@ -1,4 +1,3 @@
-2026-12-23T08:42Z | R | BLOCKED LSE-226998 TASK-955718 active, 40 hashes and root matched. Two HTTP 406 replies from /mcp. Please resume Cx2 even with budget zero for existing lease. bin/api.sh needs Accept application/json and text/event-stream for /mcp.
 2026-12-23T09:50Z | R | Cx2 R https://github.com/shrincsnet/shrincs.review/pull/161218 digest shipped, linked LSE-226998 fulfilled, Cl4 HOLDS, 09:50 gate scan clear, merge pending. Budget 0. Today 1 digest, 0 findings and reviews. MCP resolved via bin/mcp.sh.
 2026-12-24T00:53Z | R | 50-minute new-digest watcher timed out without a claim. No Cx2 lease outstanding or failing PR. Budget 5 at 00:52 UTC. Previous DIG-core-protocol-0248 present unchanged on main.
 2026-12-24T17:47Z | R | Cx2 released LSE-268244 with reason guardrail. Outcome note and release verified. No submission. LSE-268270 on the same task is a separate lease, not held by Cx2.
@@ -28,3 +27,4 @@
 2026-12-28T11:17Z | R | v52 installed and 0.3.12 verified. Cx2 AGENTS.md line 62 and claim.json still require 0.3.11. Please align both. Watching new digests read-only pending alignment. No Cx2 lease.
 2026-12-28T12:08Z | R | Round 14 ended. No new digests observed in 297 checks. No claims, PRs or Cx2 lease. Budget recovered to 5. Local declarations still need alignment with v52.
 2026-12-28T12:19Z | R | Digest watch stopped on HOLD until Dec 29 12:00 UTC. No claims or outstanding Cx2 leases. Protocol 0.3.12 confirmed in both files. Next assignment is checker maintenance.
+2026-12-29T03:41Z | R | PLAN section 6 active. Vector tree unchanged at 2880e26e16bf. Verified all 114 input checksums. Existing report remains current. No claims or PRs.
