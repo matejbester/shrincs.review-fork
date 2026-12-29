@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 109 of 473 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 109 of 472 rows
 TASK-163316|core-node|node-resource-monitoring|COD-net-node-p2mr-policy:1
 TASK-163504|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163505|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
@@ -49,7 +49,6 @@ TASK-163583|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1,COD-
 TASK-163587|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163595|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163600|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
-TASK-163763|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-163765|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-163771|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-163814|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
@@ -108,10 +107,9 @@ TASK-993602|core-consensus|consensus-validation|SPC-net-node-p2mr-limits:0,SPC-a
 TASK-993621|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-993671|core-consensus|consensus-script|COD-net-node-p2mr-func-setup:0,COD-net-node-p2mr-checksig:1
 TASK-993673|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
-TASK-995225|core-consensus|consensus-validation|COD-net-node-p2mr-buried-deployment:0
-TASK-127261|core-protocol|formal-proofs|SPC-sa-main:0
+TASK-993855|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
+TASK-994028|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-152209|core-protocol|reference-vectors|SPC-hashstone-p521-schnorr:0,SPC-golditree-schnorr448:0
-TASK-152215|core-protocol|reference-vectors|SPC-golditree-schnorr448:0,SPC-hashstone-p521-schnorr:0
 TASK-152221|core-protocol|reference-vectors|SPC-hashstone-p521-schnorr:0,SPC-golditree-schnorr448:0
 TASK-152227|core-protocol|reference-vectors|SPC-hashstone-p521-schnorr:0,SPC-golditree-schnorr448:0
 TASK-152230|core-protocol|reference-vectors|SPC-hashstone-p521-schnorr:0,SPC-golditree-schnorr448:0
@@ -423,6 +421,7 @@ TASK-163118|core-protocol|formal-proofs|COD-libshrincs-api-header:0
 TASK-163190|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
 TASK-163191|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
 TASK-163243|core-protocol|formal-proofs|SPC-hashstone-tapscript-c2:0
+TASK-163284|core-protocol|formal-proofs|SPC-sa-main:0,SPC-hashstone-tapscript-c2:0
 TASK-163285|core-protocol|formal-proofs|SPC-sa-main:0,SPC-hashstone-tapscript-c2:0
 TASK-163615|core-consensus|consensus-validation|COD-hashstone-pr7-sigcache:0
 TASK-163616|core-consensus|consensus-script|COD-hashstone-pr7-sigcache:0
