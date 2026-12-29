@@ -22,3 +22,4 @@
 2026-12-22T04:41Z | HLR | HL/R blocked by guardrail. No Cx9 lease identified, no failing PRs, no claims or submissions. See STATE.md.
 2026-12-29T03:41Z | HLR | Handoff v52, HL/R functional checks, protocol 0.3.12 verified. BLOCKED before claim. Both upstream/main fetches failed with curl 28 and bad pack header. No Cx9 lease outstanding, 0 shipped, 0 released.
 2026-12-29T03:54Z | HLR | HL/R functional checks BLOCKED before claim again. Upstream fetch failed with curl 28, retry timed out at 90s. Local main still Dec 21. Gate clear, no outstanding lease, 0 claimed, 0 shipped, 0 released.
+2026-12-29T04:00Z | HLR | HL/R functional. Shipped 0, released LSE-367917 TASK-162067 out-of-scope after metadata check, external pin only. Release verified, no leases held. Shallow fetch recovered with blob:none. Next claim no earlier than 04:09:18 UTC.
