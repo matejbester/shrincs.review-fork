@@ -87,6 +87,7 @@ TASK-993084|core-consensus|consensus-script|SPC-net-node-p2mr-tripwire:0
 TASK-993112|core-consensus|consensus-validation|SPC-anthropic-000002-formulas-math:0,SPC-net-node-p2mr-limits:0
 TASK-993116|core-consensus|consensus-validation|SPC-anthropic-000002-formulas-math:0,SPC-net-node-p2mr-limits:0
 TASK-993179|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
+TASK-993180|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
 TASK-993208|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
 TASK-993230|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0,COD-net-node-p2mr-func-harness:0
 TASK-993239|core-consensus|consensus-validation|SPC-anthropic-000002-field-uarch:0,SPC-net-node-p2mr-limits:0
@@ -100,7 +101,6 @@ TASK-993331|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
 TASK-993351|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0,COD-net-node-p2mr-func-cases:0
 TASK-993353|core-consensus|consensus-validation|COD-net-node-p2mr-func-harness:0
 TASK-993375|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0,SPC-net-node-p2mr-standardness:2
-TASK-993385|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0,COD-net-node-p2mr-test-signers:0
 TASK-993401|core-consensus|consensus-validation|COD-net-node-p2mr-func-cases:0
 TASK-993438|core-consensus|consensus-script|COD-net-node-p2mr-func-cases:0,COD-net-node-p2mr-checksig:1
 TASK-993440|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
@@ -128,7 +128,6 @@ TASK-152259|core-protocol|reference-vectors|SPC-hashstone-p521-schnorr:0,SPC-gol
 TASK-152282|core-protocol|reference-vectors|SPC-hashstone-p521-schnorr:0,SPC-golditree-schnorr448:0
 TASK-152289|core-protocol|reference-vectors|SPC-hashstone-p521-schnorr:0,SPC-golditree-schnorr448:0
 TASK-153390|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
-TASK-153405|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
 TASK-153423|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
 TASK-153485|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
 TASK-153497|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
@@ -207,6 +206,7 @@ TASK-159218|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,COD-hash
 TASK-159281|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159288|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159350|core-consensus|consensus-script|SPC-hashstone-bip360-p2mr:0,SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-p2mr-witness:0
+TASK-159417|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159460|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159462|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
 TASK-159466|core-consensus|consensus-script|COD-hashstone-pr7-p2mr-witness:0
@@ -473,10 +473,10 @@ TASK-993291|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors
 TASK-993390|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-993416|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
 TASK-993417|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0
-TASK-993421|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0,COD-hashstone-pr7-shared-stack:0
 TASK-993422|core-consensus|consensus-validation|COD-hashstone-pr7-shared-stack:0,COD-hashstone-pr6-shared-vectors:0
 TASK-993446|core-protocol|formal-proofs|COD-libshrincs-hgrind-8byte-pr:0,SPC-wots-c:0
 TASK-993469|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-993474|core-protocol|reference-vectors|COD-bip-impl-shrincs-keygen:0,SPC-shrincs-md:0
 TASK-993512|core-protocol|reference-vectors|COD-bip-impl-shrincs-sign:0,SPC-signing-fallibility:0
 TASK-993528|core-protocol|reference-vectors|SPC-anthropic-000002-field-uarch:0
+TASK-993630|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
