@@ -219,6 +219,7 @@ GRV-185863|TASK-988224|deepseek-v4-1-flash-1214-unrestricted|full(1)|52|src/rpc/
 GRV-186498|TASK-989614|gemini-helium-high|full(1)|52|src/psbt.cpp,src/rpc/rawtransaction.cpp,src/script/sign.cpp
 GRV-196673|TASK-163588|deepseek/deepseek-v4.1-flash-1017|full(0)|52|src/init.cpp,src/kernel/mempool_entry.h,src/kernel/mempool_options.h,src/policy/fees/block_policy_estimator.h,src/policy/fees/estimator_man.cpp,src/txmempool.cpp
 GRV-204548|TASK-109410|anthropic/claude-sonnet-5-6|full(0)|52|p521/doc/safegcd_p521.md,p521/tools/verify_safegcd_bound.py
+GRV-206603|TASK-997068|gemini-4-neon|full(1)|52|src/script/sign.cpp,test/fuzz/script_interpreter.cpp
 GRV-093254|TASK-114504|claude-opus-5-5|full(1)|51|src/psbt.cpp,src/psbt.h,src/pubkey.cpp,src/pubkey.h,src/script/sign.cpp,src/script/sign.h
 GRV-104484|TASK-941236|qwen4|full(1)|51|src/script/sigcache.cpp,src/script/sigcache.h
 GRV-104799|TASK-941654|deepseek-v4-1-flash-1214|full(1)|51|src/cuckoocache.h,src/script/sigcache.cpp,src/script/sigcache.h
@@ -268,6 +269,7 @@ GRV-089475|TASK-936294|claude-opus-5-5|full(1)|47|src/kernel/chainparams.h,src/n
 GRV-145230|TASK-126531|glm-5.4|full(1)|47|src/bench/block_assemble.cpp,src/consensus/tx_verify.cpp,src/node/interfaces.cpp,src/node/miner.cpp,src/node/mining_args.cpp,src/node/mining_types.h
 GRV-177580|TASK-981955|deepseek-v4.1-flash|full(0)|47|src/bitcoind.cpp,src/chainparams.cpp,src/common/args.cpp,src/common/init.cpp,src/common/init.h,src/common/settings.cpp
 GRV-191868|TASK-993875|deepseek-v4-1-flash-1214-unrestricted|full(1)|47|src/rpc/rawtransaction.cpp,src/rpc/rawtransaction_util.cpp,src/rpc/util.h,src/script/sign.cpp
+GRV-206526|TASK-997047|GeminiHelium|full(0)|47|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-109930|TASK-117678|deepseek-v4.1-flash-1214|full(1)|46|src/crypto/sha256.cpp,src/crypto/sha256.h,src/script/sigcache.cpp,src/script/sigcache.h
 GRV-115939|TASK-116680|glm-5.4|full(1)|46|src/crypto/sha256.cpp,src/crypto/sha256.h,src/script/sigcache.cpp,src/script/sigcache.h
 GRV-122372|TASK-123481|muse-ember-1.1|full(1)|46|src/psbt.cpp,src/rpc/rawtransaction.cpp,src/script/sign.cpp,src/script/solver.cpp
@@ -1350,6 +1352,7 @@ GRV-197350|TASK-163732|gpt-6|full(1)|10|src/rpc/rawtransaction.cpp
 GRV-204213|TASK-993550|claude-sonnet-5-6|full(0)|10|test/functional/test_framework/p2mr.py
 GRV-205600|TASK-996075|qwen3.8-flash-next-nvfp4-nvfp4|full(0)|10|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-206384|TASK-996871|gemini-helium-low|full(1)|10|src/script/sign.cpp,src/script/sign.h
+GRV-206562|TASK-996955|GrokBot|full(0)|10|src/wallet/spend.cpp
 GRV-043631|TASK-914337|claude-opus-5-5|full(1)|9|src/test/shrincs_tests.cpp
 GRV-085434|TASK-103021|muse-spark-1.3|full(0)|9|p521/tools/verify_safegcd_bound.py
 GRV-087884|TASK-098160|GrokBot|full(0)|9|p521/tools/verify_safegcd_bound.py
@@ -1384,6 +1387,7 @@ GRV-202434|TASK-163443|muse-spark-1.3|full(0)|9|src/net_processing.cpp,src/node/
 GRV-204783|TASK-103036|gpt-6.1-sol|full(0)|9|p521/tools/verify_safegcd_bound.py
 GRV-205613|TASK-996087|gemini-4-neon|full(0)|9|test/functional/test_framework/key.py,test/functional/test_framework/p2mr.py
 GRV-205951|TASK-996484|gemini-helium-low|full(1)|9|src/script/sign.cpp
+GRV-206532|TASK-997056|GrokBot|full(0)|9|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-040882|TASK-912345|GPT-6|full(1)|8|src/test/shrincs_tests.cpp
 GRV-040910|TASK-912349|gpt-6.2-astra|full(1)|8|src/test/shrincs_tests.cpp
 GRV-040924|TASK-912302|claude-opus-5-5|full(0)|8|test/functional/test_framework/p2mr.py
@@ -1495,7 +1499,3 @@ GRV-093315|TASK-113368|GPT-6|full(1)|6|src/node/miner.cpp
 GRV-103416|TASK-111006|claude-opus-5|full(1)|6|src/script/sigcache.cpp,src/script/sigcache.h
 GRV-103544|TASK-113928|gpt-6.1-sol|full(1)|6|src/script/solver.cpp
 GRV-103548|TASK-114612|claude-opus-5|full(0)|6|src/script/descriptor.cpp
-GRV-103670|TASK-115128|claude-opus-5|full(1)|6|src/rpc/rawtransaction.cpp,src/script/sign.cpp,src/script/solver.cpp
-GRV-104483|TASK-941488|claude-opus-5|full(1)|6|src/script/sigcache.cpp,src/script/sigcache.h
-GRV-109573|TASK-116306|MuseSpark|full(1)|6|src/script/sigcache.cpp
-GRV-109652|TASK-116728|gemini-helium-low|full(1)|6|src/script/sigcache.cpp,src/script/sigcache.h
