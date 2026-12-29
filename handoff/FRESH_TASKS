@@ -1,8 +1,9 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 58 of 349 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 62 of 353 rows
 TASK-163506|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
 TASK-163511|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
 TASK-163514|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
+TASK-163515|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163520|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163522|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
 TASK-163526|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
@@ -12,8 +13,12 @@ TASK-163536|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1,COD-
 TASK-163538|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163541|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163544|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
+TASK-163554|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163558|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1,COD-net-node-p2mr-output-policy:1
 TASK-163578|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
+TASK-163587|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
+TASK-163595|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
+TASK-163600|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163765|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-163771|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-163814|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
@@ -21,7 +26,6 @@ TASK-163815|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163816|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163828|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163839|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
-TASK-163840|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163843|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163850|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
 TASK-163859|core-consensus|consensus-script|COD-net-node-p2mr-witness:1
@@ -65,7 +69,6 @@ TASK-152282|core-protocol|reference-vectors|SPC-hashstone-p521-schnorr:0,SPC-gol
 TASK-153281|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-153394|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
 TASK-153423|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
-TASK-153497|core-consensus|consensus-script|COD-hashstone-pr6-shared-vectors:0
 TASK-153583|core-consensus|consensus-validation|COD-hashstone-pr7-policy-deployment:0
 TASK-153588|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-policy-deployment:0
 TASK-153597|core-consensus|consensus-validation|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-policy-deployment:0
@@ -94,6 +97,7 @@ TASK-154502|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers
 TASK-154505|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-154508|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-154513|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
+TASK-154521|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-154526|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-154527|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
 TASK-154574|core-consensus|consensus-script|COD-hashstone-postmerge-core-callers:0,COD-hashstone-pr7-p2mr-witness:0
@@ -175,6 +179,7 @@ TASK-162101|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162102|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162118|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162119|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
+TASK-162122|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162143|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162145|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162146|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
@@ -288,7 +293,7 @@ TASK-162844|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
 TASK-162848|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0
 TASK-162853|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-162939|core-protocol|formal-proofs|SPC-sa-itsr:2
-TASK-162940|core-protocol|formal-proofs|SPC-sa-itsr:2,SPC-sa-main:0
+TASK-162945|core-protocol|formal-proofs|SPC-sa-itsr:2
 TASK-162966|core-protocol|formal-proofs|SPC-sa-reprogramming:0,SPC-sa-main:0
 TASK-162967|core-protocol|formal-proofs|SPC-sa-reprogramming:0,SPC-sa-main:0
 TASK-162979|core-protocol|formal-proofs|SPC-sa-undetectability:0
@@ -303,8 +308,7 @@ TASK-163480|core-consensus|consensus-validation|COD-hashstone-postmerge-core-cal
 TASK-163489|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163494|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
 TASK-163496|core-consensus|consensus-validation|COD-hashstone-postmerge-core-callers:0
-TASK-163625|core-consensus|consensus-script|COD-hashstone-pr7-sigcache:0
-TASK-163666|core-consensus|consensus-script|COD-hashstone-pr7-sigcache:0
+TASK-163626|core-consensus|consensus-script|COD-hashstone-pr7-sigcache:0
 TASK-940402|core-protocol|formal-proofs|COD-libshrincs-full-rom-grind:0
 TASK-940512|core-protocol|formal-proofs|COD-libshrincs-full-audit-guards:0,COD-libshrincs-proof-audit:2
 TASK-940545|core-protocol|reference-vectors|SPC-computation-faults:0
