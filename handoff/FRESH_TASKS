@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 93 of 453 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 92 of 453 rows
 TASK-163504|core-node|node-mempool-policy|COD-net-node-p2mr-mempool-flags:1
 TASK-163505|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
 TASK-163506|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:1
@@ -82,7 +82,6 @@ TASK-993326|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:
 TASK-993327|core-consensus|consensus-validation|COD-net-node-p2mr-script-errors:0
 TASK-993331|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
 TASK-993432|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
-TASK-993438|core-consensus|consensus-script|COD-net-node-p2mr-func-cases:0,COD-net-node-p2mr-checksig:1
 TASK-993440|core-consensus|consensus-validation|COD-net-node-p2mr-func-setup:0
 TASK-993471|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-993543|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
@@ -156,6 +155,7 @@ TASK-156311|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0,SPC
 TASK-156315|core-consensus|consensus-script|SPC-hashstone-tapscript-c2:0,COD-hashstone-pr7-shared-stack:0
 TASK-156317|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
 TASK-156342|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0,SPC-hashstone-tapscript-c2:0
+TASK-156343|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
 TASK-156349|core-consensus|consensus-script|COD-hashstone-pr7-shared-stack:0
 TASK-157118|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
 TASK-157124|core-consensus|consensus-script|COD-hashstone-pr7-tapscript-c2:0
@@ -256,6 +256,7 @@ TASK-162134|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162135|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162136|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162137|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
+TASK-162138|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162140|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162141|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162142|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
@@ -275,7 +276,6 @@ TASK-162157|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162158|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162159|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162161|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
-TASK-162162|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162163|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162164|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
 TASK-162165|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-state:0
@@ -316,6 +316,7 @@ TASK-162318|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-
 TASK-162319|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162324|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162325|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
+TASK-162326|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162327|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162331|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162332|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
@@ -324,7 +325,7 @@ TASK-162336|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-
 TASK-162337|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162340|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162342|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
-TASK-162343|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
+TASK-162345|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162346|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162347|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162350|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
@@ -334,8 +335,6 @@ TASK-162353|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-
 TASK-162355|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162356|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162357|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
-TASK-162358|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
-TASK-162360|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162361|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162362|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162363|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
@@ -344,6 +343,7 @@ TASK-162366|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-
 TASK-162369|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162376|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162377|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
+TASK-162386|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162391|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162392|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
 TASK-162393|auxiliary-apps|aux-wallets-descriptors|COD-bdk-hashcover-miniscript-mr:1
