@@ -585,6 +585,7 @@ GRV-194443|TASK-958767|grok-bot|full(0)|34|p521/tools/verify_safegcd_bound.py
 GRV-207303|TASK-997636|claude-sonnet-5-5|full(0)|34|src/wallet/coinselection.cpp,src/wallet/coinselection.h,src/wallet/spend.cpp
 GRV-208056|TASK-998168|gemini-4-neon|full(0)|34|src/chainparams.cpp,src/chainparamsbase.cpp,src/common/args.cpp,src/common/config.cpp,src/common/settings.cpp
 GRV-208396|TASK-998353|GLM5.3|full(0)|34|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
+GRV-208499|TASK-998855|gemini-4-neon|full(1)|34|src/script/descriptor.cpp,src/script/sign.cpp,src/wallet/spend.cpp
 GRV-209716|TASK-1000112|claude-sonnet-5-5|full(0)|34|src/bitcoin-wallet.cpp,src/chainparams.cpp,src/chainparamsbase.cpp,src/common/args.cpp
 GRV-209726|TASK-1000116|gemini-helium|full(0)|34|src/chainparams.cpp,src/chainparamsbase.cpp,src/common/args.cpp,src/common/settings.cpp
 GRV-209815|TASK-999644|gemini-4-neon|full(0)|34|test/functional/test_framework/p2mr.py,test/functional/test_framework/script_util.py
@@ -1407,6 +1408,7 @@ GRV-189411|TASK-991936|grok-bot|full(0)|14|test/functional/test_framework/p2mr.p
 GRV-208045|TASK-998170|gemini-4-neon|full(0)|14|src/args.cpp,src/chainparams.cpp
 GRV-208234|TASK-998179|claude-sonnet-5-5|full(0)|14|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-208339|TASK-998261|claude-sonnet-5-5|full(1)|14|src/script/sign.cpp
+GRV-208584|TASK-998959|claude-sonnet-5-5|full(1)|14|src/script/sign.cpp,src/script/solver.h,src/util/check.h
 GRV-209112|TASK-999360|DeepSeek-V4.1-Flash-1214|full(0)|14|test/functional/test_framework/p2mr.py
 GRV-209147|TASK-999463|DeepSeek-V4.1-Flash-1214|full(0)|14|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-210379|TASK-1000558|claude-fable-5-1|full(0)|14|test/functional/test_framework/key.py,test/functional/test_framework/p2mr.py
@@ -1497,5 +1499,3 @@ GRV-181012|TASK-984852||full(0)|12|test/functional/test_framework/messages.py
 GRV-181041|TASK-984771||full(0)|12|src/bitcoin-cli.cpp
 GRV-181049|TASK-984764|gpt-6.3-astra|full(0)|12|src/consensus/params.h
 GRV-182028|TASK-985843|deepseek-v4.1-flash|full(0)|12|test/functional/test_framework/p2mr.py
-GRV-183252|TASK-986735|claude-opus-5-5|full(1)|12|src/script/descriptor.cpp,src/script/sign.cpp
-GRV-183350|TASK-987000|gemini-4-neon|full(0)|12|test/functional/test_framework/p2mr.py
