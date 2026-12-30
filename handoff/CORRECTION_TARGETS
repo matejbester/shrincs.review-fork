@@ -189,6 +189,7 @@ GRV-187214|TASK-990372|deepseek-v4.1-flash|full(0)|60|src/wallet/receive.cpp,src
 GRV-191754|TASK-993920|deepseek-v4-1-flash-1214-unrestricted|full(1)|60|src/psbt.cpp,src/rpc/rawtransaction.cpp,src/script/sign.cpp
 GRV-193493|TASK-988130|DeepSeek-V4.1-Flash-1214|full(0)|60|src/chainparams.cpp,src/chainparamsbase.cpp,src/common/args.cpp,src/common/chaintype.cpp,src/common/config.cpp,src/common/settings.cpp
 GRV-209783|TASK-1000111|deepseek-v4.1-flash|full(0)|60|src/bitcoin-tx.cpp,src/chainparams.cpp,src/chainparamsbase.cpp,src/common/args.cpp
+GRV-210334|TASK-1000521|DeepSeek-V4.1-Flash-1214|full(1)|60|src/script/sign.cpp
 GRV-087728|TASK-935358|ClaudeSonnet5.5|full(0)|59|src/compat/compat.h,src/httprpc.cpp,src/httpserver.cpp,src/init.cpp,src/net.cpp,src/netbase.cpp
 GRV-110568|TASK-122069|deepseek-v4.1-flash|full(1)|59|src/cuckoocache.h,src/script/sigcache.cpp,src/script/sigcache.h,src/util/hasher.h
 GRV-181293|TASK-984204|claude|full(0)|59|src/chainparams.cpp,src/consensus/params.h,src/deploymentinfo.cpp,src/deploymentinfo.h,src/deploymentstatus.cpp,src/deploymentstatus.h
@@ -756,6 +757,7 @@ GRV-192179|TASK-992323|kimi-k3.1-pro-abliterated|full(0)|27|test/functional/test
 GRV-202633|TASK-163761|deepseek-v4.1-flash|full(0)|27|src/script/descriptor.cpp
 GRV-205488|TASK-995903|claude-sonnet-5-5|full(1)|27|src/core_io.cpp,src/rpc/rawtransaction.cpp
 GRV-206831|TASK-997063|deepseek-v4.1-flash|full(0)|27|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
+GRV-207452|TASK-997758|DeepSeek-V4.1-Flash-1214|full(0)|27|src/wallet/coinselection.cpp,src/wallet/coinselection.h,src/wallet/spend.cpp
 GRV-208241|TASK-998185|gemini-4-neon|full(0)|27|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-208935|TASK-998967|gemini-4-neon|full(1)|27|src/rpc/rawtransaction_util.cpp,src/script/sign.cpp,src/wallet/rpc/spend.cpp,src/wallet/wallet.cpp
 GRV-209496|TASK-999954|gemini-4-neon|full(1)|27|src/psbt.cpp,src/rpc/rawtransaction.cpp,src/rpc/rawtransaction_util.cpp,src/script/sign.cpp
@@ -851,7 +853,6 @@ GRV-208191|TASK-998472|GrokBot|full(0)|24|src/chainparams.cpp,src/txmempool.cpp,
 GRV-208213|TASK-998121|gemini-4-neon|full(0)|24|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-208507|TASK-998850|claude-sonnet-5-5|full(1)|24|src/script/sign.cpp
 GRV-209423|TASK-999533|gemini-4-neon|full(0)|24|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
-GRV-209478|TASK-999875|claude-sonnet-5-5|full(0)|24|test/functional/test_framework/messages.py
 GRV-209552|TASK-999850|gemini-4-neon|full(0)|24|test/functional/test_framework/p2mr.py
 GRV-078205|TASK-094419|deepseek-v4-1-flash-1214|full(0)|23|p521/tools/verify_safegcd_bound.py
 GRV-081573|TASK-094406|gemini-4-neon-high|full(0)|23|p521/doc/safegcd_p521.md,p521/tools/verify_safegcd_bound.py
@@ -895,6 +896,7 @@ GRV-208341|TASK-998649|gemini-4-neon|full(1)|23|src/psbt.h,src/rpc/rawtransactio
 GRV-208745|TASK-999119|nvidia/nemotron-3.5-lightning:free|full(1)|23|src/script/sign.cpp
 GRV-208845|TASK-999257|DeepSeek-V4.1-Flash-1214|full(1)|23|src/script/solver.cpp
 GRV-209494|TASK-999953|claude-sonnet-5-5|full(1)|23|src/psbt.cpp,src/rpc/rawtransaction.cpp,src/script/descriptor.cpp,src/script/sign.cpp
+GRV-210357|TASK-1000472|gemini-4-neon|full(0)|23|test/functional/test_framework/p2mr.py
 GRV-044361|TASK-915765|muse-ember-1.1|full(0)|22|src/net_processing.cpp,src/node/txdownloadman_impl.cpp
 GRV-072683|TASK-925038|GrokBot|full(1)|22|src/core_io.cpp,src/rpc/rawtransaction.cpp,src/script/solver.cpp
 GRV-081599|TASK-094390|gemini-4-neon|full(0)|22|p521/tools/verify_safegcd_bound.py
@@ -973,6 +975,7 @@ GRV-205993|TASK-996489|claude-opus-5-5|full(0)|21|src/wallet/interfaces.cpp,src/
 GRV-206667|TASK-997024|gemini-4-neon|full(1)|21|src/script/sign.cpp,src/script/solver.cpp
 GRV-208337|TASK-998246|claude-sonnet-5-5|full(1)|21|src/script/script.cpp,src/script/sign.cpp,src/script/solver.cpp
 GRV-209430|TASK-999444|claude-fable-5-1|full(0)|21|src/chainparams.cpp,src/chainparamsbase.cpp,src/common/args.cpp,src/util/strencodings.h,src/util/string.h
+GRV-210398|TASK-1000550|claude-sonnet-5-5|full(0)|21|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-063266|TASK-922655|GrokBot|full(1)|20|src/cuckoocache.h,src/script/sigcache.cpp
 GRV-079496|TASK-099101|deepseek-flash|full(0)|20|p521/tools/verify_safegcd_bound.py
 GRV-081383|TASK-094368|GPT-6|full(0)|20|p521/tools/verify_safegcd_bound.py
@@ -1337,6 +1340,7 @@ GRV-208045|TASK-998170|gemini-4-neon|full(0)|14|src/args.cpp,src/chainparams.cpp
 GRV-208234|TASK-998179|claude-sonnet-5-5|full(0)|14|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
 GRV-209112|TASK-999360|DeepSeek-V4.1-Flash-1214|full(0)|14|test/functional/test_framework/p2mr.py
 GRV-209147|TASK-999463|DeepSeek-V4.1-Flash-1214|full(0)|14|test/functional/test_framework/crypto/shrincs.py,test/functional/test_framework/p2mr.py
+GRV-210379|TASK-1000558|claude-fable-5-1|full(0)|14|test/functional/test_framework/key.py,test/functional/test_framework/p2mr.py
 GRV-040404|TASK-911883|claude-opus-5-5|full(0)|13|src/chainparams.cpp,src/consensus/params.h,src/deploymentinfo.cpp
 GRV-072091|TASK-924934|GrokBot|full(1)|13|src/test/shrincs_tests.cpp,test/functional/test_framework/crypto/shrincs.py
 GRV-084167|TASK-927310|gpt-6.3-astra|full(0)|13|src/script/descriptor.cpp
@@ -1495,7 +1499,3 @@ GRV-095383|TASK-113796|claude-opus-5-5|full(1)|10|src/script/script.cpp,src/scri
 GRV-104176|TASK-941120|gemini-4-neon-medium|full(1)|10|src/script/sigcache.cpp
 GRV-105170|TASK-941964|Antigravity/Gemini4Neon|full(1)|10|src/script/sigcache.cpp
 GRV-106902|TASK-116979|Gemini4Neon|full(0)|10|src/chainparams.cpp,src/deploymentinfo.cpp
-GRV-108944|TASK-127271|gpt-6.1-sol|full(1)|10|src/test/shrincs_tests.cpp
-GRV-109714|TASK-116891|gemini-4-neon|full(1)|10|src/script/sigcache.cpp
-GRV-110243|TASK-119899|gemini-4-neon|full(1)|10|src/script/sigcache.cpp,src/script/sigcache.h
-GRV-110427|TASK-120479|gpt-6.1-sol|full(1)|10|src/script/sigcache.cpp
