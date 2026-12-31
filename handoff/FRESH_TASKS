@@ -1,15 +1,10 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 39 of 273 rows
-TASK-1005500|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
-TASK-1005889|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 28 of 251 rows
 TASK-169641|core-consensus|consensus-script|SPC-waystone-pr1-script-exec-budget:0,COD-net-node-p2mr-checksig:1
 TASK-169881|core-consensus|consensus-script|SPC-waystone-pr1-hybrid-combiner:0,COD-net-node-p2mr-checksignature:2
-TASK-170120|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr2-p2mr-consensus:0,COD-net-node-p2mr-witness:1
 TASK-170123|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0,COD-net-node-p2mr-helpers:1,SPC-net-node-p2mr-overview:2
-TASK-170124|core-consensus|consensus-validation|SPC-waystone-pr2-motivation-design:0,SPC-net-node-p2mr-spending:2,SPC-waystone-pr1-key-types:0
 TASK-170126|core-consensus|consensus-validation|SPC-waystone-pr2-motivation-design:0,SPC-net-node-p2mr-choices:0,SPC-waystone-pr1-key-types:0
 TASK-170130|core-consensus|consensus-validation|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr1-script-exec-budget:0,SPC-hashstone-tapscript-c2:0,SPC-net-node-p2mr-choices:0
-TASK-170133|core-consensus|consensus-validation|SPC-waystone-pr2-motivation-design:0,SPC-hashstone-tapscript-c2:0,SPC-net-node-p2mr-choices:0
 TASK-170143|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr2-compat-deployment:0,COD-net-node-p2mr-witness:1
 TASK-170151|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0,COD-net-node-p2mr-helpers:1,SPC-waystone-pr2-p2mr-consensus:0
 TASK-170155|core-consensus|consensus-validation|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr2-compat-deployment:0,SPC-net-node-p2mr-overview:2
@@ -17,7 +12,6 @@ TASK-170158|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0
 TASK-170159|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0,COD-net-node-p2mr-helpers:1,SPC-waystone-pr2-p2mr-consensus:0
 TASK-170161|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr1-sighash:0,SPC-hashstone-tapscript-c2:0,SPC-net-node-p2mr-choices:0
 TASK-170162|core-consensus|consensus-validation|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr1-hybrid-combiner:0,SPC-net-node-p2mr-choices:0
-TASK-170163|core-consensus|consensus-validation|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr1-key-types:0,SPC-net-node-p2mr-choices:0
 TASK-170165|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr2-python-helpers:0,SPC-net-node-p2mr-spending:2
 TASK-170180|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr2-p2mr-consensus:0,COD-net-node-p2mr-witness:1,SPC-hashstone-bip360-p2mr:0
 TASK-170184|core-consensus|consensus-script|SPC-waystone-pr2-motivation-design:0,SPC-waystone-pr2-p2mr-consensus:0,COD-net-node-p2mr-witness:1
@@ -29,29 +23,13 @@ TASK-170327|core-consensus|consensus-script|SPC-waystone-pr2-tree-construction:0
 TASK-170329|core-consensus|consensus-script|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr1-script-exec-budget:0,COD-net-node-p2mr-checksig:1
 TASK-170336|core-consensus|consensus-script|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr1-script-exec-budget:0,COD-net-node-p2mr-checksig:1
 TASK-170338|core-consensus|consensus-script|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr1-script-exec-budget:0,SPC-waystone-pr1-key-types:0,COD-net-node-p2mr-checksig:1
-TASK-170413|core-consensus|consensus-validation|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr2-compat-deployment:0,SPC-net-node-p2mr-standardness:2
-TASK-170418|core-consensus|consensus-validation|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr2-motivation-design:0,SPC-net-node-p2mr-spending:2
-TASK-170419|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr1-key-types:0,COD-net-wallet-p2mr-pqc:1
 TASK-170424|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr1-hybrid-combiner:0,COD-net-wallet-p2mr-pqc:1
 TASK-170458|core-consensus|consensus-script|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr2-python-helpers:0,SPC-net-node-p2mr-standardness:2
 TASK-170477|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr2-compat-deployment:0,COD-net-wallet-p2mr-descriptors:0
-TASK-170482|core-consensus|consensus-validation|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr2-motivation-design:0,SPC-net-node-p2mr-spending:2
 TASK-170489|core-consensus|consensus-validation|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr2-motivation-design:0,SPC-net-node-p2mr-pqc-leaf:1
 TASK-170500|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-tree-construction:0,SPC-waystone-pr2-motivation-design:0,COD-net-wallet-p2mr-descriptors:0
-TASK-999131|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
-TASK-1005754|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
-TASK-1005868|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
-TASK-165413|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr1-large-elements:0
-TASK-167536|core-consensus|consensus-script|SPC-waystone-pr2-p2mr-consensus:0
 TASK-167701|core-consensus|consensus-script|SPC-waystone-pr2-p2mr-consensus:0
 TASK-167703|core-consensus|consensus-script|SPC-waystone-pr2-p2mr-consensus:0
-TASK-168073|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
-TASK-168074|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
-TASK-168075|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
-TASK-168076|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
-TASK-168097|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
-TASK-168098|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
-TASK-168099|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
 TASK-168100|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
 TASK-168365|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
 TASK-168366|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
@@ -117,7 +95,6 @@ TASK-169407|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169409|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169412|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-169413|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
-TASK-169426|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169429|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169432|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-169433|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
@@ -136,7 +113,6 @@ TASK-169477|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-169478|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-169479|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169485|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
-TASK-169492|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169493|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169496|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169498|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
@@ -186,18 +162,18 @@ TASK-170392|core-consensus|consensus-script|SPC-waystone-pr2-tree-construction:0
 TASK-170527|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170528|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170529|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
-TASK-170560|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170576|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
-TASK-170581|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170602|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170603|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170607|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170608|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170614|core-node|node-mempool-policy|SPC-waystone-pr2-compat-deployment:0
+TASK-170621|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170623|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170625|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170626|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170627|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
+TASK-170629|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170630|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170632|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170633|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
@@ -242,12 +218,15 @@ TASK-170804|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployme
 TASK-170805|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170806|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170807|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
+TASK-170809|core-node|node-resource-monitoring|SPC-waystone-pr2-compat-deployment:0
 TASK-170814|core-node|node-resource-monitoring|SPC-waystone-pr2-compat-deployment:0
 TASK-170816|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170817|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170823|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170824|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170825|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
+TASK-170834|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
+TASK-170835|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170845|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170846|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170847|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
@@ -262,7 +241,6 @@ TASK-170868|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170869|core-consensus|consensus-script|SPC-waystone-pr2-compat-deployment:0
 TASK-170874|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170878|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
-TASK-170881|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170885|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170886|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170887|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
