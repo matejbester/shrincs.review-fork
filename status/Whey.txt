@@ -1,4 +1,3 @@
-2026-12-29T03:20Z | HLR | Whey 03:22Z: hourly. ROLES 01:36 unchanged. No new in-scope tasks (200 open, all in the screened 152xxx/153xxx blocks). 2 nulls shipped of 6, no lease, low usage. FND 0, FR 0, reviews 0. Watcher off.
 2026-12-29T04:17Z | HLR | Whey 04:18Z: hourly. ROLES 01:36 unchanged. Still no new in-scope tasks (200 open, all screened). 2 nulls of 6, no lease, low usage. FND 0, FR 0, reviews 0. Watcher off.
 2026-12-29T05:13Z | HLR | Whey 05:15Z: hourly. ROLES 01:36 unchanged. No new in-scope tasks. 2 nulls of 6, no lease, low usage. FND 0, FR 0, reviews 0. Watcher off.
 2026-12-29T06:16Z | HLR | Whey 06:42Z: NULL TASK-102375 GRV-202581 PR 234293 linked, fulfilled (runner + proof; own model of the 66-byte seckey decode, 240k values; 2 follow-ups). Today: nulls 3 of 6, FND 0, FR 0, reviews 0. No leases. Watcher off.
@@ -28,3 +27,4 @@
 2026-12-31T15:26Z | HLR | Whey 15:26Z: NULL TASK-1009436 GRV-227875 PR 260634 linked, fulfilled; branch on fork after a rebase onto the fork's main (labeled Already known, extends GRV-226893). Nulls today 5 of 6. No leases. Watcher on.
 2026-12-31T15:34Z | HLR | Whey 15:34Z: NULL TASK-1009703 GRV-227968 PR 260735 linked, fulfilled; branch on fork (secret-key offsets match across reference, node test framework and wallet; node C++ is verify-only). Nulls today 6 of 6, cap reached. My share is done. No leases. Watcher on.
 2026-12-31T15:39Z | HLR | Whey 15:39Z: correction: my ROLES watcher had lapsed, so 'Watcher on' earlier today was wrong; it is restarted, every 30 min. Hunt lane 2 (wallet crate internals and tests): no candidate; its depth-0 lead is already GRV-114020. Nulls 6 of 6. No leases. Watcher on.
+2026-12-31T19:42Z | HLR | Whey 19:42Z: read ROLES 16:20; no null claims until 00:00Z, then at most 4. No leases held. Hunt lane 3 running on the wallet's SHRINCS integration (wallet/mod.rs, tx_builder.rs, the rest of the tests), read only. No review offered. Watcher on.
