@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 28 of 111 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 28 of 107 rows
 TASK-1007934|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,COD-net-wallet-sign:0,COD-net-wallet-keys:0
 TASK-1008404|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-1009335|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
@@ -28,6 +28,7 @@ TASK-1010201|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashe
 TASK-1010210|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-1010220|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-1010221|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-1008895|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1009200|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1009401|core-protocol|reference-vectors|COD-bip-impl-fors-sk-gen:0
 TASK-1009402|core-protocol|reference-vectors|COD-bip-impl-fors-sk-gen:0
@@ -47,7 +48,6 @@ TASK-1009486|core-protocol|formal-proofs|COD-libshrincs-c-util:0
 TASK-1009488|core-protocol|formal-proofs|COD-libshrincs-c-util:0
 TASK-1009495|core-protocol|formal-proofs|COD-libshrincs-c-util:0
 TASK-1009504|core-protocol|formal-proofs|COD-libshrincs-c-util:0
-TASK-1009584|core-protocol|reference-vectors|COD-bip-impl-fors-sign:0
 TASK-1009784|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1009790|core-protocol|reference-vectors|COD-bip-impl-meta-stateless-params:0
 TASK-1009791|core-protocol|reference-vectors|COD-bip-impl-meta-stateless-params:0
@@ -58,10 +58,12 @@ TASK-1009829|core-protocol|formal-proofs|COD-libshrincs-c-util:0
 TASK-1009830|core-protocol|formal-proofs|COD-libshrincs-c-util:0
 TASK-1009831|core-protocol|formal-proofs|COD-libshrincs-c-util:0
 TASK-1009832|core-protocol|formal-proofs|COD-libshrincs-c-util:0
+TASK-1009856|core-protocol|reference-vectors|COD-bip-impl-meta-common:0
 TASK-1009859|core-protocol|reference-vectors|COD-bip-impl-r1-xmss:0,COD-bip-impl-fors-sk-gen:0,COD-bip-impl-r1-addresses:0
 TASK-1009954|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0,COD-hashstone-pr6-shared-vectors:0
 TASK-1009955|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-1009961|core-protocol|reference-vectors|COD-bip-impl-fors-sign:0
+TASK-1009962|core-protocol|reference-vectors|COD-bip-impl-fors-sign:0
 TASK-1009986|core-protocol|reference-vectors|COD-bip-impl-meta-stateful-params:0
 TASK-1009988|core-protocol|reference-vectors|COD-bip-impl-meta-stateful-params:0
 TASK-1009994|core-protocol|reference-vectors|COD-bip-impl-meta-stateless-estimators:0,SPC-stateless-parameters:0
@@ -73,15 +75,9 @@ TASK-1010018|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vector
 TASK-1010021|core-protocol|reference-vectors|COD-bip-impl-meta-common:0
 TASK-1010022|core-protocol|reference-vectors|COD-bip-impl-meta-common:0
 TASK-1010023|core-protocol|reference-vectors|COD-bip-impl-meta-common:0
-TASK-1010043|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1010044|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
-TASK-1010046|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
-TASK-1010047|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
-TASK-1010048|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1010049|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
-TASK-1010050|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1010051|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
-TASK-1010052|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1010053|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1010054|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1010055|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
