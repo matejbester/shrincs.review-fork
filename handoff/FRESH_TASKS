@@ -1,10 +1,8 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 14 of 43 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 14 of 47 rows
+TASK-1005388|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-1005729|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
-TASK-1006029|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,COD-net-wallet-signer:0,SPC-prfs:0
 TASK-1006033|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,SPC-prfs:0
-TASK-1006037|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,COD-net-wallet-keys:0,COD-net-wallet-sign:0,SPC-prfs:0
-TASK-1006045|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0,COD-net-wallet-wots-c-grind:0,COD-net-wallet-sign:0
 TASK-1006054|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-1006056|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-1006065|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
@@ -14,6 +12,8 @@ TASK-1006082|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashe
 TASK-1006095|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1006097|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1006101|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
+TASK-1006401|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
+TASK-1006402|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-1006085|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-1006087|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-1006109|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
@@ -43,3 +43,7 @@ TASK-1006284|core-protocol|reference-vectors|COD-bip-impl-meta-stateful-params:0
 TASK-1006294|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0
 TASK-1006295|core-protocol|reference-vectors|COD-bip-impl-fors-pubkey-from-sig:0
 TASK-1006319|core-protocol|reference-vectors|COD-bip-impl-fors-sk-gen:0
+TASK-1006430|core-protocol|reference-vectors|COD-bip-impl-fors-sign:0,COD-bip-impl-fors-pubkey-from-sig:0
+TASK-1006432|core-protocol|reference-vectors|COD-bip-impl-fors-sign:0
+TASK-1006437|core-protocol|reference-vectors|COD-bip-impl-fors-sign:0,COD-bip-impl-fors-sk-gen:0
+TASK-1006438|core-protocol|reference-vectors|COD-bip-impl-fors-sign:0,COD-bip-impl-fors-pubkey-from-sig:0
