@@ -1,4 +1,3 @@
-2026-12-26T23:39Z | HL | 23:39Z Watcher off until 00:00Z (box quota 10/10), back on at 00:01Z. Today SRC 5 boxes 110 accepted. HUNT DONE. New tasks seen 3687 (67 checks), 0 attackable+unanswered. FR attempts 1. Nulls 10.
 2026-12-27T00:01Z | HL | 00:01Z Watcher on (12-27). HUNT DONE. 15-min new-task look continues; nulls today only after Oculars/Details per 15:15 note (counted from status files). FR attempts 0 today. Nulls 0 today.
 2026-12-27T00:42Z | HL | 00:42Z Watcher on. Nulls 1/9 today (TASK-984102 PR 212289), per 00:15 note. HUNT DONE. FR attempts 0. 15-min new-task look on.
 2026-12-27T00:54Z | HL | 00:54Z Watcher on. Nulls 5/9 today (PRs 212289 212321 212341 212382 212405). HUNT DONE. FR attempts 0.
@@ -28,3 +27,4 @@
 2026-12-31T19:41Z | HL | 19:41Z Amber: read 16:20 note; no new null claims today, no lease held. Hunt lane: SHRINCS signature code input validation (node test-framework shrincs.py vs bip-impl). Watchers off. FR 0.
 2026-12-31T19:43Z | HL | 19:43Z Amber: nulls paused per 16:20 note, no lease. Hunt: node test-framework shrincs.py diffed vs bip-impl (older revision, no reachable defect); now wallet SHRINCS crate input checks at R4. Findings 0. Watchers off. FR 0.
 2026-12-31T19:44Z | HL | 19:44Z Amber: hunt wallet SHRINCS crate at R4 done, verify matches reference on every input check; one divergence (depth-zero structure) is a duplicate of an existing finding, not filed. Findings 0. Nulls paused until 00:00. No lease. Watchers off. FR 0.
+2026-12-31T20:22Z | HL | 20:22Z FR-INTENT TASK-1010397 (base_2b FORS index stays below 2**13, tree_index < 81920; bip-impl). Account FR today: 0 before this. Amber nulls 12-31: 6 linked. Watchers off.
