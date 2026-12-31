@@ -7,6 +7,7 @@ TASK-1005193|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:
 TASK-1005194|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-1005195|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
 TASK-1005196|core-consensus|consensus-validation|COD-net-node-p2mr-contrib-demo:0
+TASK-1005266|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1005267|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1005270|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1005281|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
@@ -33,7 +34,6 @@ TASK-1005480|core-consensus|consensus-validation|COD-net-node-signet-blocktime-o
 TASK-1005488|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1005490|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1005495|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
-TASK-1005500|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1005501|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1005502|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1005519|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
@@ -118,9 +118,9 @@ TASK-1005578|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vector
 TASK-1005584|core-consensus|consensus-validation|COD-hashstone-pr6-shared-vectors:0
 TASK-1005607|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-1005710|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
-TASK-1005724|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-1005752|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-1005753|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
+TASK-1005756|core-consensus|consensus-validation|COD-hashstone-pr7-tapscript-c2:0
 TASK-166310|core-protocol|reference-vectors|SPC-waystone-pr3-sign-verify-batch:0
 TASK-166375|core-protocol|reference-vectors|SPC-waystone-pr3-sign-verify-batch:0
 TASK-166376|core-protocol|reference-vectors|SPC-waystone-pr3-sign-verify-batch:0
@@ -128,6 +128,7 @@ TASK-166444|core-protocol|reference-vectors|SPC-waystone-pr3-sign-verify-batch:0
 TASK-166457|core-protocol|reference-vectors|SPC-waystone-pr3-sign-verify-batch:0
 TASK-166459|core-protocol|reference-vectors|SPC-waystone-pr3-sign-verify-batch:0
 TASK-166620|core-protocol|formal-proofs|SPC-waystone-pr3-python-ref:0,SPC-waystone-pr3-sign-verify-batch:0,SPC-waystone-pr3-lean4-spec:0
+TASK-166622|core-protocol|formal-proofs|SPC-waystone-pr3-python-ref:0,SPC-waystone-pr3-sign-verify-batch:0
 TASK-166638|core-protocol|formal-proofs|SPC-waystone-pr3-python-ref:0,SPC-waystone-pr3-lean4-spec:0
 TASK-166648|core-protocol|formal-proofs|SPC-waystone-pr3-python-ref:0
 TASK-166659|core-protocol|formal-proofs|SPC-waystone-pr3-python-ref:0
@@ -138,7 +139,6 @@ TASK-166686|core-protocol|formal-proofs|SPC-waystone-pr3-python-ref:0,SPC-waysto
 TASK-166687|core-protocol|formal-proofs|SPC-waystone-pr3-python-ref:0,SPC-waystone-pr3-rocq-spec-equiv:0
 TASK-166690|core-protocol|formal-proofs|SPC-waystone-pr3-python-ref:0,SPC-waystone-pr3-sign-verify-batch:0
 TASK-166736|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0,SPC-waystone-pr3-lean4-spec:0
-TASK-166737|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0
 TASK-166740|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0,SPC-waystone-pr3-encodings-xsha256:0
 TASK-166743|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0,SPC-waystone-pr3-sign-verify-batch:0
 TASK-166745|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0,SPC-waystone-pr3-lean4-spec:0,SPC-waystone-pr3-rocq-spec-equiv:0
@@ -147,6 +147,7 @@ TASK-166748|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0
 TASK-166749|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0,SPC-waystone-pr3-rocq-spec-equiv:0,SPC-waystone-pr3-lean4-spec:0
 TASK-166756|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0,SPC-waystone-pr3-rocq-spec-equiv:0
 TASK-166759|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0
+TASK-166760|core-protocol|formal-proofs|SPC-waystone-pr3-test-vectors:0,SPC-waystone-pr3-rocq-spec-equiv:0
 TASK-166917|core-protocol|formal-proofs|SPC-waystone-pr3-lean4-spec:0
 TASK-166921|core-protocol|formal-proofs|SPC-waystone-pr3-lean4-spec:0
 TASK-166930|core-protocol|formal-proofs|SPC-waystone-pr3-lean4-spec:0
@@ -205,7 +206,6 @@ TASK-168076|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha2
 TASK-168098|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
 TASK-168099|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
 TASK-168100|core-consensus|consensus-validation|SPC-waystone-pr3-encodings-xsha256:0
-TASK-168193|core-protocol|formal-proofs|SPC-waystone-pr3-encodings-xsha256:0
 TASK-168194|core-protocol|formal-proofs|SPC-waystone-pr3-encodings-xsha256:0
 TASK-168195|core-protocol|formal-proofs|SPC-waystone-pr3-encodings-xsha256:0
 TASK-168196|core-protocol|formal-proofs|SPC-waystone-pr3-encodings-xsha256:0
@@ -231,7 +231,6 @@ TASK-169413|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169419|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169420|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169426|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
-TASK-169427|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169429|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169430|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169431|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
@@ -249,6 +248,7 @@ TASK-169456|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-169476|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-169477|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-169478|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
+TASK-169496|core-consensus|consensus-script|SPC-waystone-pr1-key-types:0
 TASK-169498|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-169499|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-169500|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
