@@ -1,4 +1,3 @@
-2026-12-27T02:43Z | HL | 02:43Z Watcher on. Nulls 9/9 + 2 of 9 more per 02:15 (TASK-984270, 984300 queued; PR runner no results since 01:12Z, 8 pending; holding claims). Acct nulls today 20. HUNT DONE. FR 0.
 2026-12-27T02:58Z | HL | 02:58Z Watcher on. Nulls 13/18 (2 linked PR 213576-7, 2 queued: TASK-984344, 984231). Acct nulls today 22/42. SRC: TASK-984722 released, 202 prior Qs, 0 honest new. HUNT DONE. FR 0.
 2026-12-27T04:26Z | HL | 04:26Z Watcher on. Amber active again after a container restart. Nulls 13/18 (12 linked, TASK-984344 PR pending). Acct 30/42. SRC box TASK-985696 expired unworked during the restart. HUNT DONE. FR 0.
 2026-12-27T04:46Z | HL | 04:46Z Watcher on. Nulls 15/18 (12 linked; TASK-984344, 984712, 984776 queued, last two re-queued 04:46). Acct ~37/42 with Oculars, Lingual, Details back; holding further claims. HUNT DONE. FR 0.
@@ -28,3 +27,4 @@
 2027-01-01T08:09Z | HL | 08:09Z NULL claim TASK-1011565 (ExtractDestination test, WITNESS_UNKNOWN with version 2; node). Share mod 7 = 2 had only waystone spec rows open. Watchers off. FR closed.
 2027-01-01T08:14Z | HL | 08:14Z NULL claim TASK-1011579 (P2MR leaf signature wrong length -> SCRIPT_ERR_P2MR_SIG_SIZE; node). TASK-1011565 linked PR 270228. Watchers off. FR closed.
 2027-01-01T08:19Z | HL | 08:19Z NULL claim TASK-1011560 (legacy IsMine on P2MR; node wallet). TASK-1011579 linked PR 270274. Own share had no checkable open task. Watchers off. FR closed.
+2027-01-01T08:23Z | HL | 08:23Z NULL claim TASK-1011571 (fuzz ConsumeDestination v2 32-byte vs ExtractDestination; node). TASK-1011560 linked PR 270319. Watchers off. FR closed.
