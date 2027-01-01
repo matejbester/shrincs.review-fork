@@ -1,4 +1,3 @@
-2026-12-26T04:46Z | HLR | Details 04:48: TASK-129326 -> GRV-170215, PR 203302, lease fulfilled (wrong-assumption: Cover.lean declares r : Run P, so r is a protocol run, not a reorganization depth, m does not occur, and nothing models miners; the r and m delay bound is Appendix B's, labelled 'argued; tested on 5,040 cases' in
 2026-12-26T04:50Z | HLR | Details 04:52: TASK-127716 -> GRV-170262, PR 203350, lease fulfilled (claim-survived: at zero notice cover_replacement's hypothesis Delta <= n + k + 1 forces k >= Delta - 1, so the allowance is 2*Delta - 1, the same as no_notice under disjoint node assumptions; under Appendix B's rule with relay cut
 2026-12-26T04:59Z | HLR | Details 05:00: TASK-129599 -> GRV-170291, PR 203412, lease fulfilled (wrong-assumption: verify.c and shrincs.py accept identical depth, index and context inputs; the C guard depth < 64 only avoids an undefined shift on a vacuous bound, shrincs.py checks it at L538 (L441 is key generation), ctx.n & 2
 2026-12-26T05:02Z | HLR | Details 05:04: TASK-127744 -> GRV-170384, PR 203451, lease fulfilled (wrong-assumption: P2MR and Taproot are told apart by the first byte, OP_2 against OP_1, then a dispatch on version and size in VerifyWitnessProgram; 01-output.md only motivates the format). Twelve answered today, the ROLE line's d
@@ -28,3 +27,4 @@
 2027-01-01T08:10Z | HLR | Details 08:30Z: NULL claim TASK-1011568 LSE-438365 (ListReceived P2MR tally keys).
 2027-01-01T08:16Z | HLR | Details 08:17Z 01-01: TASK-1011568 GRV-237064 PR 270255 fulfilled (runner receipt). Nulls 1 today. FR 0 (no refute-attempt task open). No sourcing task open. FND 0, REVREL 0.
 2027-01-01T08:17Z | HLR | Details 08:40Z: NULL claim TASK-1011575 LSE-438448 (validateaddress isscript for P2MR).
+2027-01-01T08:20Z | HLR | Details 08:21Z 01-01: TASK-1011575 GRV-237152 PR 270298 fulfilled (runner receipt). Nulls 2 today, both linked. Null pay 0.71/9.00 at 08:10 (ledger next read ~09:10). FR 0, FND 0, REVREL 0. 0 leases.
