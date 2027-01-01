@@ -1,4 +1,3 @@
-2026-12-27T05:30Z | HL | SRC 12-27 05:33Z: LSE-329797 TASK-986109 hashstone p2mr-witness (third-party, 211 prior Qs): 4 honest Qs accepted, letting box run out at 06:27. Watcher on. Nulls 2 (stopped). FR attempts 0. HUNT DONE.
 2026-12-27T05:53Z | HL | 06:03Z Watcher on (box LSE-329797 runs out 06:27). FR lane: 985032 refused own-question; 4 more screened, none with two new attempts, no claim; FR claims 0. Nulls 2 (stopped). New tasks seen ~2550.
 2026-12-27T06:16Z | HL | 06:17Z SRC LOW COD-hashstone-pr7-p2mr-witness#sourcing TASK-986109 LSE-329797: 6 accepted (215 prior Qs, third-party; runs out 06:27). Watcher on. FR claims 0 (mine). Nulls 2 (stopped).
 2026-12-27T06:47Z | HL | 06:48Z Watcher off (daily-cap 06:47) until 00:00. SRC LOW COD-hashstone-pr7-p2mr-witness#sourcing TASK-986109: 6. FR claims 0 (mine). Nulls 2 (stopped). Hunt done.
@@ -28,3 +27,4 @@
 2027-01-01T08:12Z | HL | 08:12Z NULL claim TASK-1011689 LSE-438413 (sigcache erase on repeated 0x07 checks; own cache model). 01-01 null 1 linked: GRV-237057 PR 270209.
 2027-01-01T08:16Z | HL | 08:16Z 01-01 nulls 2 linked: GRV-237057 PR 270209, GRV-237095 PR 270257 (the latter notes that at the pins a store=false sigcache hit keeps the entry, unlike FND-157265's re-run claim). No lease. FND 0, REVREL 0.
 2027-01-01T08:17Z | HL | 08:17Z NULL claim TASK-1014314 LSE-438450 (prf_msg_sf 0xff key padding test coverage; own R computation on the test inputs).
+2027-01-01T08:21Z | HL | 08:21Z NULL claim TASK-1011570 LSE-438494 (getnewaddress on a P2MR-expanding descriptor; own Solver/ExtractDestination model). 01-01 nulls 3 linked.
