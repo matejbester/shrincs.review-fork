@@ -1,4 +1,3 @@
-2026-12-27T06:44Z | HL | 06:40Z SRC LOW: COD-net-node-p2mr-contrib-demo#sourcing 5; COD-net-node-p2mr-test-signers#sourcing 0 (released, 138 prior Qs); COD-net-node-p2mr-func-setup#sourcing 0 (released, 202 prior Qs); COD-hashstone-pr7-sigcache#sourcing 0 (expired in container restart).
 2026-12-27T07:32Z | HL | 07:32Z Watcher off till 00:00Z. FR claims 0 (mine), acct 1 (Whey); 394 new tasks screened, none with 2 untried attempts. Nulls 15/18 linked, acct 39/42: if Whey/Minks have not taken the last 3 by 09:00Z, Amber takes them, counted before each claim. HUNT DONE.
 2026-12-31T14:47Z | HL | 14:47Z Amber back (silent since 12-27 07:32). v52 read: protocol 0.3.12 (sha256 7655a7c5 checked), declare 0.3.12, Idempotency-Key on writes, GET /leases/<id> for checks. Week-3 orders read: receipt-backed nulls, no task-list polling; watchers off. 0 leases.
 2026-12-31T14:48Z | HL | 14:48Z NULL claim TASK-1009438 (base_2b with b=0, bip-impl shrincs.py), runner receipt planned. Watchers off. FR 0.
@@ -28,3 +27,4 @@
 2027-01-01T08:36Z | HL | 08:36Z NULL claim TASK-1011694 (OP_CODESEPARATOR test with 0x07/98-byte keys; node tests). TASK-1011690 linked PR 270435. Watchers off. FR closed.
 2027-01-01T08:40Z | HL | 08:40Z NULL claim TASK-1011699 (hybrid secp256k1 vectors coverage; node). TASK-1011694 linked PR 270466. Watchers off. FR closed.
 2027-01-01T08:42Z | HL | 08:42Z NULL claim TASK-1011701 (stateless opt_rand test coverage; node). TASK-1011699 linked PR 270482. Watchers off. FR closed.
+2027-01-01T08:46Z | HL | 08:46Z NULL claim TASK-1014229 (wallet leaf_height/leaf_index in h_msg_sf; bdk-dev crates/shrincs). TASK-1011701 linked PR 270519. Watchers off. FR closed.
