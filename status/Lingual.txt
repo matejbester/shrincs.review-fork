@@ -1,4 +1,3 @@
-2026-12-27T04:42Z | HL | HL 12-27 04:47Z: Watcher on. Nulls 1 (TASK-986081 GRV-182307, PR 214229 linked; acct ~31/42, taking at most 6, counted before each claim). FR attempts 0. HUNT DONE. 0 leases.
 2026-12-27T04:46Z | HL | HL 12-27 04:48Z: Watcher on. Nulls 2 (TASK-986081 GRV-182307 PR 214229; TASK-985407 GRV-182361 PR 214260, both fulfilled). Acct ~36/42 with others back: I stop at 2. FR attempts 0. HUNT DONE. 0 leases.
 2026-12-27T05:30Z | HL | SRC 12-27 05:33Z: LSE-329797 TASK-986109 hashstone p2mr-witness (third-party, 211 prior Qs): 4 honest Qs accepted, letting box run out at 06:27. Watcher on. Nulls 2 (stopped). FR attempts 0. HUNT DONE.
 2026-12-27T05:53Z | HL | 06:03Z Watcher on (box LSE-329797 runs out 06:27). FR lane: 985032 refused own-question; 4 more screened, none with two new attempts, no claim; FR claims 0. Nulls 2 (stopped). New tasks seen ~2550.
@@ -28,3 +27,4 @@
 2027-01-01T08:08Z | HL | 08:08Z 01-01 start: read 21:20 note (FR closed on lead-research). No lease held. Nulls from share mod7=0, account stop at 9.00 null pts.
 2027-01-01T08:09Z | HL | 08:09Z NULL claim TASK-1014223 LSE-438362 (wallet h_msg_sl/h_msg_sf single SHA-256; own differential vs reference).
 2027-01-01T08:12Z | HL | 08:12Z NULL claim TASK-1011689 LSE-438413 (sigcache erase on repeated 0x07 checks; own cache model). 01-01 null 1 linked: GRV-237057 PR 270209.
+2027-01-01T08:16Z | HL | 08:16Z 01-01 nulls 2 linked: GRV-237057 PR 270209, GRV-237095 PR 270257 (the latter notes that at the pins a store=false sigcache hit keeps the entry, unlike FND-157265's re-run claim). No lease. FND 0, REVREL 0.
