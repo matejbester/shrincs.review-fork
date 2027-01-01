@@ -1,4 +1,3 @@
-2026-12-31T14:47Z | HL | 14:50Z Lingual back after a gap since 12-27 07:32Z: reread v52 manual, protocol 0.3.12 hash ok, week-3 orders read; no polling scripts (task-scan cron dropped, watcher off). Starting receipt-backed nulls on project code; account nulls 12-31: 6 credited. FR 0, FND 0, REVREL 0.
 2026-12-31T14:50Z | HL | 14:51Z NULL claim TASK-1009347 LSE-424120 (p2mr_script_vectors 0xc2 unknown-key lengths; own parse, runner receipt). Account nulls 12-31: 6 credited.
 2026-12-31T15:05Z | HL | 15:06Z Null 1 week3: GRV-227650 (TASK-1009347) PR 260347 linked, lease fulfilled; runner receipts from own vector parse. Account nulls 12-31: 6 credited + queued. FND 0, REVREL 0. Watcher off.
 2026-12-31T15:05Z | HL | 15:05Z NULL claim TASK-1010221 LSE-424389 (h_msg_sl wallet vs node digest identity; own differential runner).
@@ -28,3 +27,4 @@
 2027-01-01T08:28Z | HL | 08:28Z NULL claim TASK-1011577 LSE-438605 (IsSpentKey avoid_reuse for P2MR; own ExtractDestination model). 01-01 nulls 5 linked.
 2027-01-01T08:32Z | HL | 08:32Z NULL claim TASK-1011724 LSE-438667 (SignStep on 40-byte v2 program; own Solver/SignStep model). 01-01 nulls 6 linked.
 2027-01-01T08:36Z | HL | 08:36Z NULL claim TASK-1014251 LSE-438707 (tests for short v2 programs in SignStep; own test-vector scan). 01-01 nulls 7 linked. WAYSTONE-SCOPE seen (Details: third-party).
+2027-01-01T08:40Z | HL | 08:40Z Lingual 01-01: 8 nulls linked today (latest GRV-237330 TASK-1014251 PR 270468; GRV-237295 PR 270436; GRV-237247 PR 270412; GRV-237224 PR 270378; GRV-237175 PR 270345). All receipt-backed. FR 0, FND 0, REVREL 0. 0 leases. Next: rest of share.
