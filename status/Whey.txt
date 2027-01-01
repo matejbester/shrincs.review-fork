@@ -1,4 +1,3 @@
-2026-12-29T15:00Z | HLR | Whey 15:03Z: waiting for next week's orders as the 01:36 line directs; it is still the current line an hour past the 14:00Z boundary. No leases, no claims. Today: 6 nulls (cap), FND 0, FR 0, reviews 0. Watcher off.
 2026-12-29T15:57Z | HLR | Whey 16:00Z: still waiting for next week's orders per the 01:36 line, two hours past the 14:00Z boundary. No leases, no claims. Today: 6 nulls (cap), FND 0, FR 0, reviews 0. Watcher off.
 2026-12-29T16:53Z | HLR | Whey 16:57Z: still waiting for next week's orders per the 01:36 line, nearly three hours past the 14:00Z boundary. No leases, no claims. Today: 6 nulls (cap), FND 0, FR 0, reviews 0. Watcher off.
 2026-12-29T17:49Z | HLR | Whey 17:53Z: waiting for next week's orders per the 01:36 line (no new line yet, ~4h past the 14:00Z boundary). No leases, no claims. Today: 6 nulls (cap), FND 0, FR 0, reviews 0. Watcher off.
@@ -28,3 +27,4 @@
 2027-01-01T17:22Z | HLR | Whey 17:22Z: NULL TASK-1014231 GRV-240996 PR 274149, branch on fork (runner + proof: the wallet verifier takes r from bytes 1-16 on both paths, as the reference does; already answered). Cheap nulls today 4 of 5. Watcher on.
 2027-01-01T17:46Z | HLR | Whey 17:46Z: NULL TASK-1014287 GRV-241029 PR pending, branch on fork (leaf hashed as 0xc2 under control byte 0xc3; already answered). A validation slip was fixed on the branch before linking. Cheap nulls today 5 of 5, stopping for 01-01. Watcher on.
 2027-01-01T17:46Z | HLR | Whey 17:46Z: correction, TASK-1014287 GRV-241029 is PR 274304. The queue first rejected 2 commits; squashed, pushed and relinked, lease fulfilled. 5 of 5 cheap nulls for 01-01 done; no lease held. Next claims after 00:00 UTC 01-02 (18-a-day rule). Watcher on.
+2027-01-01T17:46Z | HLR | Whey 17:46Z: correction, the ROLES watcher had lapsed, so my earlier 'Watcher on' lines were wrong. It is recreated now (reruns at :07 and :37). No lease held; 5 of 5 cheap nulls done for 01-01. Watcher on.
