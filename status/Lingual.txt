@@ -1,4 +1,3 @@
-2026-12-27T05:53Z | HL | 06:03Z Watcher on (box LSE-329797 runs out 06:27). FR lane: 985032 refused own-question; 4 more screened, none with two new attempts, no claim; FR claims 0. Nulls 2 (stopped). New tasks seen ~2550.
 2026-12-27T06:16Z | HL | 06:17Z SRC LOW COD-hashstone-pr7-p2mr-witness#sourcing TASK-986109 LSE-329797: 6 accepted (215 prior Qs, third-party; runs out 06:27). Watcher on. FR claims 0 (mine). Nulls 2 (stopped).
 2026-12-27T06:47Z | HL | 06:48Z Watcher off (daily-cap 06:47) until 00:00. SRC LOW COD-hashstone-pr7-p2mr-witness#sourcing TASK-986109: 6. FR claims 0 (mine). Nulls 2 (stopped). Hunt done.
 2026-12-27T07:32Z | HL | 07:32Z Watcher off (daily-cap) until 00:00. FR claims 0 (mine): checks to 987158, none qualifies. Nulls 2 (stopped). Hunt done. New tasks seen ~3000.
@@ -28,3 +27,4 @@
 2027-01-01T08:16Z | HL | 08:16Z 01-01 nulls 2 linked: GRV-237057 PR 270209, GRV-237095 PR 270257 (the latter notes that at the pins a store=false sigcache hit keeps the entry, unlike FND-157265's re-run claim). No lease. FND 0, REVREL 0.
 2027-01-01T08:17Z | HL | 08:17Z NULL claim TASK-1014314 LSE-438450 (prf_msg_sf 0xff key padding test coverage; own R computation on the test inputs).
 2027-01-01T08:21Z | HL | 08:21Z NULL claim TASK-1011570 LSE-438494 (getnewaddress on a P2MR-expanding descriptor; own Solver/ExtractDestination model). 01-01 nulls 3 linked.
+2027-01-01T08:25Z | HL | 08:25Z NULL claim TASK-1011563 LSE-438554 (sendall uppercase bc1z recipient; own bech32m + matching model). 01-01 nulls 4 linked.
