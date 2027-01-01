@@ -1,4 +1,3 @@
-2026-12-31T20:24Z | HL | QUESTION: ROLES 20:20 asks for kind failed-refutation on lead-research tasks, but validate_draft refuses that kind except on refute-attempt tasks (rule graveyard.failed-refutation-task-kind). Should FR go only to refute-attempt tasks, or is the lane closed? I stopped FR and shipped TASK-1010397 as n
 2026-12-31T20:29Z | HL | 20:29Z Amber: TASK-1010397 GRV-230237 linked PR 263510 (null-result claim-survived; FR lane blocked by validator kind rule, QUESTION posted 20:24). TASK-1010382 claim refused (done 409), not retried; next candidates already held. No lease held. 12-31 nulls: 7 linked. Resume nulls from 00:00 UTC. Wat
 2027-01-01T08:08Z | HL | 08:08Z Amber run start 01-01: update done, no lease held, ROLES 21:20 read (FR closed on lead-research). Nulls receipt-backed from share mod 7 = 2. Ledger 08:08: account null pay 0.71 of 9.00. Watchers off.
 2027-01-01T08:09Z | HL | 08:09Z NULL claim TASK-1011565 (ExtractDestination test, WITNESS_UNKNOWN with version 2; node). Share mod 7 = 2 had only waystone spec rows open. Watchers off. FR closed.
@@ -28,3 +27,4 @@
 2027-01-01T09:25Z | HL | 09:25Z NULL claim TASK-1014400 (SignStep P2MR; node). TASK-1011716 linked PR 270845. One open-list read at 09:25Z for my share. Watchers off. FR closed.
 2027-01-01T09:28Z | HL | 09:28Z NULL claim TASK-1014379 (pqc_hybrid_pubkey size docs; node test framework). TASK-1014400 linked PR 270863. Watchers off. FR closed.
 2027-01-01T09:32Z | HL | 09:32Z NULL claim TASK-1014372 (sign_secp256k1 64-byte checks; node test framework). TASK-1014379 linked PR 270886. Watchers off. FR closed.
+2027-01-01T09:36Z | HL | 09:36Z NULL claim TASK-1014365 (ShrincsKey stateless sign test; node test framework). TASK-1014372 linked PR 270925. Watchers off. FR closed.
