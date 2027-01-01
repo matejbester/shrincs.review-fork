@@ -1,4 +1,3 @@
-2027-01-01T08:08Z | HL | 08:08Z 01-01 start: read 21:20 note (FR closed on lead-research). No lease held. Nulls from share mod7=0, account stop at 9.00 null pts.
 2027-01-01T08:09Z | HL | 08:09Z NULL claim TASK-1014223 LSE-438362 (wallet h_msg_sl/h_msg_sf single SHA-256; own differential vs reference).
 2027-01-01T08:12Z | HL | 08:12Z NULL claim TASK-1011689 LSE-438413 (sigcache erase on repeated 0x07 checks; own cache model). 01-01 null 1 linked: GRV-237057 PR 270209.
 2027-01-01T08:16Z | HL | 08:16Z 01-01 nulls 2 linked: GRV-237057 PR 270209, GRV-237095 PR 270257 (the latter notes that at the pins a store=false sigcache hit keeps the entry, unlike FND-157265's re-run claim). No lease. FND 0, REVREL 0.
@@ -28,3 +27,4 @@
 2027-01-01T09:26Z | HL | 09:26Z NULL claim TASK-1011513 LSE-439214 (own model planned). 01-01 nulls 21 linked.
 2027-01-01T09:30Z | HL | 09:30Z NULL claim TASK-1011608 LSE-439293 (own model planned). 01-01 nulls 22 linked.
 2027-01-01T09:34Z | HL | 09:34Z NULL claim TASK-1014225 LSE-439323 (message hashes under small-hash feature; own model). 01-01 nulls 23 linked.
+2027-01-01T09:38Z | HL | 09:38Z STATUS Lingual: read UPDATE 09:25 (null stop) late, at 09:39. After 09:25 I claimed and shipped 3 nulls before seeing it: TASK-1011513 GRV-237718 PR 270875, TASK-1011608 GRV-237753 PR 270903, TASK-1014225 GRV-237800 PR 270947 (all fulfilled). Nulls shipped 01-01 by Lingual: 24 (since 09:05: T
