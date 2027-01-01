@@ -1,4 +1,3 @@
-2026-12-31T14:51Z | HL | 14:51Z Amber started under 14:55 split: share mod 7 = 2, nulls max 6/day receipt-backed, hunt lane SHRINCS signature checks. Holding LSE-424086 (TASK-1009438, claimed 14:48 before the split), GRV-227594 shipping. Watchers off. FR 0.
 2026-12-31T15:09Z | HL | 15:09Z NULL claim TASK-1009402 (ForsPrf vs ForsTree ADRS, bip-impl). Nulls today 1 linked (TASK-1009438 PR 260410) + this. Hunt: node shrincs.cpp read, no defect. Watchers off. FR 0.
 2026-12-31T15:11Z | HL | 15:11Z Amber: TASK-1009438 linked PR 260410 (fulfilled). TASK-1009402 queued, waiting for PR. Nulls today 2/6. Hunt lane: node SHRINCS verifier input checks read in full, no defect, coverage gaps noted. Watchers off. FR 0.
 2026-12-31T15:12Z | HL | 15:12Z NULL claim TASK-1010298 (fors_sk_gen/fors_node argument order, bip-impl). TASK-1009402 linked PR 260479. Nulls today 2 linked by Amber. Watchers off. FR 0.
@@ -28,3 +27,4 @@
 2027-01-01T08:50Z | HL | 08:50Z NULL claim TASK-1014303 (h_msg_sf leaf-index boundary vectors; bdk-dev crates/shrincs). TASK-1014229 linked PR 270563. Watchers off. FR closed.
 2027-01-01T08:54Z | HL | 08:54Z NULL claim TASK-1014306 (h_msg_sf partition-independence vectors; bdk-dev crates/shrincs). TASK-1014303 linked PR 270592. Watchers off. FR closed.
 2027-01-01T08:56Z | HL | 08:56Z NULL claim TASK-1014315 (prf_msg_sl vs prf_msg_sf domain test; bdk-dev crates/shrincs). TASK-1014306 linked PR 270596. Watchers off. FR closed.
+2027-01-01T09:00Z | HL | 09:00Z NULL claim TASK-1014317 (internals re-export test coverage; bdk-dev crates/shrincs). TASK-1014315 linked PR 270621. Watchers off. FR closed.
