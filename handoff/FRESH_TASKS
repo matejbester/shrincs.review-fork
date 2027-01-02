@@ -1,5 +1,5 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 59 of 953 rows
+# node and wallet code questions (COD-net-node, COD-net-wallet, SPC-net-node) come first: 58 of 952 rows
 TASK-1011541|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1014212|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-1014215|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
@@ -48,9 +48,9 @@ TASK-1014784|core-consensus|consensus-validation|COD-net-node-p2mr-test-keys:0
 TASK-1014791|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-1014793|core-consensus|consensus-validation|COD-net-node-p2mr-extract-destination:0
 TASK-1014798|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
-TASK-1015146|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1015148|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1015149|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
+TASK-1015150|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1015153|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1015160|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
 TASK-1015162|core-consensus|consensus-validation|COD-net-node-p2mr-signstep-unimplemented:0
@@ -58,12 +58,10 @@ TASK-1015171|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashe
 TASK-1015176|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-1015177|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
 TASK-1015178|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-message-hashes:0
-TASK-1015298|core-consensus|consensus-validation|COD-net-node-p2mr-test-signers:0
 TASK-167601|core-consensus|consensus-script|SPC-waystone-pr2-p2mr-consensus:0
 TASK-167608|core-consensus|consensus-script|SPC-waystone-pr2-p2mr-consensus:0
 TASK-170558|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-170601|core-node|node-mempool-policy|SPC-waystone-pr2-compat-deployment:0
-TASK-170615|core-node|node-mempool-policy|SPC-waystone-pr2-compat-deployment:0
 TASK-170619|core-node|node-mempool-policy|SPC-waystone-pr2-compat-deployment:0
 TASK-170678|core-consensus|consensus-validation|SPC-waystone-pr2-compat-deployment:0
 TASK-170814|core-node|node-resource-monitoring|SPC-waystone-pr2-compat-deployment:0
@@ -86,6 +84,7 @@ TASK-171726|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr1-script-exec-
 TASK-171745|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-171776|core-node|node-reference-wallet|SPC-waystone-pr2-motivation-design:0
 TASK-171785|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
+TASK-171803|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-171806|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr1-script-exec-budget:0
 TASK-171843|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-171845|core-consensus|consensus-script|SPC-waystone-pr1-script-exec-budget:0
@@ -332,6 +331,7 @@ TASK-181099|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-181124|core-consensus|consensus-csm|SPC-waystone-pr1-large-elements:0
 TASK-181127|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr1-sighash:0
 TASK-181139|core-node|node-resource-monitoring|SPC-waystone-pr2-compat-deployment:0
+TASK-181145|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-p2mr-consensus:0
 TASK-181299|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-181306|core-consensus|consensus-validation|SPC-waystone-pr2-p2mr-consensus:0
 TASK-181366|core-consensus|consensus-script|SPC-waystone-pr1-sighash:0
@@ -351,17 +351,10 @@ TASK-181553|core-protocol|reference-vectors|SPC-waystone-pr3-sign-verify-batch:0
 TASK-181576|core-consensus|consensus-validation|SPC-waystone-pr2-tree-construction:0
 TASK-181579|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-181606|core-consensus|consensus-script|SPC-waystone-pr1-sighash:0
-TASK-181651|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
-TASK-181653|core-consensus|consensus-script|SPC-waystone-pr1-script-exec-budget:0
 TASK-181655|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-tree-construction:0
-TASK-181659|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
-TASK-181665|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-p2mr-consensus:0
-TASK-181684|core-consensus|consensus-csm|SPC-waystone-pr1-large-elements:0
 TASK-181687|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr1-sighash:0
 TASK-181699|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
-TASK-181705|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-p2mr-consensus:0
 TASK-181739|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
-TASK-181764|core-consensus|consensus-csm|SPC-waystone-pr1-large-elements:0
 TASK-181767|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr1-sighash:0
 TASK-181773|core-consensus|consensus-script|SPC-waystone-pr1-script-exec-budget:0
 TASK-181775|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-tree-construction:0
@@ -385,6 +378,7 @@ TASK-181971|core-consensus|consensus-csm|SPC-waystone-pr1-key-types:0
 TASK-181973|core-consensus|consensus-script|SPC-waystone-pr1-script-exec-budget:0
 TASK-181975|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-tree-construction:0
 TASK-181979|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
+TASK-182019|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-182059|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-182105|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-p2mr-consensus:0
 TASK-182135|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-tree-construction:0
@@ -395,6 +389,7 @@ TASK-182167|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr1-sighash:0
 TASK-182173|core-consensus|consensus-script|SPC-waystone-pr1-script-exec-budget:0
 TASK-182175|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-tree-construction:0
 TASK-182179|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
+TASK-182213|core-consensus|consensus-script|SPC-waystone-pr1-script-exec-budget:0
 TASK-182216|core-consensus|consensus-validation|SPC-waystone-pr2-tree-construction:0
 TASK-182219|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-182226|core-consensus|consensus-validation|SPC-waystone-pr2-p2mr-consensus:0
@@ -513,7 +508,9 @@ TASK-183985|core-consensus|consensus-script|SPC-waystone-pr2-p2mr-consensus:0
 TASK-183987|core-node|node-reference-wallet|SPC-waystone-pr2-tree-construction:0
 TASK-183996|core-protocol|reference-vectors|SPC-waystone-pr3-encodings-xsha256:0
 TASK-184027|core-node|node-reference-wallet|SPC-waystone-pr2-tree-construction:0
+TASK-184047|core-consensus|consensus-csm|SPC-waystone-pr1-large-elements:0
 TASK-184057|core-node|node-reference-wallet|SPC-waystone-pr2-python-helpers:0
+TASK-184087|core-consensus|consensus-csm|SPC-waystone-pr1-large-elements:0
 TASK-184097|core-node|node-reference-wallet|SPC-waystone-pr2-python-helpers:0
 TASK-184103|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-motivation-design:0
 TASK-184107|core-node|node-reference-wallet|SPC-waystone-pr2-tree-construction:0
@@ -863,6 +860,7 @@ TASK-189895|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-189896|core-node|node-reference-wallet|SPC-waystone-pr2-motivation-design:0
 TASK-189902|core-consensus|consensus-validation|SPC-waystone-pr2-tree-construction:0
 TASK-189905|core-node|node-reference-wallet|SPC-waystone-pr2-python-helpers:0
+TASK-189935|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-189976|core-node|node-reference-wallet|SPC-waystone-pr2-motivation-design:0
 TASK-189985|core-node|node-reference-wallet|SPC-waystone-pr2-python-helpers:0
 TASK-190015|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
@@ -886,6 +884,7 @@ TASK-190207|core-consensus|consensus-csm|SPC-waystone-pr1-sighash:0
 TASK-190215|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
 TASK-190222|core-consensus|consensus-validation|SPC-waystone-pr2-tree-construction:0
 TASK-190225|core-node|node-reference-wallet|SPC-waystone-pr2-python-helpers:0
+TASK-190261|auxiliary-apps|aux-wallets-descriptors|SPC-waystone-pr2-p2mr-consensus:0
 TASK-190305|core-node|node-reference-wallet|SPC-waystone-pr2-python-helpers:0
 TASK-190345|core-node|node-reference-wallet|SPC-waystone-pr2-python-helpers:0
 TASK-190375|core-node|node-reference-wallet|SPC-waystone-pr2-compat-deployment:0
