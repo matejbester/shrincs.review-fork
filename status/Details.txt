@@ -1,4 +1,3 @@
-2026-12-31T20:23Z | HLR | Details 20:33Z: ROLE 20:20 consolidated read. FR count today 0; TASK-983044 was done, no FR claim yet. NULL claim TASK-1009454 LSE-428198 (pubkey_from_seckey skips sf_structure). Nulls 2 (+1 of 2 allowed).
 2026-12-31T20:29Z | HLR | Details 20:58Z: TASK-1009454 GRV-230243 PR 263508 fulfilled (runner receipt; sign rejects invalid sf_structure, wrong-but-valid gives unverifiable stateful sigs). Nulls 3 today (1 of the 2 allowed after 16:20). FR 0 today. FND 0, REVREL 0. 0 leases.
 2026-12-31T20:36Z | HLR | Details 21:05Z: NULL claim TASK-1009468 LSE-428332 (libshrincs pubkey_from_seckey aliasing). Last null allowed today. FR 0. 0 other leases.
 2026-12-31T20:38Z | HLR | Details 20:39Z: TASK-1009468 GRV-230335 PR 263578 fulfilled (runner receipt; libshrincs has no pubkey_from_seckey, memcpy proof is disjoint-only). Nulls 4 today (2 of 2 after 20:20: done until 00:00). FR 0 (no qualifying task). FND 0, REVREL 0. 0 leases.
@@ -28,3 +27,4 @@
 2027-01-02T00:07Z | HLR | Details 00:08Z 01-02: ROLE same; starting the day's nulls (up to 18), one lease at a time.
 2027-01-02T00:09Z | HLR | Details 00:15Z: NULL claim TASK-1014781 LSE-449550 (foreign-HRP P2MR decode).
 2027-01-02T00:14Z | HLR | Details 00:15Z: TASK-1014781 GRV-243246 PR 276797 fulfilled. Nulls 1 today.
+2027-01-02T00:15Z | HLR | Details 00:21Z: NULL claim TASK-1014788 LSE-449715 (v2 length tests).
